@@ -812,6 +812,37 @@ $('leftBtn').addEventListener('pointerdown', () => move(-1));
 $('rightBtn').addEventListener('pointerdown', () => move(1));
 $('jumpBtn').addEventListener('pointerdown', jump);
 {
+  // joystick: flick left/right past the threshold = one lane (re-arms near centre); hold up = boost
+  const jog = $('jog'), knob = $('jogKnob');
+  const R = 46, TRIG = 26, REARM = 12;
+  let cx = 0, cy = 0, armed = true, active = false;
+  const reset = () => {
+    active = false; armed = true;
+    knob.style.transform = '';
+    jog.classList.remove('active');
+    setBoost(false);
+  };
+  jog.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    const r = jog.getBoundingClientRect();
+    cx = r.left + r.width / 2; cy = r.top + r.height / 2;
+    active = true; jog.classList.add('active');
+    try { jog.setPointerCapture(e.pointerId); } catch { /* keep working without capture */ }
+  });
+  jog.addEventListener('pointermove', (e) => {
+    if (!active) return;
+    let dx = e.clientX - cx, dy = e.clientY - cy;
+    const d = Math.hypot(dx, dy);
+    if (d > R) { dx = (dx / d) * R; dy = (dy / d) * R; }
+    knob.style.transform = `translate(${dx}px, ${dy}px)`;
+    if (armed && Math.abs(dx) > TRIG && Math.abs(dx) > Math.abs(dy) * 0.8) { move(dx > 0 ? 1 : -1); armed = false; }
+    else if (Math.abs(dx) < REARM) armed = true;
+    const wantBoost = dy < -TRIG && Math.abs(dy) > Math.abs(dx) * 0.8;
+    if (wantBoost !== state.boost) setBoost(wantBoost);
+  });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((ev) => jog.addEventListener(ev, reset));
+}
+{
   const b = $('boostBtn');
   b.addEventListener('pointerdown', (e) => { b.setPointerCapture(e.pointerId); setBoost(true); });
   ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((ev) => b.addEventListener(ev, () => setBoost(false)));
