@@ -524,9 +524,26 @@ if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged 
 // lang 'en': English word (answer feedback) · 'ko': Korean prompt shown on screen
 // resolves when the current utterance has finished (or was cut off)
 let speechDone: Promise<void> = Promise.resolve();
+// Phones (iOS Safari especially) only allow speech after it has been started once inside a tap.
+// Call this from every tap that leads into a stage.
+let speechUnlocked = false;
+function unlockSpeech() {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.resume();
+  if (!enVoice && !koVoice) pickVoice();
+  if (speechUnlocked) return;
+  const u = new SpeechSynthesisUtterance(' ');
+  u.volume = 0;
+  speechSynthesis.speak(u);
+  speechUnlocked = true;
+}
 function speak(text: string, lang: 'en' | 'ko' = 'en'): Promise<void> {
   if (!('speechSynthesis' in window)) return Promise.resolve();
-  speechSynthesis.cancel();
+  if (!enVoice && !koVoice) pickVoice(); // voices load late on Android
+  // cancelling an idle queue right before speak() makes Android Chrome drop the next utterance
+  const busy = speechSynthesis.speaking || speechSynthesis.pending;
+  if (busy) speechSynthesis.cancel();
+  speechSynthesis.resume(); // iOS can leave the queue paused after the app was backgrounded
   const u = new SpeechSynthesisUtterance(text);
   u.lang = lang === 'en' ? 'en-US' : 'ko-KR';
   u.rate = lang === 'en' ? 0.85 : 1;
@@ -536,9 +553,11 @@ function speak(text: string, lang: 'en' | 'ko' = 'en'): Promise<void> {
     u.onend = u.onerror = () => res();
     setTimeout(res, 4000); // safety: some browsers never fire onend
   });
-  speechSynthesis.speak(u);
+  if (busy) setTimeout(() => speechSynthesis.speak(u), 60); else speechSynthesis.speak(u);
   return speechDone;
 }
+// what the Korean voice reads: drop on-screen hints like "말(동물)" → "말"
+const spoken = (meaning: string) => meaning.replace(/\(.*?\)/g, '').trim();
 // pause after the English answer before the next Korean prompt
 const PAUSE_AFTER_ANSWER_MS = 500;
 let promptToken = 0;
@@ -614,7 +633,7 @@ function spawnGate() {
   const token = ++promptToken;
   speechDone
     .then(() => new Promise((r) => setTimeout(r, PAUSE_AFTER_ANSWER_MS)))
-    .then(() => { if (token === promptToken && state.phase === 'play' && state.gate?.answer === answer) speak(answer.meaning, 'ko'); });
+    .then(() => { if (token === promptToken && state.phase === 'play' && state.gate?.answer === answer) speak(spoken(answer.meaning), 'ko'); });
 }
 
 // lays out coins/ghosts between the player and a new gate
@@ -812,12 +831,30 @@ $('leftBtn').addEventListener('pointerdown', () => move(-1));
 $('rightBtn').addEventListener('pointerdown', () => move(1));
 $('jumpBtn').addEventListener('pointerdown', jump);
 {
-  // joystick: flick left/right past the threshold = one lane (re-arms near centre); hold up = boost
+  // joystick: push left/right = one lane, keep holding = keep moving every REPEAT_MS until the edge;
+  // quick flick up (released within TAP_MS) = jump, hold up longer = boost
   const jog = $('jog'), knob = $('jogKnob');
   const R = 46, TRIG = 26, REARM = 12;
+  const REPEAT_MS = 200, TAP_MS = 250;
+  let upSince = 0, upTimer = 0;
+  const upEnd = () => {
+    if (!upSince) return;
+    if (upTimer) { clearTimeout(upTimer); upTimer = 0; jump(); } // short flick → jump
+    upSince = 0;
+    setBoost(false);
+  };
   let cx = 0, cy = 0, armed = true, active = false;
+  let holdTimer = 0;
+  const stopHold = () => { if (holdTimer) { clearInterval(holdTimer); holdTimer = 0; } };
+  const startHold = (dir: -1 | 1) => {
+    stopHold();
+    move(dir);
+    holdTimer = window.setInterval(() => { if (state.phase === 'play') move(dir); }, REPEAT_MS);
+  };
   const reset = () => {
     active = false; armed = true;
+    stopHold();
+    upEnd();
     knob.style.transform = '';
     jog.classList.remove('active');
     setBoost(false);
@@ -835,10 +872,13 @@ $('jumpBtn').addEventListener('pointerdown', jump);
     const d = Math.hypot(dx, dy);
     if (d > R) { dx = (dx / d) * R; dy = (dy / d) * R; }
     knob.style.transform = `translate(${dx}px, ${dy}px)`;
-    if (armed && Math.abs(dx) > TRIG && Math.abs(dx) > Math.abs(dy) * 0.8) { move(dx > 0 ? 1 : -1); armed = false; }
-    else if (Math.abs(dx) < REARM) armed = true;
-    const wantBoost = dy < -TRIG && Math.abs(dy) > Math.abs(dx) * 0.8;
-    if (wantBoost !== state.boost) setBoost(wantBoost);
+    if (armed && Math.abs(dx) > TRIG && Math.abs(dx) > Math.abs(dy) * 0.8) { startHold(dx > 0 ? 1 : -1); armed = false; }
+    else if (Math.abs(dx) < REARM) { armed = true; stopHold(); }
+    const up = dy < -TRIG && Math.abs(dy) > Math.abs(dx) * 0.8;
+    if (up && !upSince) {
+      upSince = performance.now();
+      upTimer = window.setTimeout(() => { upTimer = 0; if (upSince) setBoost(true); }, TAP_MS); // held → boost
+    } else if (!up && upSince && dy > -REARM) upEnd();
   });
   ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((ev) => jog.addEventListener(ev, reset));
 }
@@ -848,11 +888,12 @@ $('jumpBtn').addEventListener('pointerdown', jump);
   ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((ev) => b.addEventListener(ev, () => setBoost(false)));
   b.addEventListener('contextmenu', (e) => e.preventDefault());
 }
-$('speakBtn').addEventListener('click', () => state.gate && speak(state.gate.answer.meaning, 'ko'));
+$('speakBtn').addEventListener('click', () => { unlockSpeech(); if (state.gate) speak(spoken(state.gate.answer.meaning), 'ko'); });
 
 function pause() { setBoost(false); state.phase = 'pause'; show('pauseScreen'); }
 $('pauseBtn').addEventListener('click', pause);
-$('resumeBtn').addEventListener('click', () => { hide('pauseScreen'); state.phase = 'play'; last = performance.now(); });
+$('resumeBtn').addEventListener('click', () => {
+  unlockSpeech(); hide('pauseScreen'); state.phase = 'play'; last = performance.now(); });
 // ---------- stage map ----------
 const STAR = (on: boolean) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z" fill="${on ? '#ffd23f' : '#d7e4dc'}" stroke="#1d3b2f" stroke-width="2" stroke-linejoin="round"/></svg>`;
 const CROWN = `<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 18h18l-1.5-10-4.5 4-3-7-3 7-4.5-4z" fill="#ffd23f" stroke="#1d3b2f" stroke-width="2" stroke-linejoin="round"/></svg>`;
@@ -891,7 +932,7 @@ function renderMap() {
 }
 $('mapList').addEventListener('click', (e) => {
   const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.stage-btn');
-  if (b && !b.disabled) startGame(STAGES[Number(b.dataset.stage)]);
+  if (b && !b.disabled) { unlockSpeech(); startGame(STAGES[Number(b.dataset.stage)]); }
 });
 function openMap() {
   clearWorld(); setBoost(false); resetBoss(false);
@@ -951,9 +992,10 @@ $('charBtn').addEventListener('click', openCharacters);
 $('charDoneBtn').addEventListener('click', () => { hide('charScreen'); show('titleScreen'); });
 
 $('mapBackBtn').addEventListener('click', () => { hide('mapScreen'); show('titleScreen'); });
-$('retryBtn').addEventListener('click', () => startGame(stage));
-$('nextBtn').addEventListener('click', () => startGame(STAGES[stage.index + 1]));
+$('retryBtn').addEventListener('click', () => { unlockSpeech(); startGame(stage); });
+$('nextBtn').addEventListener('click', () => { unlockSpeech(); startGame(STAGES[stage.index + 1]); });
 $('startBtn').addEventListener('click', async () => {
+  unlockSpeech();
   actx ??= new AudioContext();
   if (actx.state === 'suspended') await actx.resume();
   await document.fonts.load('700 80px Fredoka').catch(() => undefined);
