@@ -14,6 +14,7 @@ const BASE_SPEED = 16; // overridden per stage by difficulty()
 const MAX_SPEED = 26;
 const GRAVITY = 38;
 const JUMP_V = 13;
+const PAD_VY = JUMP_V * 1.5; // launch speed from a jump pad
 const MAX_HEARTS = 10;
 const BOOST = 1.7; // speed multiplier while the up arrow / boost button is held
 const COLORS = {
@@ -244,14 +245,11 @@ function wordTexture(text: string): THREE.CanvasTexture {
   roundRect(g, 0, 0, W, H, 90); g.fill();
   g.fillStyle = '#ffffff';
   roundRect(g, 22, 22, W - 44, H - 44, 72); g.fill();
-  let size = 330;
-  g.font = `700 ${size}px Fredoka, sans-serif`;
-  while (g.measureText(text).width > W - 90 && size > 120) { size -= 10; g.font = `700 ${size}px Fredoka, sans-serif`; }
+  // medium weight, no outline: big but not chunky
+  let size = 320;
+  g.font = `500 ${size}px Fredoka, sans-serif`;
+  while (g.measureText(text).width > W - 100 && size > 120) { size -= 10; g.font = `500 ${size}px Fredoka, sans-serif`; }
   g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.lineJoin = 'round';
-  g.lineWidth = size * 0.06; // slight outline thickens strokes for distance
-  g.strokeStyle = '#1d3b2f';
-  g.strokeText(text, W / 2, H / 2 + size * 0.06);
   g.fillStyle = '#1d3b2f';
   g.fillText(text, W / 2, H / 2 + size * 0.06);
   const t = new THREE.CanvasTexture(c);
@@ -642,6 +640,7 @@ const state = {
   magnet: 0, // seconds left
   double: 0,
   shield: false,
+  padFlight: false, // airborne from a jump pad
   time: 0,
 };
 
@@ -663,7 +662,7 @@ function startGame(s: Stage = stage) {
   resetBoss(!!s.boss);
   Object.assign(state, {
     phase: 'play', speed: difficulty(s).base, lane: 1, x: 0, y: 0, vy: 0, hearts: MAX_HEARTS, combo: 0, bestCombo: 0,
-    coins: 0, distance: 0, correct: 0, asked: 0, queue: s.boss ? bossQueue(s, progress) : shuffle(s.words), wrongWords: [], nextSpawnIn: 0.6, invuln: 0, shake: 0, boost: false, magnet: 0, double: 0, shield: false,
+    coins: 0, distance: 0, correct: 0, asked: 0, queue: s.boss ? bossQueue(s, progress) : shuffle(s.words), wrongWords: [], nextSpawnIn: 0.6, invuln: 0, shake: 0, boost: false, magnet: 0, double: 0, shield: false, padFlight: false,
   });
   show('hud'); hide('titleScreen'); hide('mapScreen'); hide('resultScreen'); hide('pauseScreen');
   renderHearts(); updateHud(); setCombo();
@@ -698,28 +697,41 @@ function spawnSegment() {
   const first = state.asked === 0;
   const r3 = () => Math.floor(Math.random() * 3);
   type Pat = { w: number; len: number; put: (z: number) => void };
+  // pad arcs are laid out for the speed the runner will have now (boost not included)
+  const padSpeed = Math.max(state.speed, d.base);
+  const padArcLen = padSpeed * ((2 * PAD_VY) / GRAVITY);
   let powerPlaced = false;
   const pats: Pat[] = [
-    { w: 3, len: 16, put: (z) => { const l = r3(); for (let i = 0; i < 6; i++) makeCoin(l, z - i * 3); } },
+    { w: 3, len: 22, put: (z) => { const l = r3(); for (let i = 0; i < 10; i++) makeCoin(l, z - i * 2.3); } },
+    { w: 1.5, len: 14, put: (z) => { // coin carpet: all three lanes
+      for (let i = 0; i < 6; i++) for (let l = 0; l < 3; l++) makeCoin(l, z - i * 2.4); } },
+    { w: 1.5, len: 22, put: (z) => { // two parallel lines — pick either
+      const skip = r3(); for (let i = 0; i < 9; i++) for (let l = 0; l < 3; l++) if (l !== skip) makeCoin(l, z - i * 2.4); } },
     { w: 2, len: 22, put: (z) => { // zigzag across lanes
       const dir = Math.random() < 0.5 ? 1 : -1;
-      for (let i = 0; i < 9; i++) { const k = Math.floor(i / 3); makeCoin(dir > 0 ? k : 2 - k, z - i * 2.6); } } },
+      for (let i = 0; i < 12; i++) { const k = Math.floor(i / 4); makeCoin(dir > 0 ? k : 2 - k, z - i * 1.9); } } },
     { w: first ? 1 : 3, len: 12, put: (z) => { // obstacle with a coin arc to jump through
       const l = r3(); makeObstacle(l, z - 6);
-      for (let i = 0; i < 5; i++) makeCoin(l, z - 2 - i * 2, 1.1 + Math.sin((i / 4) * Math.PI) * 1.6); } },
-    { w: 1.5, len: 24, put: (z) => { // jump pad then high coins
+      for (let i = 0; i < 7; i++) makeCoin(l, z - 1 - i * 1.7, 1.1 + Math.sin((i / 6) * Math.PI) * 1.6);
+      for (let i = 0; i < 4; i++) makeCoin((l + 1 + Math.floor(Math.random() * 2)) % 3, z - i * 3); } },
+    { w: 1.5, len: padArcLen + 6, put: (z) => { // jump pad, then coins laid exactly on the launch arc
       const l = r3(); makePadAt(l, z);
-      for (let i = 0; i < 7; i++) makeCoin(l, z - 4 - i * 2.4, 1.4 + Math.sin((i / 6) * Math.PI) * 3.4);
-      if (Math.random() < 0.4) makeGemAt(l, z - 11.2, 4.9); } },
+      const T = (2 * PAD_VY) / GRAVITY; // time in the air
+      const N = 8;
+      for (let i = 0; i < N; i++) {
+        const t = T * (0.1 + (0.85 * i) / (N - 1));
+        makeCoin(l, z - padSpeed * t, 0.9 + PAD_VY * t - 0.5 * GRAVITY * t * t);
+      }
+      if (Math.random() < 0.4) makeGemAt(l, z - padSpeed * T * 0.5, 0.9 + (PAD_VY * PAD_VY) / (2 * GRAVITY)); } },
     { w: first ? 0 : d.t < 0.1 ? 1 : 2.5, len: 10, put: (z) => { // walls: switch lanes
       const open = r3();
       const walls = [0, 1, 2].filter((l) => l !== open);
       (d.t < 0.35 ? [walls[Math.floor(Math.random() * 2)]] : walls).forEach((l) => makeWallAt(l, z - 4));
-      for (let i = 0; i < 4; i++) makeCoin(open, z - i * 2.5); } },
-    { w: d.t >= 0.25 && !first ? 1.5 : 0, len: 14, put: (z) => { makeSweeper(z - 7); } },
+      for (let i = 0; i < 7; i++) makeCoin(open, z + 4 - i * 2.2); } },
+    { w: d.t >= 0.25 && !first ? 1.5 : 0, len: 14, put: (z) => { makeSweeper(z - 7); for (let i = 0; i < 6; i++) makeCoin(1, z - i * 2.6, 2.4); } },
     { w: d.t >= 0.5 && !first ? 1.5 : 0, len: 10, put: (z) => { // two jumpable obstacles side by side
       const open = r3(); [0, 1, 2].filter((l) => l !== open).forEach((l) => makeObstacle(l, z - 5));
-      makeCoin(open, z - 5); } },
+      for (let i = 0; i < 5; i++) makeCoin(open, z - 1 - i * 2); } },
     { w: 0.8, len: 6, put: (z) => { // power-up (one per segment at most)
       if (powerPlaced) { makeGemAt(r3(), z - 3); return; }
       powerPlaced = true;
@@ -736,7 +748,10 @@ function spawnSegment() {
     const p = pickPat();
     if (z - p.len < end) break;
     p.put(z);
-    z -= p.len + 3 + Math.random() * 4;
+    const gap = 3 + Math.random() * 4;
+    // little coin trail through the gap so there's always something to collect
+    if (gap > 4) { const l = r3(); makeCoin(l, z - p.len - gap * 0.35); makeCoin(l, z - p.len - gap * 0.7); }
+    z -= p.len + gap;
   }
 }
 
@@ -864,12 +879,31 @@ function setBoost(on: boolean) {
   state.boost = on;
   $('boostBtn').classList.toggle('held', on);
 }
-window.addEventListener('keyup', (e) => { if (e.key === 'ArrowUp' || e.key === 'w') setBoost(false); });
-window.addEventListener('blur', () => setBoost(false));
+// holding left/right (keys or the on-screen arrows) keeps changing lanes until the edge
+const KEY_REPEAT_MS = 200;
+let sideHold = 0, sideDir = 0;
+function holdSide(dir: -1 | 1) {
+  if (sideDir === dir && sideHold) return;
+  stopSide();
+  sideDir = dir;
+  move(dir);
+  sideHold = window.setInterval(() => { if (state.phase === 'play') move(dir); }, KEY_REPEAT_MS);
+}
+function stopSide(dir?: number) {
+  if (dir !== undefined && dir !== sideDir) return; // releasing the other key doesn't stop this one
+  if (sideHold) clearInterval(sideHold);
+  sideHold = 0; sideDir = 0;
+}
+const keyDir = (k: string) => (k === 'ArrowLeft' || k === 'a' ? -1 : k === 'ArrowRight' || k === 'd' ? 1 : 0);
+window.addEventListener('keyup', (e) => {
+  if (e.key === 'ArrowUp' || e.key === 'w') setBoost(false);
+  const d = keyDir(e.key); if (d) stopSide(d);
+});
+window.addEventListener('blur', () => { setBoost(false); stopSide(); });
 window.addEventListener('keydown', (e) => {
-  if (e.repeat) return;
-  if (e.key === 'ArrowLeft' || e.key === 'a') move(-1);
-  else if (e.key === 'ArrowRight' || e.key === 'd') move(1);
+  if (e.repeat) return; // our own timer handles repeats at a steady rate
+  const kd = keyDir(e.key);
+  if (kd) { e.preventDefault(); holdSide(kd as -1 | 1); }
   else if (e.key === ' ') { e.preventDefault(); jump(); }
   else if (e.key === 'ArrowUp' || e.key === 'w') { e.preventDefault(); setBoost(true); }
   else if (e.key === 'Escape' && state.phase === 'play') pause();
@@ -885,8 +919,11 @@ canvas.addEventListener('pointerup', (e) => {
   if (Math.abs(dx) > Math.abs(dy)) move(dx > 0 ? 1 : -1);
   else if (dy < 0) jump();
 });
-$('leftBtn').addEventListener('pointerdown', () => move(-1));
-$('rightBtn').addEventListener('pointerdown', () => move(1));
+for (const [id, dir] of [['leftBtn', -1], ['rightBtn', 1]] as const) {
+  const b = $(id);
+  b.addEventListener('pointerdown', (e) => { try { b.setPointerCapture(e.pointerId); } catch { /* ignore */ } holdSide(dir); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((ev) => b.addEventListener(ev, () => stopSide(dir)));
+}
 $('jumpBtn').addEventListener('pointerdown', jump);
 {
   // joystick: push left/right = one lane, keep holding = keep moving every REPEAT_MS until the edge;
@@ -988,7 +1025,7 @@ $('jumpBtn').addEventListener('pointerdown', jump);
 }
 $('speakBtn').addEventListener('click', () => { unlockSpeech(); if (state.gate) say(state.gate.answer, 'ko'); });
 
-function pause() { setBoost(false); state.phase = 'pause'; show('pauseScreen'); }
+function pause() { setBoost(false); stopSide(); state.phase = 'pause'; show('pauseScreen'); }
 $('pauseBtn').addEventListener('click', pause);
 $('resumeBtn').addEventListener('click', () => {
   unlockSpeech(); hide('pauseScreen'); state.phase = 'play'; last = performance.now(); });
@@ -1166,7 +1203,7 @@ $('startBtn').addEventListener('click', async () => {
   unlockSpeech();
   actx ??= new AudioContext();
   if (actx.state === 'suspended') await actx.resume();
-  await document.fonts.load('700 80px Fredoka').catch(() => undefined);
+  await Promise.all(['500 80px Fredoka', '700 80px Fredoka'].map((f) => document.fonts.load(f))).catch(() => undefined);
   openMap();
 });
 
@@ -1291,7 +1328,8 @@ function step(dt: number) {
       const footY = state.y;
       switch (t.kind) {
         case 'coin': case 'gem':
-          if (Math.abs(m.position.y - (footY + 0.9)) < 1.2) collect(t);
+          // on a pad launch the coins sit on the flight arc: take every one in this lane
+          if (state.padFlight || Math.abs(m.position.y - (footY + 0.9)) < 1.2) collect(t);
           break;
         case 'heart':
           t.alive = false; scene.remove(m); gainHeart();
@@ -1300,7 +1338,7 @@ function step(dt: number) {
           t.alive = false; scene.remove(m); grantPower(t.power!);
           break;
         case 'pad':
-          if (footY < 0.35) { state.vy = JUMP_V * 1.5; tone(300, 0.3, 'sine', 0.12, 1200); const top = m.getObjectByName('padTop'); if (top) top.position.y = 0.95; }
+          if (footY < 0.35) { state.vy = PAD_VY; state.padFlight = true; tone(300, 0.3, 'sine', 0.12, 1200); const top = m.getObjectByName('padTop'); if (top) top.position.y = 0.95; }
           break;
         case 'wall':
           if (Math.abs(pz) < 0.6) hitObstacle(t, '벽');
@@ -1326,7 +1364,7 @@ function step(dt: number) {
   if (playing) {
     state.vy -= GRAVITY * dt;
     state.y = Math.max(0, state.y + state.vy * dt);
-    if (state.y === 0) state.vy = 0;
+    if (state.y === 0) { state.vy = 0; state.padFlight = false; }
   }
   player.position.set(state.x, state.y, 0);
   player.rotation.z = (state.x - prevX) * -4;
