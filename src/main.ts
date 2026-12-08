@@ -234,23 +234,29 @@ shadowBlob.rotation.x = -Math.PI / 2; shadowBlob.position.y = 0.02;
 scene.add(shadowBlob);
 
 // ---------- word gates ----------
+// word sign texture: high-res, text fills the sign so it stays readable from far away
 function wordTexture(text: string): THREE.CanvasTexture {
+  const W = 1024, H = 480;
   const c = document.createElement('canvas');
-  c.width = 512; c.height = 256;
+  c.width = W; c.height = H;
   const g = c.getContext('2d')!;
   g.fillStyle = '#1d3b2f';
-  roundRect(g, 0, 0, 512, 256, 56); g.fill();
+  roundRect(g, 0, 0, W, H, 90); g.fill();
   g.fillStyle = '#ffffff';
-  roundRect(g, 14, 14, 484, 228, 44); g.fill();
-  let size = 120;
+  roundRect(g, 22, 22, W - 44, H - 44, 72); g.fill();
+  let size = 330;
   g.font = `700 ${size}px Fredoka, sans-serif`;
-  while (g.measureText(text).width > 440 && size > 50) { size -= 6; g.font = `700 ${size}px Fredoka, sans-serif`; }
-  g.fillStyle = '#1d3b2f';
+  while (g.measureText(text).width > W - 90 && size > 120) { size -= 10; g.font = `700 ${size}px Fredoka, sans-serif`; }
   g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillText(text, 256, 136);
+  g.lineJoin = 'round';
+  g.lineWidth = size * 0.06; // slight outline thickens strokes for distance
+  g.strokeStyle = '#1d3b2f';
+  g.strokeText(text, W / 2, H / 2 + size * 0.06);
+  g.fillStyle = '#1d3b2f';
+  g.fillText(text, W / 2, H / 2 + size * 0.06);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 4;
+  t.anisotropy = renderer.capabilities.getMaxAnisotropy();
   return t;
 }
 function roundRect(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
@@ -270,9 +276,10 @@ function makeGate(answer: WordItem, options: string[]): Gate {
   const group = new THREE.Group();
   const panels: THREE.Mesh[] = [];
   options.forEach((w, i) => {
-    const mat = new THREE.MeshBasicMaterial({ map: wordTexture(w), transparent: true });
-    const panel = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 0.95), mat);
+    const mat = new THREE.MeshBasicMaterial({ map: wordTexture(w), transparent: true, fog: false }); // signs ignore fog so they read from far
+    const panel = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 0.98), mat);
     panel.position.set(LANES[i], 2.9, 0);
+    panel.userData.lane = i;
     group.add(panel);
     panels.push(panel);
     for (const dx of [-0.85, 0.85]) {
@@ -673,6 +680,7 @@ function spawnGate() {
   const options = shuffle([answer.word, ...others]);
   state.gate = makeGate(answer, options);
   $('promptMeaning').textContent = answer.meaning;
+  const bub = $('bubble'); bub.textContent = answer.meaning; bub.classList.remove('pop'); void bub.offsetWidth; bub.classList.add('pop');
   const p = $('prompt'); p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump');
   // wait for the previous English answer to finish, then a pause, then the Korean prompt
   const token = ++promptToken;
@@ -867,9 +875,10 @@ window.addEventListener('keydown', (e) => {
   else if (e.key === 'Escape' && state.phase === 'play') pause();
 });
 let touchStart: { x: number; y: number } | null = null;
-canvas.addEventListener('pointerdown', (e) => { touchStart = { x: e.clientX, y: e.clientY }; });
+// mouse swipes on desktop; touch screens use the whole-screen stick below
+canvas.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'touch') touchStart = { x: e.clientX, y: e.clientY }; });
 canvas.addEventListener('pointerup', (e) => {
-  if (!touchStart) return;
+  if (!touchStart || e.pointerType === 'touch') return;
   const dx = e.clientX - touchStart.x, dy = e.clientY - touchStart.y;
   touchStart = null;
   if (Math.abs(dx) < 30 && Math.abs(dy) < 30) return;
@@ -905,21 +914,35 @@ $('jumpBtn').addEventListener('pointerdown', jump);
     holdTimer = window.setInterval(() => { if (state.phase === 'play') move(dir); }, REPEAT_MS);
   };
   const reset = () => {
-    active = false; armed = true; axis = 'none'; holdDir = 0;
+    active = false; armed = true; axis = 'none'; holdDir = 0; stickPointer = -1;
     stopHold();
     upEnd();
     knob.style.transform = '';
     jog.classList.remove('active');
     setBoost(false);
   };
+  let stickPointer = -1;
   jog.addEventListener('pointerdown', (e) => {
     e.preventDefault();
     const r = jog.getBoundingClientRect();
     cx = r.left + r.width / 2; cy = r.top + r.height / 2;
-    active = true; jog.classList.add('active');
+    active = true; stickPointer = e.pointerId; jog.classList.add('active');
     try { jog.setPointerCapture(e.pointerId); } catch { /* keep working without capture */ }
   });
-  jog.addEventListener('pointermove', (e) => {
+  // phones: the whole screen is the stick — wherever the finger lands becomes the centre
+  canvas.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'touch' || active || state.phase !== 'play') return;
+    e.preventDefault();
+    cx = e.clientX; cy = e.clientY;
+    active = true; stickPointer = e.pointerId;
+    try { canvas.setPointerCapture(e.pointerId); } catch { /* keep working without capture */ }
+  });
+  canvas.addEventListener('pointermove', (e) => { if (e.pointerId === stickPointer) onStickMove(e); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((ev) => canvas.addEventListener(ev, (e) => {
+    if ((e as PointerEvent).pointerId === stickPointer) reset();
+  }));
+  jog.addEventListener('pointermove', (e) => onStickMove(e));
+  function onStickMove(e: PointerEvent) {
     if (!active) return;
     let dx = e.clientX - cx, dy = e.clientY - cy;
     const d = Math.hypot(dx, dy);
@@ -954,7 +977,7 @@ $('jumpBtn').addEventListener('pointerdown', jump);
       if (dir && (armed || dir !== holdDir)) { startHold(dir); holdDir = dir; armed = false; }
       else if (!dir) { stopHold(); armed = true; holdDir = 0; }
     }
-  });
+  }
   ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((ev) => jog.addEventListener(ev, reset));
 }
 {
@@ -1150,6 +1173,22 @@ $('startBtn').addEventListener('click', async () => {
 // ---------- loop ----------
 // limb swing direction per part name (fox legs / human legs & arms)
 const SWING: Record<string, number> = { legFL: 1, legBR: 1, legFR: -1, legBL: -1, legL: 1, legR: -1, armL: -1, armR: 1 };
+// keep the meaning bubble just to the upper-right of the runner's head
+const bubbleAnchor = new THREE.Vector3();
+function placeBubble() {
+  const bub = $('bubble');
+  const show = state.phase === 'play' && !!state.gate && !state.gate.resolved;
+  bub.classList.toggle('hidden', !show);
+  if (!show) return;
+  const box = new THREE.Box3().setFromObject(foxBody);
+  bubbleAnchor.set(box.max.x, box.max.y - (box.max.y - box.min.y) * 0.15, 0).project(camera);
+  const w = window.innerWidth, h = window.innerHeight;
+  let x = (bubbleAnchor.x * 0.5 + 0.5) * w + 14;
+  const y = (-bubbleAnchor.y * 0.5 + 0.5) * h;
+  x = Math.min(x, w - bub.offsetWidth - 8); // stay on screen on narrow phones
+  bub.style.left = `${x}px`;
+  bub.style.top = `${y}px`;
+}
 let baseFov = 55;
 function resize() {
   const w = window.innerWidth, h = window.innerHeight;
@@ -1169,6 +1208,7 @@ function tick(now: number) {
   last = now;
   step(dt);
   renderer.render(scene, camera);
+  placeBubble();
 }
 if (import.meta.env.DEV) {
   // dev-only: advance the simulation without relying on rAF timing
@@ -1204,6 +1244,14 @@ function step(dt: number) {
     // gates
     if (state.gate) {
       state.gate.group.position.z += dz;
+      // signs are drawn larger (and spread apart) while far away, shrinking to normal as they arrive
+      const far = THREE.MathUtils.clamp((-state.gate.group.position.z - 14) / 55, 0, 1);
+      const sc = 1 + 2.0 * far;
+      for (const pnl of state.gate.panels) {
+        pnl.scale.setScalar(sc);
+        pnl.position.x = LANES[pnl.userData.lane] * sc;
+        pnl.position.y = 2.9 + (sc - 1) * 0.45;
+      }
       if (state.gate.group.position.z >= 0 && !state.gate.resolved) resolveGate(state.gate);
     }
     state.oldGates = state.oldGates.filter((g) => {
