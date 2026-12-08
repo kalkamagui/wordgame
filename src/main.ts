@@ -527,7 +527,33 @@ let speechDone: Promise<void> = Promise.resolve();
 // Phones (iOS Safari especially) only allow speech after it has been started once inside a tap.
 // Call this from every tap that leads into a stage.
 let speechUnlocked = false;
+// Recorded clips in public/audio/{en,ko}/<word>.mp3 (made by scripts/*). They play on every phone and
+// in in-app browsers; the browser's own voice is only a fallback if a clip can't load.
+const clip = new Audio();
+clip.preload = 'auto';
+const clipUrl = (lang: 'en' | 'ko', word: string) => `./audio/${lang}/${encodeURIComponent(word)}.mp3`;
+let clipUnlocked = false;
+function say(item: WordItem, lang: 'en' | 'ko'): Promise<void> {
+  const text = lang === 'en' ? item.word : spoken(item.meaning);
+  speechDone = new Promise<void>((res) => {
+    let settled = false;
+    const done = () => { if (!settled) { settled = true; res(); } };
+    const fallback = () => { if (!settled) { settled = true; speak(text, lang).then(res); } };
+    clip.onended = done;
+    clip.onerror = fallback;
+    clip.pause();
+    clip.src = clipUrl(lang, item.word);
+    clip.play().catch(fallback);
+    setTimeout(done, 5000); // safety
+  });
+  return speechDone;
+}
 function unlockSpeech() {
+  if (!clipUnlocked) { // first play() must happen inside a tap on iOS/Android
+    clipUnlocked = true;
+    clip.src = './audio/silence.mp3';
+    clip.play().catch(() => { clipUnlocked = false; });
+  }
   if (!('speechSynthesis' in window)) return;
   speechSynthesis.resume();
   if (!enVoice && !koVoice) pickVoice();
@@ -549,15 +575,15 @@ function speak(text: string, lang: 'en' | 'ko' = 'en'): Promise<void> {
   u.rate = lang === 'en' ? 0.85 : 1;
   const v = lang === 'en' ? enVoice : koVoice;
   if (v) u.voice = v;
-  speechDone = new Promise<void>((res) => {
+  const done = new Promise<void>((res) => {
     u.onend = u.onerror = () => res();
     setTimeout(res, 4000); // safety: some browsers never fire onend
   });
   if (busy) setTimeout(() => speechSynthesis.speak(u), 60); else speechSynthesis.speak(u);
-  return speechDone;
+  return done;
 }
 // what the Korean voice reads: drop on-screen hints like "말(동물)" → "말"
-const spoken = (meaning: string) => meaning.replace(/\(.*?\)/g, '').trim();
+const spoken = (meaning: string) => meaning.replace(/\(.*?\)/g, '').replace(/~/g, '').trim();
 // pause after the English answer before the next Korean prompt
 const PAUSE_AFTER_ANSWER_MS = 500;
 let promptToken = 0;
@@ -633,7 +659,7 @@ function spawnGate() {
   const token = ++promptToken;
   speechDone
     .then(() => new Promise((r) => setTimeout(r, PAUSE_AFTER_ANSWER_MS)))
-    .then(() => { if (token === promptToken && state.phase === 'play' && state.gate?.answer === answer) speak(spoken(answer.meaning), 'ko'); });
+    .then(() => { if (token === promptToken && state.phase === 'play' && state.gate?.answer === answer) say(answer, 'ko'); });
 }
 
 // lays out coins/ghosts between the player and a new gate
@@ -715,7 +741,7 @@ function resolveGate(g: Gate) {
   }
   (panel.material as THREE.MeshBasicMaterial).color.set(ok ? 0xbff5c8 : 0xfff3a0);
   g.panels.forEach((p, i) => { if (p !== panel) (p.material as THREE.MeshBasicMaterial).opacity = 0.35; void i; });
-  speak(g.answer.word);
+  say(g.answer, 'en');
   setCombo();
   updateHud();
   state.oldGates.push(g);
@@ -834,7 +860,9 @@ $('jumpBtn').addEventListener('pointerdown', jump);
   // joystick: push left/right = one lane, keep holding = keep moving every REPEAT_MS until the edge;
   // quick flick up (released within TAP_MS) = jump, hold up longer = boost
   const jog = $('jog'), knob = $('jogKnob');
-  const R = 46, TRIG = 26, REARM = 12;
+  const R = 46, TRIG = 26, CENTER = 14;
+  let axis: 'none' | 'h' | 'v' = 'none';
+  let holdDir = 0;
   const REPEAT_MS = 200, TAP_MS = 250;
   let upSince = 0, upTimer = 0;
   const upEnd = () => {
@@ -852,7 +880,7 @@ $('jumpBtn').addEventListener('pointerdown', jump);
     holdTimer = window.setInterval(() => { if (state.phase === 'play') move(dir); }, REPEAT_MS);
   };
   const reset = () => {
-    active = false; armed = true;
+    active = false; armed = true; axis = 'none'; holdDir = 0;
     stopHold();
     upEnd();
     knob.style.transform = '';
@@ -872,13 +900,28 @@ $('jumpBtn').addEventListener('pointerdown', jump);
     const d = Math.hypot(dx, dy);
     if (d > R) { dx = (dx / d) * R; dy = (dy / d) * R; }
     knob.style.transform = `translate(${dx}px, ${dy}px)`;
-    if (armed && Math.abs(dx) > TRIG && Math.abs(dx) > Math.abs(dy) * 0.8) { startHold(dx > 0 ? 1 : -1); armed = false; }
-    else if (Math.abs(dx) < REARM) { armed = true; stopHold(); }
-    const up = dy < -TRIG && Math.abs(dy) > Math.abs(dx) * 0.8;
-    if (up && !upSince) {
-      upSince = performance.now();
-      upTimer = window.setTimeout(() => { upTimer = 0; if (upSince) setBoost(true); }, TAP_MS); // held → boost
-    } else if (!up && upSince && dy > -REARM) upEnd();
+    // Axis lock: the first clear direction of a push wins (left/right OR up) until the knob
+    // comes back near the centre, so a sideways push that drifts upward never jumps/boosts.
+    if (d < CENTER) {
+      if (axis === 'h') { stopHold(); armed = true; }
+      if (axis === 'v') upEnd();
+      axis = 'none';
+      return;
+    }
+    if (axis === 'none' && d > TRIG) {
+      if (Math.abs(dx) >= Math.abs(dy)) axis = 'h';
+      else if (dy < 0 && -dy > Math.abs(dx) * 1.5) axis = 'v';
+      else return; // downward or too diagonal: wait for a clearer direction
+      if (axis === 'v') {
+        upSince = performance.now();
+        upTimer = window.setTimeout(() => { upTimer = 0; if (upSince) setBoost(true); }, TAP_MS); // held → boost
+      }
+    }
+    if (axis === 'h') {
+      const dir = dx > TRIG ? 1 : dx < -TRIG ? -1 : 0;
+      if (dir && (armed || dir !== holdDir)) { startHold(dir); holdDir = dir; armed = false; }
+      else if (!dir) { stopHold(); armed = true; holdDir = 0; }
+    }
   });
   ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((ev) => jog.addEventListener(ev, reset));
 }
@@ -888,7 +931,7 @@ $('jumpBtn').addEventListener('pointerdown', jump);
   ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((ev) => b.addEventListener(ev, () => setBoost(false)));
   b.addEventListener('contextmenu', (e) => e.preventDefault());
 }
-$('speakBtn').addEventListener('click', () => { unlockSpeech(); if (state.gate) speak(spoken(state.gate.answer.meaning), 'ko'); });
+$('speakBtn').addEventListener('click', () => { unlockSpeech(); if (state.gate) say(state.gate.answer, 'ko'); });
 
 function pause() { setBoost(false); state.phase = 'pause'; show('pauseScreen'); }
 $('pauseBtn').addEventListener('click', pause);
