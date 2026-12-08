@@ -1,0 +1,4039 @@
+{
+ "source": "2022 개정 영어과 교육과정 [별표 3] 기본 어휘 중 *표(초등 권장) 단어",
+ "count": 800,
+ "words": [
+  {
+   "id": 1,
+   "word": "a",
+   "variants": []
+  },
+  {
+   "id": 2,
+   "word": "about",
+   "variants": []
+  },
+  {
+   "id": 3,
+   "word": "above",
+   "variants": []
+  },
+  {
+   "id": 4,
+   "word": "across",
+   "variants": []
+  },
+  {
+   "id": 5,
+   "word": "act",
+   "variants": []
+  },
+  {
+   "id": 6,
+   "word": "add",
+   "variants": []
+  },
+  {
+   "id": 7,
+   "word": "address",
+   "variants": []
+  },
+  {
+   "id": 8,
+   "word": "adult",
+   "variants": []
+  },
+  {
+   "id": 9,
+   "word": "afraid",
+   "variants": []
+  },
+  {
+   "id": 10,
+   "word": "after",
+   "variants": []
+  },
+  {
+   "id": 11,
+   "word": "afternoon",
+   "variants": []
+  },
+  {
+   "id": 12,
+   "word": "again",
+   "variants": []
+  },
+  {
+   "id": 13,
+   "word": "against",
+   "variants": []
+  },
+  {
+   "id": 14,
+   "word": "age",
+   "variants": []
+  },
+  {
+   "id": 15,
+   "word": "ago",
+   "variants": []
+  },
+  {
+   "id": 16,
+   "word": "agree",
+   "variants": []
+  },
+  {
+   "id": 17,
+   "word": "ahead",
+   "variants": []
+  },
+  {
+   "id": 18,
+   "word": "air",
+   "variants": []
+  },
+  {
+   "id": 19,
+   "word": "airplane",
+   "variants": [
+    "aeroplane"
+   ]
+  },
+  {
+   "id": 20,
+   "word": "album",
+   "variants": []
+  },
+  {
+   "id": 21,
+   "word": "all",
+   "variants": []
+  },
+  {
+   "id": 22,
+   "word": "almost",
+   "variants": []
+  },
+  {
+   "id": 23,
+   "word": "alone",
+   "variants": []
+  },
+  {
+   "id": 24,
+   "word": "along",
+   "variants": []
+  },
+  {
+   "id": 25,
+   "word": "already",
+   "variants": []
+  },
+  {
+   "id": 26,
+   "word": "alright",
+   "variants": []
+  },
+  {
+   "id": 27,
+   "word": "also",
+   "variants": []
+  },
+  {
+   "id": 28,
+   "word": "always",
+   "variants": []
+  },
+  {
+   "id": 29,
+   "word": "and",
+   "variants": []
+  },
+  {
+   "id": 30,
+   "word": "animal",
+   "variants": []
+  },
+  {
+   "id": 31,
+   "word": "another",
+   "variants": []
+  },
+  {
+   "id": 32,
+   "word": "answer",
+   "variants": []
+  },
+  {
+   "id": 33,
+   "word": "any",
+   "variants": []
+  },
+  {
+   "id": 34,
+   "word": "apartment",
+   "variants": []
+  },
+  {
+   "id": 35,
+   "word": "apple",
+   "variants": []
+  },
+  {
+   "id": 36,
+   "word": "area",
+   "variants": []
+  },
+  {
+   "id": 37,
+   "word": "arm",
+   "variants": []
+  },
+  {
+   "id": 38,
+   "word": "around",
+   "variants": []
+  },
+  {
+   "id": 39,
+   "word": "arrive",
+   "variants": []
+  },
+  {
+   "id": 40,
+   "word": "art",
+   "variants": []
+  },
+  {
+   "id": 41,
+   "word": "as",
+   "variants": []
+  },
+  {
+   "id": 42,
+   "word": "ask",
+   "variants": []
+  },
+  {
+   "id": 43,
+   "word": "at",
+   "variants": []
+  },
+  {
+   "id": 44,
+   "word": "aunt",
+   "variants": []
+  },
+  {
+   "id": 45,
+   "word": "autumn",
+   "variants": []
+  },
+  {
+   "id": 46,
+   "word": "away",
+   "variants": []
+  },
+  {
+   "id": 47,
+   "word": "baby",
+   "variants": []
+  },
+  {
+   "id": 48,
+   "word": "back",
+   "variants": []
+  },
+  {
+   "id": 49,
+   "word": "bad",
+   "variants": []
+  },
+  {
+   "id": 50,
+   "word": "badminton",
+   "variants": []
+  },
+  {
+   "id": 51,
+   "word": "bag",
+   "variants": []
+  },
+  {
+   "id": 52,
+   "word": "bake",
+   "variants": []
+  },
+  {
+   "id": 53,
+   "word": "ball",
+   "variants": []
+  },
+  {
+   "id": 54,
+   "word": "banana",
+   "variants": []
+  },
+  {
+   "id": 55,
+   "word": "bank",
+   "variants": []
+  },
+  {
+   "id": 56,
+   "word": "base",
+   "variants": []
+  },
+  {
+   "id": 57,
+   "word": "baseball",
+   "variants": []
+  },
+  {
+   "id": 58,
+   "word": "basket",
+   "variants": []
+  },
+  {
+   "id": 59,
+   "word": "basketball",
+   "variants": []
+  },
+  {
+   "id": 60,
+   "word": "bat",
+   "variants": []
+  },
+  {
+   "id": 61,
+   "word": "bath",
+   "variants": []
+  },
+  {
+   "id": 62,
+   "word": "be",
+   "variants": []
+  },
+  {
+   "id": 63,
+   "word": "beach",
+   "variants": []
+  },
+  {
+   "id": 64,
+   "word": "bear",
+   "variants": []
+  },
+  {
+   "id": 65,
+   "word": "beauty",
+   "variants": []
+  },
+  {
+   "id": 66,
+   "word": "because",
+   "variants": []
+  },
+  {
+   "id": 67,
+   "word": "become",
+   "variants": []
+  },
+  {
+   "id": 68,
+   "word": "bed",
+   "variants": []
+  },
+  {
+   "id": 69,
+   "word": "bee",
+   "variants": []
+  },
+  {
+   "id": 70,
+   "word": "beef",
+   "variants": []
+  },
+  {
+   "id": 71,
+   "word": "before",
+   "variants": []
+  },
+  {
+   "id": 72,
+   "word": "begin",
+   "variants": []
+  },
+  {
+   "id": 73,
+   "word": "behind",
+   "variants": []
+  },
+  {
+   "id": 74,
+   "word": "believe",
+   "variants": []
+  },
+  {
+   "id": 75,
+   "word": "bell",
+   "variants": []
+  },
+  {
+   "id": 76,
+   "word": "below",
+   "variants": []
+  },
+  {
+   "id": 77,
+   "word": "belt",
+   "variants": []
+  },
+  {
+   "id": 78,
+   "word": "beside",
+   "variants": []
+  },
+  {
+   "id": 79,
+   "word": "between",
+   "variants": []
+  },
+  {
+   "id": 80,
+   "word": "big",
+   "variants": []
+  },
+  {
+   "id": 81,
+   "word": "bike",
+   "variants": []
+  },
+  {
+   "id": 82,
+   "word": "bill",
+   "variants": []
+  },
+  {
+   "id": 83,
+   "word": "bird",
+   "variants": []
+  },
+  {
+   "id": 84,
+   "word": "birth",
+   "variants": []
+  },
+  {
+   "id": 85,
+   "word": "biscuit",
+   "variants": []
+  },
+  {
+   "id": 86,
+   "word": "black",
+   "variants": []
+  },
+  {
+   "id": 87,
+   "word": "blood",
+   "variants": []
+  },
+  {
+   "id": 88,
+   "word": "blue",
+   "variants": []
+  },
+  {
+   "id": 89,
+   "word": "board",
+   "variants": []
+  },
+  {
+   "id": 90,
+   "word": "boat",
+   "variants": []
+  },
+  {
+   "id": 91,
+   "word": "body",
+   "variants": []
+  },
+  {
+   "id": 92,
+   "word": "bone",
+   "variants": []
+  },
+  {
+   "id": 93,
+   "word": "book",
+   "variants": []
+  },
+  {
+   "id": 94,
+   "word": "borrow",
+   "variants": []
+  },
+  {
+   "id": 95,
+   "word": "both",
+   "variants": []
+  },
+  {
+   "id": 96,
+   "word": "bottle",
+   "variants": []
+  },
+  {
+   "id": 97,
+   "word": "bottom",
+   "variants": []
+  },
+  {
+   "id": 98,
+   "word": "box",
+   "variants": []
+  },
+  {
+   "id": 99,
+   "word": "boy",
+   "variants": []
+  },
+  {
+   "id": 100,
+   "word": "brave",
+   "variants": []
+  },
+  {
+   "id": 101,
+   "word": "bread",
+   "variants": []
+  },
+  {
+   "id": 102,
+   "word": "break",
+   "variants": []
+  },
+  {
+   "id": 103,
+   "word": "breakfast",
+   "variants": []
+  },
+  {
+   "id": 104,
+   "word": "bridge",
+   "variants": []
+  },
+  {
+   "id": 105,
+   "word": "bright",
+   "variants": []
+  },
+  {
+   "id": 106,
+   "word": "bring",
+   "variants": []
+  },
+  {
+   "id": 107,
+   "word": "brother",
+   "variants": []
+  },
+  {
+   "id": 108,
+   "word": "brown",
+   "variants": []
+  },
+  {
+   "id": 109,
+   "word": "brush",
+   "variants": []
+  },
+  {
+   "id": 110,
+   "word": "build",
+   "variants": []
+  },
+  {
+   "id": 111,
+   "word": "burn",
+   "variants": []
+  },
+  {
+   "id": 112,
+   "word": "bus",
+   "variants": []
+  },
+  {
+   "id": 113,
+   "word": "business",
+   "variants": []
+  },
+  {
+   "id": 114,
+   "word": "busy",
+   "variants": []
+  },
+  {
+   "id": 115,
+   "word": "but",
+   "variants": []
+  },
+  {
+   "id": 116,
+   "word": "butter",
+   "variants": []
+  },
+  {
+   "id": 117,
+   "word": "button",
+   "variants": []
+  },
+  {
+   "id": 118,
+   "word": "buy",
+   "variants": []
+  },
+  {
+   "id": 119,
+   "word": "by",
+   "variants": []
+  },
+  {
+   "id": 120,
+   "word": "cake",
+   "variants": []
+  },
+  {
+   "id": 121,
+   "word": "call",
+   "variants": []
+  },
+  {
+   "id": 122,
+   "word": "camera",
+   "variants": []
+  },
+  {
+   "id": 123,
+   "word": "camp",
+   "variants": []
+  },
+  {
+   "id": 124,
+   "word": "campaign",
+   "variants": []
+  },
+  {
+   "id": 125,
+   "word": "can",
+   "variants": []
+  },
+  {
+   "id": 126,
+   "word": "candy",
+   "variants": []
+  },
+  {
+   "id": 127,
+   "word": "cap",
+   "variants": []
+  },
+  {
+   "id": 128,
+   "word": "car",
+   "variants": []
+  },
+  {
+   "id": 129,
+   "word": "card",
+   "variants": []
+  },
+  {
+   "id": 130,
+   "word": "care",
+   "variants": []
+  },
+  {
+   "id": 131,
+   "word": "carrot",
+   "variants": []
+  },
+  {
+   "id": 132,
+   "word": "carry",
+   "variants": []
+  },
+  {
+   "id": 133,
+   "word": "case",
+   "variants": []
+  },
+  {
+   "id": 134,
+   "word": "cash",
+   "variants": []
+  },
+  {
+   "id": 135,
+   "word": "cat",
+   "variants": []
+  },
+  {
+   "id": 136,
+   "word": "catch",
+   "variants": []
+  },
+  {
+   "id": 137,
+   "word": "center",
+   "variants": []
+  },
+  {
+   "id": 138,
+   "word": "certain",
+   "variants": []
+  },
+  {
+   "id": 139,
+   "word": "chair",
+   "variants": []
+  },
+  {
+   "id": 140,
+   "word": "chance",
+   "variants": []
+  },
+  {
+   "id": 141,
+   "word": "change",
+   "variants": []
+  },
+  {
+   "id": 142,
+   "word": "cheap",
+   "variants": []
+  },
+  {
+   "id": 143,
+   "word": "check",
+   "variants": [
+    "cheque"
+   ]
+  },
+  {
+   "id": 144,
+   "word": "cheese",
+   "variants": []
+  },
+  {
+   "id": 145,
+   "word": "chicken",
+   "variants": []
+  },
+  {
+   "id": 146,
+   "word": "child",
+   "variants": []
+  },
+  {
+   "id": 147,
+   "word": "chocolate",
+   "variants": []
+  },
+  {
+   "id": 148,
+   "word": "choose",
+   "variants": []
+  },
+  {
+   "id": 149,
+   "word": "church",
+   "variants": []
+  },
+  {
+   "id": 150,
+   "word": "circle",
+   "variants": []
+  },
+  {
+   "id": 151,
+   "word": "city",
+   "variants": []
+  },
+  {
+   "id": 152,
+   "word": "class",
+   "variants": []
+  },
+  {
+   "id": 153,
+   "word": "clean",
+   "variants": []
+  },
+  {
+   "id": 154,
+   "word": "clear",
+   "variants": []
+  },
+  {
+   "id": 155,
+   "word": "clever",
+   "variants": []
+  },
+  {
+   "id": 156,
+   "word": "climb",
+   "variants": []
+  },
+  {
+   "id": 157,
+   "word": "clock",
+   "variants": []
+  },
+  {
+   "id": 158,
+   "word": "close",
+   "variants": []
+  },
+  {
+   "id": 159,
+   "word": "clothes",
+   "variants": []
+  },
+  {
+   "id": 160,
+   "word": "cloud",
+   "variants": []
+  },
+  {
+   "id": 161,
+   "word": "club",
+   "variants": []
+  },
+  {
+   "id": 162,
+   "word": "coat",
+   "variants": []
+  },
+  {
+   "id": 163,
+   "word": "coffee",
+   "variants": []
+  },
+  {
+   "id": 164,
+   "word": "cold",
+   "variants": []
+  },
+  {
+   "id": 165,
+   "word": "collect",
+   "variants": []
+  },
+  {
+   "id": 166,
+   "word": "college",
+   "variants": []
+  },
+  {
+   "id": 167,
+   "word": "color",
+   "variants": [
+    "colour"
+   ]
+  },
+  {
+   "id": 168,
+   "word": "come",
+   "variants": []
+  },
+  {
+   "id": 169,
+   "word": "comic",
+   "variants": []
+  },
+  {
+   "id": 170,
+   "word": "company",
+   "variants": []
+  },
+  {
+   "id": 171,
+   "word": "compute",
+   "variants": []
+  },
+  {
+   "id": 172,
+   "word": "condition",
+   "variants": []
+  },
+  {
+   "id": 173,
+   "word": "congratulate",
+   "variants": []
+  },
+  {
+   "id": 174,
+   "word": "control",
+   "variants": []
+  },
+  {
+   "id": 175,
+   "word": "cook",
+   "variants": []
+  },
+  {
+   "id": 176,
+   "word": "cookie",
+   "variants": [
+    "cooky"
+   ]
+  },
+  {
+   "id": 177,
+   "word": "cool",
+   "variants": []
+  },
+  {
+   "id": 178,
+   "word": "corner",
+   "variants": []
+  },
+  {
+   "id": 179,
+   "word": "cost",
+   "variants": []
+  },
+  {
+   "id": 180,
+   "word": "could",
+   "variants": []
+  },
+  {
+   "id": 181,
+   "word": "country",
+   "variants": []
+  },
+  {
+   "id": 182,
+   "word": "couple",
+   "variants": []
+  },
+  {
+   "id": 183,
+   "word": "course",
+   "variants": []
+  },
+  {
+   "id": 184,
+   "word": "court",
+   "variants": []
+  },
+  {
+   "id": 185,
+   "word": "cousin",
+   "variants": []
+  },
+  {
+   "id": 186,
+   "word": "cover",
+   "variants": []
+  },
+  {
+   "id": 187,
+   "word": "cow",
+   "variants": []
+  },
+  {
+   "id": 188,
+   "word": "crayon",
+   "variants": []
+  },
+  {
+   "id": 189,
+   "word": "cream",
+   "variants": []
+  },
+  {
+   "id": 190,
+   "word": "cross",
+   "variants": []
+  },
+  {
+   "id": 191,
+   "word": "cry",
+   "variants": []
+  },
+  {
+   "id": 192,
+   "word": "culture",
+   "variants": []
+  },
+  {
+   "id": 193,
+   "word": "cup",
+   "variants": []
+  },
+  {
+   "id": 194,
+   "word": "curtain",
+   "variants": []
+  },
+  {
+   "id": 195,
+   "word": "customer",
+   "variants": []
+  },
+  {
+   "id": 196,
+   "word": "cut",
+   "variants": []
+  },
+  {
+   "id": 197,
+   "word": "dance",
+   "variants": []
+  },
+  {
+   "id": 198,
+   "word": "danger",
+   "variants": []
+  },
+  {
+   "id": 199,
+   "word": "dark",
+   "variants": []
+  },
+  {
+   "id": 200,
+   "word": "date",
+   "variants": []
+  },
+  {
+   "id": 201,
+   "word": "daughter",
+   "variants": []
+  },
+  {
+   "id": 202,
+   "word": "day",
+   "variants": []
+  },
+  {
+   "id": 203,
+   "word": "dead",
+   "variants": []
+  },
+  {
+   "id": 204,
+   "word": "death",
+   "variants": []
+  },
+  {
+   "id": 205,
+   "word": "decide",
+   "variants": []
+  },
+  {
+   "id": 206,
+   "word": "deep",
+   "variants": []
+  },
+  {
+   "id": 207,
+   "word": "delicious",
+   "variants": []
+  },
+  {
+   "id": 208,
+   "word": "design",
+   "variants": []
+  },
+  {
+   "id": 209,
+   "word": "desk",
+   "variants": []
+  },
+  {
+   "id": 210,
+   "word": "dialogue",
+   "variants": [
+    "dialog"
+   ]
+  },
+  {
+   "id": 211,
+   "word": "die",
+   "variants": []
+  },
+  {
+   "id": 212,
+   "word": "difficult",
+   "variants": []
+  },
+  {
+   "id": 213,
+   "word": "dinner",
+   "variants": []
+  },
+  {
+   "id": 214,
+   "word": "discuss",
+   "variants": []
+  },
+  {
+   "id": 215,
+   "word": "do",
+   "variants": []
+  },
+  {
+   "id": 216,
+   "word": "doctor",
+   "variants": []
+  },
+  {
+   "id": 217,
+   "word": "dog",
+   "variants": []
+  },
+  {
+   "id": 218,
+   "word": "doll",
+   "variants": []
+  },
+  {
+   "id": 219,
+   "word": "door",
+   "variants": []
+  },
+  {
+   "id": 220,
+   "word": "double",
+   "variants": []
+  },
+  {
+   "id": 221,
+   "word": "doughnut",
+   "variants": []
+  },
+  {
+   "id": 222,
+   "word": "down",
+   "variants": []
+  },
+  {
+   "id": 223,
+   "word": "draw",
+   "variants": []
+  },
+  {
+   "id": 224,
+   "word": "dream",
+   "variants": []
+  },
+  {
+   "id": 225,
+   "word": "dress",
+   "variants": []
+  },
+  {
+   "id": 226,
+   "word": "drink",
+   "variants": []
+  },
+  {
+   "id": 227,
+   "word": "drive",
+   "variants": []
+  },
+  {
+   "id": 228,
+   "word": "drop",
+   "variants": []
+  },
+  {
+   "id": 229,
+   "word": "drum",
+   "variants": []
+  },
+  {
+   "id": 230,
+   "word": "dry",
+   "variants": []
+  },
+  {
+   "id": 231,
+   "word": "duck",
+   "variants": []
+  },
+  {
+   "id": 232,
+   "word": "during",
+   "variants": []
+  },
+  {
+   "id": 233,
+   "word": "ear",
+   "variants": []
+  },
+  {
+   "id": 234,
+   "word": "early",
+   "variants": []
+  },
+  {
+   "id": 235,
+   "word": "earth",
+   "variants": []
+  },
+  {
+   "id": 236,
+   "word": "east",
+   "variants": []
+  },
+  {
+   "id": 237,
+   "word": "eat",
+   "variants": []
+  },
+  {
+   "id": 238,
+   "word": "egg",
+   "variants": []
+  },
+  {
+   "id": 239,
+   "word": "eight",
+   "variants": []
+  },
+  {
+   "id": 240,
+   "word": "elephant",
+   "variants": []
+  },
+  {
+   "id": 241,
+   "word": "eleven",
+   "variants": []
+  },
+  {
+   "id": 242,
+   "word": "end",
+   "variants": []
+  },
+  {
+   "id": 243,
+   "word": "energy",
+   "variants": []
+  },
+  {
+   "id": 244,
+   "word": "enough",
+   "variants": []
+  },
+  {
+   "id": 245,
+   "word": "enter",
+   "variants": []
+  },
+  {
+   "id": 246,
+   "word": "evening",
+   "variants": []
+  },
+  {
+   "id": 247,
+   "word": "every",
+   "variants": []
+  },
+  {
+   "id": 248,
+   "word": "example",
+   "variants": []
+  },
+  {
+   "id": 249,
+   "word": "exercise",
+   "variants": []
+  },
+  {
+   "id": 250,
+   "word": "eye",
+   "variants": []
+  },
+  {
+   "id": 251,
+   "word": "face",
+   "variants": []
+  },
+  {
+   "id": 252,
+   "word": "fact",
+   "variants": []
+  },
+  {
+   "id": 253,
+   "word": "fail",
+   "variants": []
+  },
+  {
+   "id": 254,
+   "word": "fall",
+   "variants": []
+  },
+  {
+   "id": 255,
+   "word": "family",
+   "variants": []
+  },
+  {
+   "id": 256,
+   "word": "fan",
+   "variants": []
+  },
+  {
+   "id": 257,
+   "word": "far",
+   "variants": []
+  },
+  {
+   "id": 258,
+   "word": "farm",
+   "variants": []
+  },
+  {
+   "id": 259,
+   "word": "fast",
+   "variants": []
+  },
+  {
+   "id": 260,
+   "word": "fat",
+   "variants": []
+  },
+  {
+   "id": 261,
+   "word": "father",
+   "variants": []
+  },
+  {
+   "id": 262,
+   "word": "favorite",
+   "variants": [
+    "favourite"
+   ]
+  },
+  {
+   "id": 263,
+   "word": "feel",
+   "variants": []
+  },
+  {
+   "id": 264,
+   "word": "festival",
+   "variants": []
+  },
+  {
+   "id": 265,
+   "word": "field",
+   "variants": []
+  },
+  {
+   "id": 266,
+   "word": "fight",
+   "variants": []
+  },
+  {
+   "id": 267,
+   "word": "file",
+   "variants": []
+  },
+  {
+   "id": 268,
+   "word": "fill",
+   "variants": []
+  },
+  {
+   "id": 269,
+   "word": "film",
+   "variants": []
+  },
+  {
+   "id": 270,
+   "word": "find",
+   "variants": []
+  },
+  {
+   "id": 271,
+   "word": "fine",
+   "variants": []
+  },
+  {
+   "id": 272,
+   "word": "finger",
+   "variants": []
+  },
+  {
+   "id": 273,
+   "word": "finish",
+   "variants": []
+  },
+  {
+   "id": 274,
+   "word": "fire",
+   "variants": []
+  },
+  {
+   "id": 275,
+   "word": "first",
+   "variants": []
+  },
+  {
+   "id": 276,
+   "word": "fish",
+   "variants": []
+  },
+  {
+   "id": 277,
+   "word": "five",
+   "variants": []
+  },
+  {
+   "id": 278,
+   "word": "fix",
+   "variants": []
+  },
+  {
+   "id": 279,
+   "word": "floor",
+   "variants": []
+  },
+  {
+   "id": 280,
+   "word": "flower",
+   "variants": []
+  },
+  {
+   "id": 281,
+   "word": "fly",
+   "variants": []
+  },
+  {
+   "id": 282,
+   "word": "focus",
+   "variants": []
+  },
+  {
+   "id": 283,
+   "word": "food",
+   "variants": []
+  },
+  {
+   "id": 284,
+   "word": "fool",
+   "variants": []
+  },
+  {
+   "id": 285,
+   "word": "foot",
+   "variants": []
+  },
+  {
+   "id": 286,
+   "word": "football",
+   "variants": []
+  },
+  {
+   "id": 287,
+   "word": "for",
+   "variants": []
+  },
+  {
+   "id": 288,
+   "word": "forest",
+   "variants": []
+  },
+  {
+   "id": 289,
+   "word": "forget",
+   "variants": []
+  },
+  {
+   "id": 290,
+   "word": "fork",
+   "variants": []
+  },
+  {
+   "id": 291,
+   "word": "form",
+   "variants": []
+  },
+  {
+   "id": 292,
+   "word": "four",
+   "variants": []
+  },
+  {
+   "id": 293,
+   "word": "fox",
+   "variants": []
+  },
+  {
+   "id": 294,
+   "word": "free",
+   "variants": []
+  },
+  {
+   "id": 295,
+   "word": "fresh",
+   "variants": []
+  },
+  {
+   "id": 296,
+   "word": "friend",
+   "variants": []
+  },
+  {
+   "id": 297,
+   "word": "from",
+   "variants": []
+  },
+  {
+   "id": 298,
+   "word": "front",
+   "variants": []
+  },
+  {
+   "id": 299,
+   "word": "fruit",
+   "variants": []
+  },
+  {
+   "id": 300,
+   "word": "full",
+   "variants": []
+  },
+  {
+   "id": 301,
+   "word": "fun",
+   "variants": []
+  },
+  {
+   "id": 302,
+   "word": "future",
+   "variants": []
+  },
+  {
+   "id": 303,
+   "word": "game",
+   "variants": []
+  },
+  {
+   "id": 304,
+   "word": "garden",
+   "variants": []
+  },
+  {
+   "id": 305,
+   "word": "gas",
+   "variants": []
+  },
+  {
+   "id": 306,
+   "word": "gentleman",
+   "variants": []
+  },
+  {
+   "id": 307,
+   "word": "get",
+   "variants": []
+  },
+  {
+   "id": 308,
+   "word": "girl",
+   "variants": []
+  },
+  {
+   "id": 309,
+   "word": "give",
+   "variants": []
+  },
+  {
+   "id": 310,
+   "word": "glad",
+   "variants": []
+  },
+  {
+   "id": 311,
+   "word": "glass",
+   "variants": []
+  },
+  {
+   "id": 312,
+   "word": "go",
+   "variants": []
+  },
+  {
+   "id": 313,
+   "word": "goal",
+   "variants": []
+  },
+  {
+   "id": 314,
+   "word": "god",
+   "variants": []
+  },
+  {
+   "id": 315,
+   "word": "gold",
+   "variants": []
+  },
+  {
+   "id": 316,
+   "word": "good",
+   "variants": []
+  },
+  {
+   "id": 317,
+   "word": "goodbye",
+   "variants": []
+  },
+  {
+   "id": 318,
+   "word": "grandfather",
+   "variants": []
+  },
+  {
+   "id": 319,
+   "word": "grape",
+   "variants": []
+  },
+  {
+   "id": 320,
+   "word": "grass",
+   "variants": []
+  },
+  {
+   "id": 321,
+   "word": "gray",
+   "variants": [
+    "grey"
+   ]
+  },
+  {
+   "id": 322,
+   "word": "great",
+   "variants": []
+  },
+  {
+   "id": 323,
+   "word": "green",
+   "variants": []
+  },
+  {
+   "id": 324,
+   "word": "ground",
+   "variants": []
+  },
+  {
+   "id": 325,
+   "word": "group",
+   "variants": []
+  },
+  {
+   "id": 326,
+   "word": "grow",
+   "variants": []
+  },
+  {
+   "id": 327,
+   "word": "guess",
+   "variants": []
+  },
+  {
+   "id": 328,
+   "word": "guitar",
+   "variants": []
+  },
+  {
+   "id": 329,
+   "word": "gum",
+   "variants": []
+  },
+  {
+   "id": 330,
+   "word": "guy",
+   "variants": []
+  },
+  {
+   "id": 331,
+   "word": "habit",
+   "variants": []
+  },
+  {
+   "id": 332,
+   "word": "hair",
+   "variants": []
+  },
+  {
+   "id": 333,
+   "word": "hamburger",
+   "variants": []
+  },
+  {
+   "id": 334,
+   "word": "hand",
+   "variants": []
+  },
+  {
+   "id": 335,
+   "word": "hang",
+   "variants": []
+  },
+  {
+   "id": 336,
+   "word": "happy",
+   "variants": []
+  },
+  {
+   "id": 337,
+   "word": "hard",
+   "variants": []
+  },
+  {
+   "id": 338,
+   "word": "hat",
+   "variants": []
+  },
+  {
+   "id": 339,
+   "word": "hate",
+   "variants": []
+  },
+  {
+   "id": 340,
+   "word": "have",
+   "variants": []
+  },
+  {
+   "id": 341,
+   "word": "he",
+   "variants": []
+  },
+  {
+   "id": 342,
+   "word": "head",
+   "variants": []
+  },
+  {
+   "id": 343,
+   "word": "heart",
+   "variants": []
+  },
+  {
+   "id": 344,
+   "word": "heat",
+   "variants": []
+  },
+  {
+   "id": 345,
+   "word": "heavy",
+   "variants": []
+  },
+  {
+   "id": 346,
+   "word": "hello",
+   "variants": [
+    "hey",
+    "hi"
+   ]
+  },
+  {
+   "id": 347,
+   "word": "helmet",
+   "variants": []
+  },
+  {
+   "id": 348,
+   "word": "help",
+   "variants": []
+  },
+  {
+   "id": 349,
+   "word": "here",
+   "variants": []
+  },
+  {
+   "id": 350,
+   "word": "hero",
+   "variants": []
+  },
+  {
+   "id": 351,
+   "word": "high",
+   "variants": []
+  },
+  {
+   "id": 352,
+   "word": "hike",
+   "variants": []
+  },
+  {
+   "id": 353,
+   "word": "hill",
+   "variants": []
+  },
+  {
+   "id": 354,
+   "word": "history",
+   "variants": []
+  },
+  {
+   "id": 355,
+   "word": "hit",
+   "variants": []
+  },
+  {
+   "id": 356,
+   "word": "hobby",
+   "variants": []
+  },
+  {
+   "id": 357,
+   "word": "hold",
+   "variants": []
+  },
+  {
+   "id": 358,
+   "word": "holiday",
+   "variants": []
+  },
+  {
+   "id": 359,
+   "word": "home",
+   "variants": []
+  },
+  {
+   "id": 360,
+   "word": "homework",
+   "variants": []
+  },
+  {
+   "id": 361,
+   "word": "honest",
+   "variants": []
+  },
+  {
+   "id": 362,
+   "word": "hope",
+   "variants": []
+  },
+  {
+   "id": 363,
+   "word": "horse",
+   "variants": []
+  },
+  {
+   "id": 364,
+   "word": "hospital",
+   "variants": []
+  },
+  {
+   "id": 365,
+   "word": "hot",
+   "variants": []
+  },
+  {
+   "id": 366,
+   "word": "hour",
+   "variants": []
+  },
+  {
+   "id": 367,
+   "word": "house",
+   "variants": []
+  },
+  {
+   "id": 368,
+   "word": "how",
+   "variants": []
+  },
+  {
+   "id": 369,
+   "word": "however",
+   "variants": []
+  },
+  {
+   "id": 370,
+   "word": "human",
+   "variants": []
+  },
+  {
+   "id": 371,
+   "word": "hundred",
+   "variants": []
+  },
+  {
+   "id": 372,
+   "word": "hunt",
+   "variants": []
+  },
+  {
+   "id": 373,
+   "word": "hurry",
+   "variants": []
+  },
+  {
+   "id": 374,
+   "word": "husband",
+   "variants": []
+  },
+  {
+   "id": 375,
+   "word": "I",
+   "variants": []
+  },
+  {
+   "id": 376,
+   "word": "ice",
+   "variants": []
+  },
+  {
+   "id": 377,
+   "word": "idea",
+   "variants": []
+  },
+  {
+   "id": 378,
+   "word": "if",
+   "variants": []
+  },
+  {
+   "id": 379,
+   "word": "image",
+   "variants": []
+  },
+  {
+   "id": 380,
+   "word": "in",
+   "variants": []
+  },
+  {
+   "id": 381,
+   "word": "inside",
+   "variants": []
+  },
+  {
+   "id": 382,
+   "word": "internet",
+   "variants": []
+  },
+  {
+   "id": 383,
+   "word": "into",
+   "variants": []
+  },
+  {
+   "id": 384,
+   "word": "introduce",
+   "variants": []
+  },
+  {
+   "id": 385,
+   "word": "invite",
+   "variants": []
+  },
+  {
+   "id": 386,
+   "word": "issue",
+   "variants": []
+  },
+  {
+   "id": 387,
+   "word": "it",
+   "variants": []
+  },
+  {
+   "id": 388,
+   "word": "jacket",
+   "variants": []
+  },
+  {
+   "id": 389,
+   "word": "jam",
+   "variants": []
+  },
+  {
+   "id": 390,
+   "word": "job",
+   "variants": []
+  },
+  {
+   "id": 391,
+   "word": "join",
+   "variants": []
+  },
+  {
+   "id": 392,
+   "word": "juice",
+   "variants": []
+  },
+  {
+   "id": 393,
+   "word": "jump",
+   "variants": []
+  },
+  {
+   "id": 394,
+   "word": "just",
+   "variants": []
+  },
+  {
+   "id": 395,
+   "word": "keep",
+   "variants": []
+  },
+  {
+   "id": 396,
+   "word": "key",
+   "variants": []
+  },
+  {
+   "id": 397,
+   "word": "kick",
+   "variants": []
+  },
+  {
+   "id": 398,
+   "word": "kid",
+   "variants": []
+  },
+  {
+   "id": 399,
+   "word": "kill",
+   "variants": []
+  },
+  {
+   "id": 400,
+   "word": "kind",
+   "variants": []
+  },
+  {
+   "id": 401,
+   "word": "king",
+   "variants": []
+  },
+  {
+   "id": 402,
+   "word": "kiss",
+   "variants": []
+  },
+  {
+   "id": 403,
+   "word": "kitchen",
+   "variants": []
+  },
+  {
+   "id": 404,
+   "word": "knife",
+   "variants": []
+  },
+  {
+   "id": 405,
+   "word": "know",
+   "variants": []
+  },
+  {
+   "id": 406,
+   "word": "lady",
+   "variants": []
+  },
+  {
+   "id": 407,
+   "word": "lake",
+   "variants": []
+  },
+  {
+   "id": 408,
+   "word": "land",
+   "variants": []
+  },
+  {
+   "id": 409,
+   "word": "large",
+   "variants": []
+  },
+  {
+   "id": 410,
+   "word": "laser",
+   "variants": []
+  },
+  {
+   "id": 411,
+   "word": "last",
+   "variants": []
+  },
+  {
+   "id": 412,
+   "word": "late",
+   "variants": []
+  },
+  {
+   "id": 413,
+   "word": "lazy",
+   "variants": []
+  },
+  {
+   "id": 414,
+   "word": "learn",
+   "variants": []
+  },
+  {
+   "id": 415,
+   "word": "left",
+   "variants": []
+  },
+  {
+   "id": 416,
+   "word": "leg",
+   "variants": []
+  },
+  {
+   "id": 417,
+   "word": "lesson",
+   "variants": []
+  },
+  {
+   "id": 418,
+   "word": "letter",
+   "variants": []
+  },
+  {
+   "id": 419,
+   "word": "library",
+   "variants": []
+  },
+  {
+   "id": 420,
+   "word": "lie",
+   "variants": []
+  },
+  {
+   "id": 421,
+   "word": "life",
+   "variants": []
+  },
+  {
+   "id": 422,
+   "word": "light",
+   "variants": []
+  },
+  {
+   "id": 423,
+   "word": "like",
+   "variants": []
+  },
+  {
+   "id": 424,
+   "word": "line",
+   "variants": []
+  },
+  {
+   "id": 425,
+   "word": "lion",
+   "variants": []
+  },
+  {
+   "id": 426,
+   "word": "lip",
+   "variants": []
+  },
+  {
+   "id": 427,
+   "word": "listen",
+   "variants": []
+  },
+  {
+   "id": 428,
+   "word": "little",
+   "variants": []
+  },
+  {
+   "id": 429,
+   "word": "live",
+   "variants": []
+  },
+  {
+   "id": 430,
+   "word": "long",
+   "variants": []
+  },
+  {
+   "id": 431,
+   "word": "look",
+   "variants": []
+  },
+  {
+   "id": 432,
+   "word": "love",
+   "variants": []
+  },
+  {
+   "id": 433,
+   "word": "low",
+   "variants": []
+  },
+  {
+   "id": 434,
+   "word": "luck",
+   "variants": []
+  },
+  {
+   "id": 435,
+   "word": "lunch",
+   "variants": []
+  },
+  {
+   "id": 436,
+   "word": "mad",
+   "variants": []
+  },
+  {
+   "id": 437,
+   "word": "mail",
+   "variants": []
+  },
+  {
+   "id": 438,
+   "word": "make",
+   "variants": []
+  },
+  {
+   "id": 439,
+   "word": "man",
+   "variants": []
+  },
+  {
+   "id": 440,
+   "word": "many",
+   "variants": []
+  },
+  {
+   "id": 441,
+   "word": "map",
+   "variants": []
+  },
+  {
+   "id": 442,
+   "word": "marathon",
+   "variants": []
+  },
+  {
+   "id": 443,
+   "word": "market",
+   "variants": []
+  },
+  {
+   "id": 444,
+   "word": "marry",
+   "variants": []
+  },
+  {
+   "id": 445,
+   "word": "mathematics",
+   "variants": [
+    "maths",
+    "math"
+   ]
+  },
+  {
+   "id": 446,
+   "word": "may",
+   "variants": []
+  },
+  {
+   "id": 447,
+   "word": "meat",
+   "variants": []
+  },
+  {
+   "id": 448,
+   "word": "medal",
+   "variants": []
+  },
+  {
+   "id": 449,
+   "word": "meet",
+   "variants": []
+  },
+  {
+   "id": 450,
+   "word": "member",
+   "variants": []
+  },
+  {
+   "id": 451,
+   "word": "memory",
+   "variants": []
+  },
+  {
+   "id": 452,
+   "word": "middle",
+   "variants": []
+  },
+  {
+   "id": 453,
+   "word": "might",
+   "variants": []
+  },
+  {
+   "id": 454,
+   "word": "milk",
+   "variants": []
+  },
+  {
+   "id": 455,
+   "word": "mind",
+   "variants": []
+  },
+  {
+   "id": 456,
+   "word": "miss",
+   "variants": []
+  },
+  {
+   "id": 457,
+   "word": "model",
+   "variants": []
+  },
+  {
+   "id": 458,
+   "word": "money",
+   "variants": []
+  },
+  {
+   "id": 459,
+   "word": "monkey",
+   "variants": []
+  },
+  {
+   "id": 460,
+   "word": "month",
+   "variants": []
+  },
+  {
+   "id": 461,
+   "word": "moon",
+   "variants": []
+  },
+  {
+   "id": 462,
+   "word": "morning",
+   "variants": []
+  },
+  {
+   "id": 463,
+   "word": "mother",
+   "variants": []
+  },
+  {
+   "id": 464,
+   "word": "mountain",
+   "variants": []
+  },
+  {
+   "id": 465,
+   "word": "mouse",
+   "variants": []
+  },
+  {
+   "id": 466,
+   "word": "mouth",
+   "variants": []
+  },
+  {
+   "id": 467,
+   "word": "move",
+   "variants": []
+  },
+  {
+   "id": 468,
+   "word": "movie",
+   "variants": []
+  },
+  {
+   "id": 469,
+   "word": "much",
+   "variants": []
+  },
+  {
+   "id": 470,
+   "word": "music",
+   "variants": []
+  },
+  {
+   "id": 471,
+   "word": "must",
+   "variants": []
+  },
+  {
+   "id": 472,
+   "word": "name",
+   "variants": []
+  },
+  {
+   "id": 473,
+   "word": "nation",
+   "variants": []
+  },
+  {
+   "id": 474,
+   "word": "nature",
+   "variants": []
+  },
+  {
+   "id": 475,
+   "word": "near",
+   "variants": []
+  },
+  {
+   "id": 476,
+   "word": "neck",
+   "variants": []
+  },
+  {
+   "id": 477,
+   "word": "need",
+   "variants": []
+  },
+  {
+   "id": 478,
+   "word": "never",
+   "variants": []
+  },
+  {
+   "id": 479,
+   "word": "new",
+   "variants": []
+  },
+  {
+   "id": 480,
+   "word": "news",
+   "variants": []
+  },
+  {
+   "id": 481,
+   "word": "newspaper",
+   "variants": []
+  },
+  {
+   "id": 482,
+   "word": "next",
+   "variants": []
+  },
+  {
+   "id": 483,
+   "word": "nice",
+   "variants": []
+  },
+  {
+   "id": 484,
+   "word": "night",
+   "variants": []
+  },
+  {
+   "id": 485,
+   "word": "nine",
+   "variants": []
+  },
+  {
+   "id": 486,
+   "word": "no",
+   "variants": [
+    "nope",
+    "nay"
+   ]
+  },
+  {
+   "id": 487,
+   "word": "north",
+   "variants": []
+  },
+  {
+   "id": 488,
+   "word": "nose",
+   "variants": []
+  },
+  {
+   "id": 489,
+   "word": "not",
+   "variants": []
+  },
+  {
+   "id": 490,
+   "word": "note",
+   "variants": []
+  },
+  {
+   "id": 491,
+   "word": "notebook",
+   "variants": []
+  },
+  {
+   "id": 492,
+   "word": "nothing",
+   "variants": []
+  },
+  {
+   "id": 493,
+   "word": "now",
+   "variants": []
+  },
+  {
+   "id": 494,
+   "word": "number",
+   "variants": []
+  },
+  {
+   "id": 495,
+   "word": "nurse",
+   "variants": []
+  },
+  {
+   "id": 496,
+   "word": "of",
+   "variants": []
+  },
+  {
+   "id": 497,
+   "word": "off",
+   "variants": []
+  },
+  {
+   "id": 498,
+   "word": "office",
+   "variants": []
+  },
+  {
+   "id": 499,
+   "word": "often",
+   "variants": []
+  },
+  {
+   "id": 500,
+   "word": "oil",
+   "variants": []
+  },
+  {
+   "id": 501,
+   "word": "okay",
+   "variants": [
+    "okey",
+    "OK"
+   ]
+  },
+  {
+   "id": 502,
+   "word": "old",
+   "variants": []
+  },
+  {
+   "id": 503,
+   "word": "on",
+   "variants": []
+  },
+  {
+   "id": 504,
+   "word": "one",
+   "variants": []
+  },
+  {
+   "id": 505,
+   "word": "only",
+   "variants": []
+  },
+  {
+   "id": 506,
+   "word": "open",
+   "variants": []
+  },
+  {
+   "id": 507,
+   "word": "or",
+   "variants": []
+  },
+  {
+   "id": 508,
+   "word": "orange",
+   "variants": []
+  },
+  {
+   "id": 509,
+   "word": "out",
+   "variants": []
+  },
+  {
+   "id": 510,
+   "word": "over",
+   "variants": []
+  },
+  {
+   "id": 511,
+   "word": "page",
+   "variants": []
+  },
+  {
+   "id": 512,
+   "word": "paint",
+   "variants": []
+  },
+  {
+   "id": 513,
+   "word": "pants",
+   "variants": []
+  },
+  {
+   "id": 514,
+   "word": "paper",
+   "variants": []
+  },
+  {
+   "id": 515,
+   "word": "parent",
+   "variants": []
+  },
+  {
+   "id": 516,
+   "word": "park",
+   "variants": []
+  },
+  {
+   "id": 517,
+   "word": "part",
+   "variants": []
+  },
+  {
+   "id": 518,
+   "word": "partner",
+   "variants": []
+  },
+  {
+   "id": 519,
+   "word": "party",
+   "variants": []
+  },
+  {
+   "id": 520,
+   "word": "pass",
+   "variants": []
+  },
+  {
+   "id": 521,
+   "word": "pay",
+   "variants": []
+  },
+  {
+   "id": 522,
+   "word": "pen",
+   "variants": []
+  },
+  {
+   "id": 523,
+   "word": "pencil",
+   "variants": []
+  },
+  {
+   "id": 524,
+   "word": "people",
+   "variants": []
+  },
+  {
+   "id": 525,
+   "word": "piano",
+   "variants": []
+  },
+  {
+   "id": 526,
+   "word": "pick",
+   "variants": []
+  },
+  {
+   "id": 527,
+   "word": "picture",
+   "variants": []
+  },
+  {
+   "id": 528,
+   "word": "pig",
+   "variants": []
+  },
+  {
+   "id": 529,
+   "word": "pilot",
+   "variants": []
+  },
+  {
+   "id": 530,
+   "word": "pink",
+   "variants": []
+  },
+  {
+   "id": 531,
+   "word": "pizza",
+   "variants": []
+  },
+  {
+   "id": 532,
+   "word": "place",
+   "variants": []
+  },
+  {
+   "id": 533,
+   "word": "plan",
+   "variants": []
+  },
+  {
+   "id": 534,
+   "word": "plastic",
+   "variants": []
+  },
+  {
+   "id": 535,
+   "word": "play",
+   "variants": []
+  },
+  {
+   "id": 536,
+   "word": "please",
+   "variants": []
+  },
+  {
+   "id": 537,
+   "word": "point",
+   "variants": []
+  },
+  {
+   "id": 538,
+   "word": "police",
+   "variants": []
+  },
+  {
+   "id": 539,
+   "word": "poor",
+   "variants": []
+  },
+  {
+   "id": 540,
+   "word": "potato",
+   "variants": []
+  },
+  {
+   "id": 541,
+   "word": "power",
+   "variants": []
+  },
+  {
+   "id": 542,
+   "word": "present",
+   "variants": []
+  },
+  {
+   "id": 543,
+   "word": "pretty",
+   "variants": []
+  },
+  {
+   "id": 544,
+   "word": "prince",
+   "variants": []
+  },
+  {
+   "id": 545,
+   "word": "print",
+   "variants": []
+  },
+  {
+   "id": 546,
+   "word": "problem",
+   "variants": []
+  },
+  {
+   "id": 547,
+   "word": "program",
+   "variants": [
+    "programme"
+   ]
+  },
+  {
+   "id": 548,
+   "word": "project",
+   "variants": []
+  },
+  {
+   "id": 549,
+   "word": "puppy",
+   "variants": []
+  },
+  {
+   "id": 550,
+   "word": "push",
+   "variants": []
+  },
+  {
+   "id": 551,
+   "word": "put",
+   "variants": []
+  },
+  {
+   "id": 552,
+   "word": "queen",
+   "variants": []
+  },
+  {
+   "id": 553,
+   "word": "question",
+   "variants": []
+  },
+  {
+   "id": 554,
+   "word": "quick",
+   "variants": []
+  },
+  {
+   "id": 555,
+   "word": "quiet",
+   "variants": []
+  },
+  {
+   "id": 556,
+   "word": "quiz",
+   "variants": []
+  },
+  {
+   "id": 557,
+   "word": "rabbit",
+   "variants": []
+  },
+  {
+   "id": 558,
+   "word": "race",
+   "variants": []
+  },
+  {
+   "id": 559,
+   "word": "radio",
+   "variants": []
+  },
+  {
+   "id": 560,
+   "word": "rain",
+   "variants": []
+  },
+  {
+   "id": 561,
+   "word": "read",
+   "variants": []
+  },
+  {
+   "id": 562,
+   "word": "ready",
+   "variants": []
+  },
+  {
+   "id": 563,
+   "word": "recreation",
+   "variants": []
+  },
+  {
+   "id": 564,
+   "word": "red",
+   "variants": []
+  },
+  {
+   "id": 565,
+   "word": "remember",
+   "variants": []
+  },
+  {
+   "id": 566,
+   "word": "restaurant",
+   "variants": []
+  },
+  {
+   "id": 567,
+   "word": "restroom",
+   "variants": []
+  },
+  {
+   "id": 568,
+   "word": "return",
+   "variants": []
+  },
+  {
+   "id": 569,
+   "word": "ribbon",
+   "variants": []
+  },
+  {
+   "id": 570,
+   "word": "rich",
+   "variants": []
+  },
+  {
+   "id": 571,
+   "word": "right",
+   "variants": []
+  },
+  {
+   "id": 572,
+   "word": "ring",
+   "variants": []
+  },
+  {
+   "id": 573,
+   "word": "river",
+   "variants": []
+  },
+  {
+   "id": 574,
+   "word": "road",
+   "variants": []
+  },
+  {
+   "id": 575,
+   "word": "robot",
+   "variants": []
+  },
+  {
+   "id": 576,
+   "word": "rock",
+   "variants": []
+  },
+  {
+   "id": 577,
+   "word": "room",
+   "variants": []
+  },
+  {
+   "id": 578,
+   "word": "rose",
+   "variants": []
+  },
+  {
+   "id": 579,
+   "word": "run",
+   "variants": []
+  },
+  {
+   "id": 580,
+   "word": "sad",
+   "variants": []
+  },
+  {
+   "id": 581,
+   "word": "safe",
+   "variants": []
+  },
+  {
+   "id": 582,
+   "word": "salad",
+   "variants": []
+  },
+  {
+   "id": 583,
+   "word": "sale",
+   "variants": []
+  },
+  {
+   "id": 584,
+   "word": "salt",
+   "variants": []
+  },
+  {
+   "id": 585,
+   "word": "same",
+   "variants": []
+  },
+  {
+   "id": 586,
+   "word": "sand",
+   "variants": []
+  },
+  {
+   "id": 587,
+   "word": "sandwich",
+   "variants": []
+  },
+  {
+   "id": 588,
+   "word": "save",
+   "variants": []
+  },
+  {
+   "id": 589,
+   "word": "say",
+   "variants": []
+  },
+  {
+   "id": 590,
+   "word": "school",
+   "variants": []
+  },
+  {
+   "id": 591,
+   "word": "science",
+   "variants": []
+  },
+  {
+   "id": 592,
+   "word": "scissors",
+   "variants": []
+  },
+  {
+   "id": 593,
+   "word": "score",
+   "variants": []
+  },
+  {
+   "id": 594,
+   "word": "sea",
+   "variants": []
+  },
+  {
+   "id": 595,
+   "word": "season",
+   "variants": []
+  },
+  {
+   "id": 596,
+   "word": "second",
+   "variants": []
+  },
+  {
+   "id": 597,
+   "word": "see",
+   "variants": []
+  },
+  {
+   "id": 598,
+   "word": "sell",
+   "variants": []
+  },
+  {
+   "id": 599,
+   "word": "send",
+   "variants": []
+  },
+  {
+   "id": 600,
+   "word": "service",
+   "variants": []
+  },
+  {
+   "id": 601,
+   "word": "set",
+   "variants": []
+  },
+  {
+   "id": 602,
+   "word": "seven",
+   "variants": []
+  },
+  {
+   "id": 603,
+   "word": "she",
+   "variants": []
+  },
+  {
+   "id": 604,
+   "word": "ship",
+   "variants": []
+  },
+  {
+   "id": 605,
+   "word": "shirt",
+   "variants": []
+  },
+  {
+   "id": 606,
+   "word": "shoe",
+   "variants": []
+  },
+  {
+   "id": 607,
+   "word": "shop",
+   "variants": []
+  },
+  {
+   "id": 608,
+   "word": "short",
+   "variants": []
+  },
+  {
+   "id": 609,
+   "word": "should",
+   "variants": []
+  },
+  {
+   "id": 610,
+   "word": "show",
+   "variants": []
+  },
+  {
+   "id": 611,
+   "word": "shy",
+   "variants": []
+  },
+  {
+   "id": 612,
+   "word": "sick",
+   "variants": []
+  },
+  {
+   "id": 613,
+   "word": "side",
+   "variants": []
+  },
+  {
+   "id": 614,
+   "word": "sing",
+   "variants": []
+  },
+  {
+   "id": 615,
+   "word": "sister",
+   "variants": []
+  },
+  {
+   "id": 616,
+   "word": "sit",
+   "variants": []
+  },
+  {
+   "id": 617,
+   "word": "six",
+   "variants": []
+  },
+  {
+   "id": 618,
+   "word": "size",
+   "variants": []
+  },
+  {
+   "id": 619,
+   "word": "skate",
+   "variants": []
+  },
+  {
+   "id": 620,
+   "word": "ski",
+   "variants": []
+  },
+  {
+   "id": 621,
+   "word": "skin",
+   "variants": []
+  },
+  {
+   "id": 622,
+   "word": "skirt",
+   "variants": []
+  },
+  {
+   "id": 623,
+   "word": "sky",
+   "variants": []
+  },
+  {
+   "id": 624,
+   "word": "sleep",
+   "variants": []
+  },
+  {
+   "id": 625,
+   "word": "slow",
+   "variants": []
+  },
+  {
+   "id": 626,
+   "word": "small",
+   "variants": []
+  },
+  {
+   "id": 627,
+   "word": "smell",
+   "variants": []
+  },
+  {
+   "id": 628,
+   "word": "smile",
+   "variants": []
+  },
+  {
+   "id": 629,
+   "word": "snow",
+   "variants": []
+  },
+  {
+   "id": 630,
+   "word": "so",
+   "variants": []
+  },
+  {
+   "id": 631,
+   "word": "soccer",
+   "variants": []
+  },
+  {
+   "id": 632,
+   "word": "sock",
+   "variants": []
+  },
+  {
+   "id": 633,
+   "word": "soft",
+   "variants": []
+  },
+  {
+   "id": 634,
+   "word": "software",
+   "variants": []
+  },
+  {
+   "id": 635,
+   "word": "some",
+   "variants": []
+  },
+  {
+   "id": 636,
+   "word": "son",
+   "variants": []
+  },
+  {
+   "id": 637,
+   "word": "song",
+   "variants": []
+  },
+  {
+   "id": 638,
+   "word": "sorry",
+   "variants": []
+  },
+  {
+   "id": 639,
+   "word": "sound",
+   "variants": []
+  },
+  {
+   "id": 640,
+   "word": "soup",
+   "variants": []
+  },
+  {
+   "id": 641,
+   "word": "south",
+   "variants": []
+  },
+  {
+   "id": 642,
+   "word": "space",
+   "variants": []
+  },
+  {
+   "id": 643,
+   "word": "spaghetti",
+   "variants": []
+  },
+  {
+   "id": 644,
+   "word": "speak",
+   "variants": []
+  },
+  {
+   "id": 645,
+   "word": "speed",
+   "variants": []
+  },
+  {
+   "id": 646,
+   "word": "spoon",
+   "variants": []
+  },
+  {
+   "id": 647,
+   "word": "sport",
+   "variants": []
+  },
+  {
+   "id": 648,
+   "word": "spring",
+   "variants": []
+  },
+  {
+   "id": 649,
+   "word": "staff",
+   "variants": []
+  },
+  {
+   "id": 650,
+   "word": "stand",
+   "variants": []
+  },
+  {
+   "id": 651,
+   "word": "star",
+   "variants": []
+  },
+  {
+   "id": 652,
+   "word": "start",
+   "variants": []
+  },
+  {
+   "id": 653,
+   "word": "stay",
+   "variants": []
+  },
+  {
+   "id": 654,
+   "word": "steak",
+   "variants": []
+  },
+  {
+   "id": 655,
+   "word": "stone",
+   "variants": []
+  },
+  {
+   "id": 656,
+   "word": "stop",
+   "variants": []
+  },
+  {
+   "id": 657,
+   "word": "store",
+   "variants": []
+  },
+  {
+   "id": 658,
+   "word": "story",
+   "variants": []
+  },
+  {
+   "id": 659,
+   "word": "street",
+   "variants": []
+  },
+  {
+   "id": 660,
+   "word": "strong",
+   "variants": []
+  },
+  {
+   "id": 661,
+   "word": "study",
+   "variants": []
+  },
+  {
+   "id": 662,
+   "word": "style",
+   "variants": []
+  },
+  {
+   "id": 663,
+   "word": "subway",
+   "variants": []
+  },
+  {
+   "id": 664,
+   "word": "sugar",
+   "variants": []
+  },
+  {
+   "id": 665,
+   "word": "summer",
+   "variants": []
+  },
+  {
+   "id": 666,
+   "word": "sun",
+   "variants": []
+  },
+  {
+   "id": 667,
+   "word": "sure",
+   "variants": []
+  },
+  {
+   "id": 668,
+   "word": "swim",
+   "variants": []
+  },
+  {
+   "id": 669,
+   "word": "table",
+   "variants": []
+  },
+  {
+   "id": 670,
+   "word": "tail",
+   "variants": []
+  },
+  {
+   "id": 671,
+   "word": "take",
+   "variants": []
+  },
+  {
+   "id": 672,
+   "word": "talk",
+   "variants": []
+  },
+  {
+   "id": 673,
+   "word": "tall",
+   "variants": []
+  },
+  {
+   "id": 674,
+   "word": "tape",
+   "variants": []
+  },
+  {
+   "id": 675,
+   "word": "taste",
+   "variants": []
+  },
+  {
+   "id": 676,
+   "word": "taxi",
+   "variants": []
+  },
+  {
+   "id": 677,
+   "word": "teach",
+   "variants": []
+  },
+  {
+   "id": 678,
+   "word": "team",
+   "variants": []
+  },
+  {
+   "id": 679,
+   "word": "telephone",
+   "variants": [
+    "phone"
+   ]
+  },
+  {
+   "id": 680,
+   "word": "television",
+   "variants": []
+  },
+  {
+   "id": 681,
+   "word": "tell",
+   "variants": []
+  },
+  {
+   "id": 682,
+   "word": "ten",
+   "variants": []
+  },
+  {
+   "id": 683,
+   "word": "tennis",
+   "variants": []
+  },
+  {
+   "id": 684,
+   "word": "tent",
+   "variants": []
+  },
+  {
+   "id": 685,
+   "word": "test",
+   "variants": []
+  },
+  {
+   "id": 686,
+   "word": "textbook",
+   "variants": []
+  },
+  {
+   "id": 687,
+   "word": "than",
+   "variants": []
+  },
+  {
+   "id": 688,
+   "word": "thank",
+   "variants": []
+  },
+  {
+   "id": 689,
+   "word": "that",
+   "variants": []
+  },
+  {
+   "id": 690,
+   "word": "the",
+   "variants": []
+  },
+  {
+   "id": 691,
+   "word": "there",
+   "variants": []
+  },
+  {
+   "id": 692,
+   "word": "they",
+   "variants": []
+  },
+  {
+   "id": 693,
+   "word": "thing",
+   "variants": []
+  },
+  {
+   "id": 694,
+   "word": "think",
+   "variants": []
+  },
+  {
+   "id": 695,
+   "word": "third",
+   "variants": []
+  },
+  {
+   "id": 696,
+   "word": "thirst",
+   "variants": []
+  },
+  {
+   "id": 697,
+   "word": "thirteen",
+   "variants": []
+  },
+  {
+   "id": 698,
+   "word": "thirty",
+   "variants": []
+  },
+  {
+   "id": 699,
+   "word": "this",
+   "variants": []
+  },
+  {
+   "id": 700,
+   "word": "three",
+   "variants": []
+  },
+  {
+   "id": 701,
+   "word": "ticket",
+   "variants": []
+  },
+  {
+   "id": 702,
+   "word": "tiger",
+   "variants": []
+  },
+  {
+   "id": 703,
+   "word": "time",
+   "variants": []
+  },
+  {
+   "id": 704,
+   "word": "tire",
+   "variants": []
+  },
+  {
+   "id": 705,
+   "word": "to",
+   "variants": []
+  },
+  {
+   "id": 706,
+   "word": "today",
+   "variants": []
+  },
+  {
+   "id": 707,
+   "word": "together",
+   "variants": []
+  },
+  {
+   "id": 708,
+   "word": "tomato",
+   "variants": []
+  },
+  {
+   "id": 709,
+   "word": "tomorrow",
+   "variants": []
+  },
+  {
+   "id": 710,
+   "word": "tonight",
+   "variants": []
+  },
+  {
+   "id": 711,
+   "word": "too",
+   "variants": []
+  },
+  {
+   "id": 712,
+   "word": "tooth",
+   "variants": []
+  },
+  {
+   "id": 713,
+   "word": "top",
+   "variants": []
+  },
+  {
+   "id": 714,
+   "word": "touch",
+   "variants": []
+  },
+  {
+   "id": 715,
+   "word": "town",
+   "variants": []
+  },
+  {
+   "id": 716,
+   "word": "toy",
+   "variants": []
+  },
+  {
+   "id": 717,
+   "word": "track",
+   "variants": []
+  },
+  {
+   "id": 718,
+   "word": "train",
+   "variants": []
+  },
+  {
+   "id": 719,
+   "word": "travel",
+   "variants": []
+  },
+  {
+   "id": 720,
+   "word": "tree",
+   "variants": []
+  },
+  {
+   "id": 721,
+   "word": "trip",
+   "variants": []
+  },
+  {
+   "id": 722,
+   "word": "truck",
+   "variants": []
+  },
+  {
+   "id": 723,
+   "word": "true",
+   "variants": []
+  },
+  {
+   "id": 724,
+   "word": "try",
+   "variants": []
+  },
+  {
+   "id": 725,
+   "word": "turn",
+   "variants": []
+  },
+  {
+   "id": 726,
+   "word": "twelve",
+   "variants": []
+  },
+  {
+   "id": 727,
+   "word": "twenty",
+   "variants": []
+  },
+  {
+   "id": 728,
+   "word": "twenty-first",
+   "variants": []
+  },
+  {
+   "id": 729,
+   "word": "twenty-second",
+   "variants": []
+  },
+  {
+   "id": 730,
+   "word": "twenty-third",
+   "variants": []
+  },
+  {
+   "id": 731,
+   "word": "twice",
+   "variants": []
+  },
+  {
+   "id": 732,
+   "word": "two",
+   "variants": []
+  },
+  {
+   "id": 733,
+   "word": "type",
+   "variants": []
+  },
+  {
+   "id": 734,
+   "word": "ugly",
+   "variants": []
+  },
+  {
+   "id": 735,
+   "word": "umbrella",
+   "variants": []
+  },
+  {
+   "id": 736,
+   "word": "uncle",
+   "variants": []
+  },
+  {
+   "id": 737,
+   "word": "under",
+   "variants": []
+  },
+  {
+   "id": 738,
+   "word": "understand",
+   "variants": []
+  },
+  {
+   "id": 739,
+   "word": "up",
+   "variants": []
+  },
+  {
+   "id": 740,
+   "word": "use",
+   "variants": []
+  },
+  {
+   "id": 741,
+   "word": "vegetable",
+   "variants": []
+  },
+  {
+   "id": 742,
+   "word": "very",
+   "variants": []
+  },
+  {
+   "id": 743,
+   "word": "video",
+   "variants": []
+  },
+  {
+   "id": 744,
+   "word": "violin",
+   "variants": []
+  },
+  {
+   "id": 745,
+   "word": "visit",
+   "variants": []
+  },
+  {
+   "id": 746,
+   "word": "voice",
+   "variants": []
+  },
+  {
+   "id": 747,
+   "word": "wait",
+   "variants": []
+  },
+  {
+   "id": 748,
+   "word": "wake",
+   "variants": []
+  },
+  {
+   "id": 749,
+   "word": "walk",
+   "variants": []
+  },
+  {
+   "id": 750,
+   "word": "wall",
+   "variants": []
+  },
+  {
+   "id": 751,
+   "word": "want",
+   "variants": []
+  },
+  {
+   "id": 752,
+   "word": "war",
+   "variants": []
+  },
+  {
+   "id": 753,
+   "word": "warm",
+   "variants": []
+  },
+  {
+   "id": 754,
+   "word": "wash",
+   "variants": []
+  },
+  {
+   "id": 755,
+   "word": "watch",
+   "variants": []
+  },
+  {
+   "id": 756,
+   "word": "water",
+   "variants": []
+  },
+  {
+   "id": 757,
+   "word": "watermelon",
+   "variants": []
+  },
+  {
+   "id": 758,
+   "word": "way",
+   "variants": []
+  },
+  {
+   "id": 759,
+   "word": "we",
+   "variants": []
+  },
+  {
+   "id": 760,
+   "word": "wear",
+   "variants": []
+  },
+  {
+   "id": 761,
+   "word": "weather",
+   "variants": []
+  },
+  {
+   "id": 762,
+   "word": "website",
+   "variants": []
+  },
+  {
+   "id": 763,
+   "word": "wedding",
+   "variants": []
+  },
+  {
+   "id": 764,
+   "word": "week",
+   "variants": []
+  },
+  {
+   "id": 765,
+   "word": "weekend",
+   "variants": []
+  },
+  {
+   "id": 766,
+   "word": "weight",
+   "variants": []
+  },
+  {
+   "id": 767,
+   "word": "welcome",
+   "variants": []
+  },
+  {
+   "id": 768,
+   "word": "well",
+   "variants": []
+  },
+  {
+   "id": 769,
+   "word": "west",
+   "variants": []
+  },
+  {
+   "id": 770,
+   "word": "wet",
+   "variants": []
+  },
+  {
+   "id": 771,
+   "word": "what",
+   "variants": []
+  },
+  {
+   "id": 772,
+   "word": "when",
+   "variants": []
+  },
+  {
+   "id": 773,
+   "word": "where",
+   "variants": []
+  },
+  {
+   "id": 774,
+   "word": "white",
+   "variants": []
+  },
+  {
+   "id": 775,
+   "word": "who",
+   "variants": []
+  },
+  {
+   "id": 776,
+   "word": "why",
+   "variants": []
+  },
+  {
+   "id": 777,
+   "word": "wife",
+   "variants": []
+  },
+  {
+   "id": 778,
+   "word": "will",
+   "variants": []
+  },
+  {
+   "id": 779,
+   "word": "win",
+   "variants": []
+  },
+  {
+   "id": 780,
+   "word": "wind",
+   "variants": []
+  },
+  {
+   "id": 781,
+   "word": "window",
+   "variants": []
+  },
+  {
+   "id": 782,
+   "word": "wine",
+   "variants": []
+  },
+  {
+   "id": 783,
+   "word": "winter",
+   "variants": []
+  },
+  {
+   "id": 784,
+   "word": "wish",
+   "variants": []
+  },
+  {
+   "id": 785,
+   "word": "with",
+   "variants": []
+  },
+  {
+   "id": 786,
+   "word": "woman",
+   "variants": []
+  },
+  {
+   "id": 787,
+   "word": "wood",
+   "variants": []
+  },
+  {
+   "id": 788,
+   "word": "word",
+   "variants": []
+  },
+  {
+   "id": 789,
+   "word": "work",
+   "variants": []
+  },
+  {
+   "id": 790,
+   "word": "world",
+   "variants": []
+  },
+  {
+   "id": 791,
+   "word": "worry",
+   "variants": []
+  },
+  {
+   "id": 792,
+   "word": "write",
+   "variants": []
+  },
+  {
+   "id": 793,
+   "word": "wrong",
+   "variants": []
+  },
+  {
+   "id": 794,
+   "word": "year",
+   "variants": []
+  },
+  {
+   "id": 795,
+   "word": "yellow",
+   "variants": []
+  },
+  {
+   "id": 796,
+   "word": "yes",
+   "variants": [
+    "yeah",
+    "yep"
+   ]
+  },
+  {
+   "id": 797,
+   "word": "yesterday",
+   "variants": []
+  },
+  {
+   "id": 798,
+   "word": "you",
+   "variants": []
+  },
+  {
+   "id": 799,
+   "word": "young",
+   "variants": []
+  },
+  {
+   "id": 800,
+   "word": "zoo",
+   "variants": []
+  }
+ ]
+}

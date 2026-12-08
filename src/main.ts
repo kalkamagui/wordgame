@@ -1,0 +1,1101 @@
+import * as THREE from 'three';
+import { toon, gradTex, rand } from './mats';
+import { THEMES, type Theme, type Weather } from './themes';
+import { BOSSES } from './bosses';
+import { CHARACTERS, loadCharacter, saveCharacter } from './characters';
+import { makeWall, makePad, makeGem, makePower, makeShieldBubble, POWER_INFO, type Power } from './devices';
+import { STAGES, ALL_WORDS, pickDistractors, shuffle, loadProgress, saveProgress, isUnlocked, bossQueue, type Stage, type WordItem } from './stage';
+
+// ---------- constants ----------
+const LANES = [-2.2, 0, 2.2];
+const SPAWN_Z = -120;
+const BASE_SPEED = 16; // overridden per stage by difficulty()
+const MAX_SPEED = 26;
+const GRAVITY = 38;
+const JUMP_V = 13;
+const MAX_HEARTS = 3;
+const BOOST = 1.7; // speed multiplier while the up arrow / boost button is held
+const COLORS = {
+  ink: 0x1d3b2f,
+  fox: 0xff7a59,
+  cream: 0xfff4e0,
+  road: 0xf2d9a6,
+  roadEdge: 0xc99a5b,
+  grass: 0x6cc49c,
+  leaf: [0x3c9a78, 0x4fb38f, 0x2f8466],
+  trunk: 0x8b5a3c,
+  coin: 0xffd23f,
+  ghost: 0x8a6fd1,
+};
+
+const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+
+// ---------- renderer / scene ----------
+const canvas = $<HTMLCanvasElement>('game');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x8fdcf0);
+scene.fog = new THREE.Fog(0x8fdcf0, 45, 115);
+
+const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 200);
+const CAM_BASE = new THREE.Vector3(0, 4.6, 8);
+camera.position.copy(CAM_BASE);
+
+const hemi = new THREE.HemisphereLight(0xffffff, 0x6cc49c, 1.6);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffffff, 1.8);
+sun.position.set(6, 14, 6);
+sun.castShadow = true;
+sun.shadow.mapSize.set(1024, 1024);
+Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10, near: 1, far: 40 });
+scene.add(sun);
+scene.add(sun.target);
+
+// ---------- ground ----------
+const grass = new THREE.Mesh(new THREE.PlaneGeometry(200, 260), new THREE.MeshToonMaterial({ color: COLORS.grass, gradientMap: gradTex }));
+grass.rotation.x = -Math.PI / 2;
+grass.position.z = -90;
+grass.receiveShadow = true;
+scene.add(grass);
+
+const roadCanvas = document.createElement('canvas');
+roadCanvas.width = 256; roadCanvas.height = 256;
+function drawRoad([base, speck, stripe]: Theme['road']) {
+  const g = roadCanvas.getContext('2d')!;
+  g.fillStyle = base; g.fillRect(0, 0, 256, 256);
+  g.fillStyle = speck;
+  for (let i = 0; i < 18; i++) { g.beginPath(); g.arc(Math.random() * 256, Math.random() * 256, 3 + Math.random() * 6, 0, 7); g.fill(); }
+  g.fillStyle = stripe;
+  [256 / 3, (256 * 2) / 3].forEach((x) => { for (let y = 0; y < 256; y += 64) g.fillRect(x - 4, y, 8, 34); });
+}
+drawRoad(THEMES.an.road);
+const roadTex = new THREE.CanvasTexture(roadCanvas);
+roadTex.wrapS = roadTex.wrapT = THREE.RepeatWrapping;
+roadTex.repeat.set(1, 26);
+roadTex.colorSpace = THREE.SRGBColorSpace;
+const road = new THREE.Mesh(new THREE.PlaneGeometry(6.8, 260), new THREE.MeshToonMaterial({ map: roadTex, gradientMap: gradTex }));
+road.rotation.x = -Math.PI / 2;
+road.position.set(0, 0.01, -90);
+road.receiveShadow = true;
+scene.add(road);
+const edgeMat = new THREE.MeshToonMaterial({ color: COLORS.roadEdge, gradientMap: gradTex });
+for (const s of [-1, 1]) {
+  const edge = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.25, 260), edgeMat);
+  edge.position.set(s * 3.6, 0.12, -90);
+  edge.receiveShadow = true;
+  scene.add(edge);
+}
+
+// ---------- scenery (rebuilt per chapter theme, then recycled) ----------
+let theme: Theme = THEMES.an;
+let themeKey = '';
+const scenery: THREE.Object3D[] = [];
+function placeScenery(o: THREE.Object3D, z: number) {
+  const side = Math.random() < 0.5 ? -1 : 1;
+  const min = theme.sceneryNear ? 7 : 5;
+  o.position.set(side * (min + Math.random() * (theme.sceneryNear ? 10 : 14)), 0, z);
+  o.rotation.y = theme.sceneryNear ? (side > 0 ? -Math.PI / 2 : Math.PI / 2) + rand(-0.3, 0.3) : Math.random() * Math.PI;
+}
+// clouds
+const clouds: THREE.Object3D[] = [];
+const cloudMat = new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false });
+for (let i = 0; i < 8; i++) {
+  const g = new THREE.Group();
+  const m = cloudMat;
+  for (let j = 0; j < 3; j++) {
+    const p = new THREE.Mesh(new THREE.SphereGeometry(2 + Math.random(), 8, 6), m);
+    p.position.set(j * 2.4 - 2.4, Math.random(), 0);
+    p.scale.y = 0.6;
+    g.add(p);
+  }
+  g.position.set(-60 + Math.random() * 120, 22 + Math.random() * 10, -100 - Math.random() * 30);
+  scene.add(g);
+  clouds.push(g);
+}
+
+// ---------- chapter theme ----------
+function applyTheme(key: string) {
+  if (key === themeKey) return;
+  themeKey = key;
+  theme = THEMES[key] ?? THEMES.an;
+  (scene.background as THREE.Color).set(theme.sky);
+  const fog = scene.fog as THREE.Fog;
+  fog.color.set(theme.sky); fog.near = theme.fogNear; fog.far = theme.fogFar;
+  (grass.material as THREE.MeshToonMaterial).color.set(theme.ground);
+  hemi.groundColor.set(theme.ground); hemi.intensity = theme.hemi;
+  sun.intensity = theme.light;
+  edgeMat.color.set(theme.edge);
+  drawRoad(theme.road); roadTex.needsUpdate = true;
+  clouds.forEach((c) => (c.visible = theme.clouds));
+  for (const o of scenery) scene.remove(o);
+  scenery.length = 0;
+  const count = theme.sceneryNear ? 46 : 64;
+  for (let i = 0; i < count; i++) {
+    const o = theme.scenery[i % theme.scenery.length]();
+    placeScenery(o, 10 - Math.random() * 130);
+    scene.add(o);
+    scenery.push(o);
+  }
+  setWeather(theme.weather);
+}
+
+// ---------- difficulty: stage 1 → 38 gets gradually faster and busier ----------
+function difficulty(s: Stage = stage) {
+  const t = s.index / Math.max(1, STAGES.length - 1); // 0..1
+  const base = 14 + 8 * t; // 14 → 22 m/s
+  return {
+    t,
+    base,
+    max: base + 7,
+    secondFrom: t < 0.15 ? 99 : t < 0.5 ? 8 : 3, // when a 2nd obstacle joins each segment
+    thirdFrom: t < 0.6 ? 99 : t < 0.85 ? 12 : 6,
+  };
+}
+
+// ---------- weather particles ----------
+const WEATHER_N = 700;
+const weatherGeo = new THREE.BufferGeometry();
+weatherGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(WEATHER_N * 3), 3));
+const weatherMat = new THREE.PointsMaterial({ size: 0.12, transparent: true, depthWrite: false });
+const weather = new THREE.Points(weatherGeo, weatherMat);
+weather.frustumCulled = false;
+scene.add(weather);
+let weatherKind: Weather = 'none';
+const WEATHER_STYLE: Record<Weather, { color: number; size: number; opacity: number; fall: number; drift: number; sky?: boolean }> = {
+  none: { color: 0xffffff, size: 0, opacity: 0, fall: 0, drift: 0 },
+  rain: { color: 0xd6ecff, size: 0.09, opacity: 0.8, fall: 24, drift: 0 },
+  snow: { color: 0xffffff, size: 0.18, opacity: 0.95, fall: 2.2, drift: 1 },
+  petals: { color: 0xffb3cc, size: 0.16, opacity: 0.9, fall: 1.4, drift: 1.4 },
+  leaves: { color: 0xffb347, size: 0.16, opacity: 0.9, fall: 1.6, drift: 1.4 },
+  fireflies: { color: 0xfff27a, size: 0.09, opacity: 1, fall: 0, drift: 0.8 },
+  stars: { color: 0xffffff, size: 0.35, opacity: 0.9, fall: 0, drift: 0, sky: true },
+};
+function setWeather(kind: Weather) {
+  weatherKind = kind;
+  const st = WEATHER_STYLE[kind];
+  weather.visible = kind !== 'none';
+  weatherMat.color.set(st.color); weatherMat.size = st.size; weatherMat.opacity = st.opacity;
+  weatherMat.fog = !st.sky;
+  const pos = weatherGeo.attributes.position as THREE.BufferAttribute;
+  for (let i = 0; i < WEATHER_N; i++) {
+    if (st.sky) pos.setXYZ(i, rand(-90, 90), rand(14, 45), rand(-140, -60));
+    else pos.setXYZ(i, rand(-14, 14), rand(0, 14), rand(-60, 8));
+  }
+  pos.needsUpdate = true;
+}
+function updateWeather(dt: number, dz: number) {
+  if (weatherKind === 'none' || weatherKind === 'stars') return;
+  const st = WEATHER_STYLE[weatherKind];
+  const pos = weatherGeo.attributes.position as THREE.BufferAttribute;
+  const a = pos.array as Float32Array;
+  const tt = state.time;
+  for (let i = 0; i < WEATHER_N; i++) {
+    const k = i * 3;
+    a[k + 1] -= st.fall * dt;
+    a[k] += Math.sin(tt * 1.3 + i) * st.drift * dt;
+    if (weatherKind === 'fireflies') a[k + 1] += Math.cos(tt * 1.7 + i) * 0.6 * dt;
+    a[k + 2] += dz;
+    if (a[k + 1] < 0 || a[k + 2] > 10) { a[k] = rand(-14, 14); a[k + 1] = weatherKind === 'fireflies' ? rand(0.3, 5) : rand(10, 14); a[k + 2] = rand(-60, -10); }
+  }
+  pos.needsUpdate = true;
+}
+applyTheme('an');
+
+// ---------- player (selectable character) ----------
+const player = new THREE.Group();
+const foxBody = new THREE.Group(); // holds the current character's parts
+player.add(foxBody);
+let characterId = loadCharacter();
+function setCharacter(id: string) {
+  const def = CHARACTERS.find((c) => c.id === id) ?? CHARACTERS[0];
+  characterId = def.id;
+  foxBody.clear();
+  const model = def.build();
+  // move parts up so the run animation can find limbs by name
+  [...model.children].forEach((c) => {
+    c.position.multiplyScalar(model.scale.x);
+    c.scale.multiplyScalar(model.scale.x);
+    foxBody.add(c);
+  });
+}
+setCharacter(characterId);
+player.rotation.y = Math.PI; // facing away from camera (-z)
+scene.add(player);
+const shadowBlob = new THREE.Mesh(new THREE.CircleGeometry(0.7, 20), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.18 }));
+shadowBlob.rotation.x = -Math.PI / 2; shadowBlob.position.y = 0.02;
+scene.add(shadowBlob);
+
+// ---------- word gates ----------
+function wordTexture(text: string): THREE.CanvasTexture {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 256;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#1d3b2f';
+  roundRect(g, 0, 0, 512, 256, 56); g.fill();
+  g.fillStyle = '#ffffff';
+  roundRect(g, 14, 14, 484, 228, 44); g.fill();
+  let size = 120;
+  g.font = `700 ${size}px Fredoka, sans-serif`;
+  while (g.measureText(text).width > 440 && size > 50) { size -= 6; g.font = `700 ${size}px Fredoka, sans-serif`; }
+  g.fillStyle = '#1d3b2f';
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(text, 256, 136);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
+function roundRect(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+  g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+}
+
+interface Gate {
+  group: THREE.Group;
+  panels: THREE.Mesh[];
+  words: string[];
+  answer: WordItem;
+  resolved: boolean;
+}
+const postMat = toon(COLORS.roadEdge);
+function makeGate(answer: WordItem, options: string[]): Gate {
+  const group = new THREE.Group();
+  const panels: THREE.Mesh[] = [];
+  options.forEach((w, i) => {
+    const mat = new THREE.MeshBasicMaterial({ map: wordTexture(w), transparent: true });
+    const panel = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 0.95), mat);
+    panel.position.set(LANES[i], 2.9, 0);
+    group.add(panel);
+    panels.push(panel);
+    for (const dx of [-0.85, 0.85]) {
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 2.5, 6), postMat);
+      post.position.set(LANES[i] + dx, 1.25, -0.02);
+      post.castShadow = true;
+      group.add(post);
+    }
+  });
+  group.position.z = SPAWN_Z;
+  scene.add(group);
+  return { group, panels, words: options, answer, resolved: false };
+}
+
+// ---------- track devices ----------
+type Kind = 'coin' | 'gem' | 'ghost' | 'wall' | 'sweep' | 'pad' | 'power';
+interface Thing { mesh: THREE.Object3D; lane: number; kind: Kind; alive: boolean; power?: Power; phase?: number; }
+const coinGeo = new THREE.CylinderGeometry(0.38, 0.38, 0.1, 18);
+const coinMat = toon(COLORS.coin);
+function addThing(t: Thing): Thing { scene.add(t.mesh); state.things.push(t); return t; }
+function makeCoin(lane: number, z: number, y = 0.9): Thing {
+  const m = new THREE.Mesh(coinGeo, coinMat);
+  m.rotation.x = Math.PI / 2;
+  m.position.set(LANES[lane], y, z);
+  m.castShadow = true;
+  return addThing({ mesh: m, lane, kind: 'coin', alive: true });
+}
+function makeObstacle(lane: number, z: number): Thing {
+  const o = theme.obstacle();
+  o.position.set(LANES[lane], 0, z);
+  return addThing({ mesh: o, lane, kind: 'ghost', alive: true });
+}
+function placeAt(o: THREE.Object3D, lane: number, z: number, y = 0) { o.position.set(LANES[lane], y, z); return o; }
+const makeWallAt = (lane: number, z: number) => addThing({ mesh: placeAt(makeWall(theme.edge === 0xffffff ? 0xff5a4e : theme.edge), lane, z), lane, kind: 'wall', alive: true });
+const makePadAt = (lane: number, z: number) => addThing({ mesh: placeAt(makePad(), lane, z), lane, kind: 'pad', alive: true });
+const makeGemAt = (lane: number, z: number, y = 1.1) => addThing({ mesh: placeAt(makeGem(), lane, z, y), lane, kind: 'gem', alive: true });
+const makePowerAt = (lane: number, z: number, power: Power) => addThing({ mesh: placeAt(makePower(power), lane, z, 1.2), lane, kind: 'power', alive: true, power });
+function makeSweeper(z: number): Thing {
+  const o = theme.obstacle();
+  o.position.set(0, 0, z);
+  return addThing({ mesh: o, lane: 1, kind: 'sweep', alive: true, phase: Math.random() * Math.PI * 2 });
+}
+
+const shieldBubble = makeShieldBubble();
+scene.add(shieldBubble);
+
+function collect(t: Thing) {
+  t.alive = false;
+  scene.remove(t.mesh);
+  const mult = state.double > 0 ? 2 : 1;
+  if (t.kind === 'gem') {
+    state.coins += 10 * mult;
+    [880, 1175, 1568].forEach((f, i) => setTimeout(() => tone(f, 0.12, 'triangle', 0.08), i * 60));
+    burst(t.mesh.position.clone(), [0x5ad1e6, 0xffffff], 14, 5);
+    flash(`보석! +${10 * mult}`, 'good');
+  } else {
+    state.coins += mult;
+    sfx.coin();
+    burst(t.mesh.position.clone(), [0xffd23f, 0xffffff], 6, 3);
+  }
+}
+function grantPower(p: Power) {
+  const info = POWER_INFO[p];
+  if (p === 'shield') state.shield = true;
+  else if (p === 'magnet') state.magnet = info.seconds;
+  else state.double = info.seconds;
+  [523, 784, 1047].forEach((f, i) => setTimeout(() => tone(f, 0.15, 'triangle', 0.1), i * 70));
+  burst(new THREE.Vector3(state.x, state.y + 1.2, 0), [Number('0x' + info.color.slice(1)), 0xffffff], 18, 6);
+  flash(`${info.name}!`, 'good');
+}
+function hitObstacle(t: Thing, name: string) {
+  if (state.invuln > 0) return;
+  t.alive = false;
+  scene.remove(t.mesh);
+  if (state.shield) { // shield takes the hit for free
+    state.shield = false; state.invuln = 0.6;
+    burst(new THREE.Vector3(state.x, state.y + 1.2, 0), [0x5aa9e6, 0xffffff], 20, 6);
+    tone(600, 0.2, 'sine', 0.1, 300);
+    flash('방패가 막았어요!', 'good');
+    return;
+  }
+  // obstacles cost coins & combo, never hearts: hearts are only for wrong words
+  state.invuln = 1; state.combo = 0; setCombo();
+  state.coins = Math.max(0, state.coins - 5);
+  state.speed = Math.max(difficulty().base, state.speed - 2);
+  state.shake = 0.3;
+  sfx.hit(); flash(`앗! ${name}! 코인 -5`, 'bad');
+  burst(t.mesh.position.clone().setY(1), [0x8a6fd1, 0xffd23f, 0xffffff], 14, 5);
+}
+let powersKey = '';
+function renderPowers() {
+  const items: string[] = [];
+  if (state.shield) items.push(`<span class="power" style="--c:${POWER_INFO.shield.color}">방패</span>`);
+  if (state.magnet > 0) items.push(`<span class="power" style="--c:${POWER_INFO.magnet.color}">자석 ${Math.ceil(state.magnet)}</span>`);
+  if (state.double > 0) items.push(`<span class="power" style="--c:${POWER_INFO.double.color}">코인 2배 ${Math.ceil(state.double)}</span>`);
+  const key = items.join('');
+  if (key !== powersKey) { powersKey = key; $('powers').innerHTML = key; }
+}
+
+// ---------- particles ----------
+interface Particle { mesh: THREE.Mesh; vel: THREE.Vector3; life: number; }
+const particles: Particle[] = [];
+const partGeo = new THREE.BoxGeometry(0.18, 0.18, 0.18);
+function burst(pos: THREE.Vector3, colors: number[], count = 18, power = 6) {
+  for (let i = 0; i < count; i++) {
+    const mesh = new THREE.Mesh(partGeo, new THREE.MeshBasicMaterial({ color: colors[i % colors.length] }));
+    mesh.position.copy(pos);
+    scene.add(mesh);
+    particles.push({
+      mesh,
+      vel: new THREE.Vector3((Math.random() - 0.5) * power, Math.random() * power + 2, (Math.random() - 0.5) * power),
+      life: 0.8 + Math.random() * 0.4,
+    });
+  }
+}
+
+// ---------- boss (last stage of every chapter) ----------
+const BOSS_HP = 10;
+const boss = new THREE.Group();
+const bossBody = new THREE.Group();
+boss.add(bossBody);
+let bossMats: THREE.MeshToonMaterial[] = [];
+let bossName = '';
+// swap in the chapter's own boss model
+function buildBoss(topic: string) {
+  const def = BOSSES[topic] ?? BOSSES.fn;
+  bossName = def.name;
+  bossBody.clear();
+  bossMats.forEach((mm) => mm.dispose());
+  bossMats = [];
+  const model = def.build((color) => {
+    const mm = new THREE.MeshToonMaterial({ color, gradientMap: gradTex });
+    bossMats.push(mm);
+    return mm;
+  });
+  model.traverse((o) => { if (o.name === 'arm') o.userData.baseY = o.position.y; });
+  bossBody.add(model);
+}
+const BOSS_Y = 6.6, BOSS_SCALE = 1.4;
+boss.position.set(0, BOSS_Y, -32);
+boss.scale.setScalar(BOSS_SCALE);
+boss.visible = false;
+scene.add(boss);
+const bossState = { active: false, hp: BOSS_HP, hitFlash: 0, laugh: 0, dying: -1 };
+interface Shot { mesh: THREE.Mesh; t: number; from: THREE.Vector3; }
+const shots: Shot[] = [];
+const shotGeo = new THREE.OctahedronGeometry(0.45, 0);
+function resetBoss(on: boolean) {
+  if (on) buildBoss(stage.bossKey ?? stage.topic);
+  Object.assign(bossState, { active: on, hp: BOSS_HP, hitFlash: 0, laugh: 0, dying: -1 });
+  boss.visible = on;
+  boss.scale.setScalar(BOSS_SCALE);
+  boss.position.y = BOSS_Y;
+  boss.rotation.set(0, 0, 0);
+  shots.forEach((sh) => scene.remove(sh.mesh));
+  shots.length = 0;
+}
+function bossShoot() {
+  const m = new THREE.Mesh(shotGeo, new THREE.MeshBasicMaterial({ color: 0xffd23f }));
+  const from = new THREE.Vector3(state.x, 1.6, 0);
+  m.position.copy(from);
+  scene.add(m);
+  shots.push({ mesh: m, t: 0, from });
+  tone(700, 0.25, 'square', 0.06, 1400);
+}
+function bossLaugh() {
+  bossState.laugh = 1;
+  [520, 440, 360].forEach((f, i) => setTimeout(() => tone(f, 0.14, 'sawtooth', 0.06), i * 120));
+}
+function updateBoss(dt: number) {
+  if (!boss.visible) return;
+  const t = state.time;
+  if (bossState.dying >= 0) {
+    bossState.dying += dt;
+    boss.rotation.z += dt * 8;
+    boss.scale.setScalar(BOSS_SCALE * Math.max(0.01, 1 - bossState.dying / 1.2));
+    boss.position.y += dt * 2;
+    if (bossState.dying > 1.2) boss.visible = false;
+    return;
+  }
+  boss.position.x += (Math.sin(t * 0.7) * 2.4 - boss.position.x) * Math.min(1, dt * 2);
+  boss.position.y = BOSS_Y + Math.sin(t * 2) * 0.35;
+  bossBody.rotation.y = Math.sin(t * 0.9) * 0.25;
+  bossState.laugh = Math.max(0, bossState.laugh - dt * 1.2);
+  const l = bossState.laugh;
+  bossBody.scale.set(1 + Math.sin(t * 30) * 0.06 * l, 1 + Math.sin(t * 30 + 1) * 0.08 * l, 1);
+  bossBody.traverse((c) => {
+    if (c.name === 'arm') c.position.y = c.userData.baseY + Math.sin(t * 4 + c.position.x) * 0.2 + l * 0.6;
+    else if (c.name === 'spin') c.rotation.z -= dt * 1.5;
+  });
+  bossState.hitFlash = Math.max(0, bossState.hitFlash - dt);
+  const fl = bossState.hitFlash * 3;
+  bossMats.forEach((mm) => mm.emissive.setRGB(fl, fl, fl));
+  bossBody.position.x = bossState.hitFlash > 0 ? (Math.random() - 0.5) * 0.5 : 0;
+  // star shots fly from the fox to the boss
+  for (let i = shots.length - 1; i >= 0; i--) {
+    const sh = shots[i];
+    sh.t += dt * 2.2;
+    const target = boss.position;
+    sh.mesh.position.lerpVectors(sh.from, target, sh.t);
+    sh.mesh.position.y += Math.sin(sh.t * Math.PI) * 3;
+    sh.mesh.rotation.x += dt * 10; sh.mesh.rotation.y += dt * 12;
+    if (sh.t >= 1) {
+      scene.remove(sh.mesh); shots.splice(i, 1);
+      bossState.hitFlash = 0.3;
+      burst(target.clone(), [0xffd23f, 0xffffff, 0x8a6fd1], 20, 7);
+      tone(180, 0.2, 'square', 0.1, 90);
+      if (bossState.hp <= 0) bossDefeat();
+    }
+  }
+}
+function bossDefeat() {
+  if (bossState.dying >= 0) return;
+  bossState.dying = 0;
+  for (let k = 0; k < 4; k++) setTimeout(() => burst(boss.position.clone(), [0xffd23f, 0xff7a59, 0x8a6fd1, 0xffffff], 30, 10), k * 200);
+  flash('보스 격파!', 'good');
+  [392, 523, 659, 784, 1047].forEach((f, i) => setTimeout(() => tone(f, 0.2, 'triangle', 0.14), i * 90));
+  setTimeout(() => endGame(true), 1600);
+}
+
+// ---------- audio ----------
+let actx: AudioContext | null = null;
+function tone(freq: number, dur: number, type: OscillatorType = 'sine', vol = 0.15, slideTo?: number) {
+  if (!actx) return;
+  const o = actx.createOscillator(), g = actx.createGain();
+  o.type = type; o.frequency.value = freq;
+  if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, actx.currentTime + dur);
+  g.gain.setValueAtTime(vol, actx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
+  o.connect(g).connect(actx.destination);
+  o.start(); o.stop(actx.currentTime + dur);
+}
+const sfx = {
+  coin: () => { tone(988, 0.08, 'square', 0.06); setTimeout(() => tone(1319, 0.12, 'square', 0.06), 70); },
+  good: () => [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => tone(f, 0.15, 'triangle', 0.14), i * 70)),
+  bad: () => tone(300, 0.35, 'sawtooth', 0.1, 120),
+  jump: () => tone(400, 0.18, 'sine', 0.1, 800),
+  hit: () => tone(160, 0.3, 'square', 0.1, 60),
+};
+let enVoice: SpeechSynthesisVoice | null = null;
+let koVoice: SpeechSynthesisVoice | null = null;
+function pickVoice() {
+  const vs = speechSynthesis.getVoices();
+  // prefer neural voices (Edge "Online (Natural)", Chrome "Google", Apple premium) over robotic local ones
+  const best = (re: RegExp) => {
+    const list = vs.filter((v) => re.test(v.lang));
+    return list.find((v) => /natural|online/i.test(v.name)) ?? list.find((v) => /google|premium|enhanced/i.test(v.name)) ?? list[0] ?? null;
+  };
+  enVoice = best(/^en-US/i) ?? best(/^en/i);
+  koVoice = best(/^ko/i);
+}
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+// lang 'en': English word (answer feedback) · 'ko': Korean prompt shown on screen
+// resolves when the current utterance has finished (or was cut off)
+let speechDone: Promise<void> = Promise.resolve();
+function speak(text: string, lang: 'en' | 'ko' = 'en'): Promise<void> {
+  if (!('speechSynthesis' in window)) return Promise.resolve();
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = lang === 'en' ? 'en-US' : 'ko-KR';
+  u.rate = lang === 'en' ? 0.85 : 1;
+  const v = lang === 'en' ? enVoice : koVoice;
+  if (v) u.voice = v;
+  speechDone = new Promise<void>((res) => {
+    u.onend = u.onerror = () => res();
+    setTimeout(res, 4000); // safety: some browsers never fire onend
+  });
+  speechSynthesis.speak(u);
+  return speechDone;
+}
+// pause after the English answer before the next Korean prompt
+const PAUSE_AFTER_ANSWER_MS = 500;
+let promptToken = 0;
+
+// ---------- game state ----------
+type Phase = 'title' | 'play' | 'pause' | 'result';
+const state = {
+  phase: 'title' as Phase,
+  speed: BASE_SPEED,
+  lane: 1,
+  x: 0,
+  y: 0,
+  vy: 0,
+  hearts: MAX_HEARTS,
+  combo: 0,
+  bestCombo: 0,
+  coins: 0,
+  distance: 0,
+  correct: 0,
+  asked: 0,
+  queue: [] as WordItem[],
+  wrongWords: [] as string[],
+  gate: null as Gate | null,
+  oldGates: [] as Gate[],
+  things: [] as Thing[],
+  nextSpawnIn: 0,
+  invuln: 0,
+  shake: 0,
+  boost: false,
+  magnet: 0, // seconds left
+  double: 0,
+  shield: false,
+  time: 0,
+};
+
+let stage: Stage = STAGES[0];
+const progress = loadProgress();
+
+function clearWorld() {
+  [state.gate, ...state.oldGates].forEach((g) => g && scene.remove(g.group));
+  state.things.forEach((t) => scene.remove(t.mesh));
+  particles.forEach((p) => scene.remove(p.mesh));
+  particles.length = 0;
+  state.gate = null; state.oldGates = []; state.things = [];
+}
+
+function startGame(s: Stage = stage) {
+  stage = s;
+  applyTheme(s.topic);
+  clearWorld();
+  resetBoss(!!s.boss);
+  Object.assign(state, {
+    phase: 'play', speed: difficulty(s).base, lane: 1, x: 0, y: 0, vy: 0, hearts: MAX_HEARTS, combo: 0, bestCombo: 0,
+    coins: 0, distance: 0, correct: 0, asked: 0, queue: s.boss ? bossQueue(s, progress) : shuffle(s.words), wrongWords: [], nextSpawnIn: 0.6, invuln: 0, shake: 0, boost: false, magnet: 0, double: 0, shield: false,
+  });
+  show('hud'); hide('titleScreen'); hide('mapScreen'); hide('resultScreen'); hide('pauseScreen');
+  renderHearts(); updateHud(); setCombo();
+  spawnSegment();
+  const chapterNo = [...new Set(STAGES.slice(0, s.index + 1).map((x) => x.topic))].length;
+  flash(s.boss ? `보스 등장! ${bossName}` : `${chapterNo}장 · ${s.chapter}${s.parts > 1 ? ` ${s.part}` : ''}`, s.boss ? 'bad' : 'good');
+  if (s.boss) bossLaugh();
+}
+
+function spawnGate() {
+  if (stage.boss && state.queue.length === 0) state.queue = bossQueue(stage, progress);
+  const answer = state.queue.shift()!;
+  const others = pickDistractors(answer, stage);
+  const options = shuffle([answer.word, ...others]);
+  state.gate = makeGate(answer, options);
+  $('promptMeaning').textContent = answer.meaning;
+  const p = $('prompt'); p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump');
+  // wait for the previous English answer to finish, then a pause, then the Korean prompt
+  const token = ++promptToken;
+  speechDone
+    .then(() => new Promise((r) => setTimeout(r, PAUSE_AFTER_ANSWER_MS)))
+    .then(() => { if (token === promptToken && state.phase === 'play' && state.gate?.answer === answer) speak(answer.meaning, 'ko'); });
+}
+
+// lays out coins/ghosts between the player and a new gate
+// lays out a run of patterns between the player and the new gate.
+// Later stages unlock harder patterns (walls, sweepers, double obstacles).
+function spawnSegment() {
+  spawnGate();
+  const d = difficulty();
+  const first = state.asked === 0;
+  const r3 = () => Math.floor(Math.random() * 3);
+  type Pat = { w: number; len: number; put: (z: number) => void };
+  let powerPlaced = false;
+  const pats: Pat[] = [
+    { w: 3, len: 16, put: (z) => { const l = r3(); for (let i = 0; i < 6; i++) makeCoin(l, z - i * 3); } },
+    { w: 2, len: 22, put: (z) => { // zigzag across lanes
+      const dir = Math.random() < 0.5 ? 1 : -1;
+      for (let i = 0; i < 9; i++) { const k = Math.floor(i / 3); makeCoin(dir > 0 ? k : 2 - k, z - i * 2.6); } } },
+    { w: first ? 1 : 3, len: 12, put: (z) => { // obstacle with a coin arc to jump through
+      const l = r3(); makeObstacle(l, z - 6);
+      for (let i = 0; i < 5; i++) makeCoin(l, z - 2 - i * 2, 1.1 + Math.sin((i / 4) * Math.PI) * 1.6); } },
+    { w: 1.5, len: 24, put: (z) => { // jump pad then high coins
+      const l = r3(); makePadAt(l, z);
+      for (let i = 0; i < 7; i++) makeCoin(l, z - 4 - i * 2.4, 1.4 + Math.sin((i / 6) * Math.PI) * 3.4);
+      if (Math.random() < 0.4) makeGemAt(l, z - 11.2, 4.9); } },
+    { w: first ? 0 : d.t < 0.1 ? 1 : 2.5, len: 10, put: (z) => { // walls: switch lanes
+      const open = r3();
+      const walls = [0, 1, 2].filter((l) => l !== open);
+      (d.t < 0.35 ? [walls[Math.floor(Math.random() * 2)]] : walls).forEach((l) => makeWallAt(l, z - 4));
+      for (let i = 0; i < 4; i++) makeCoin(open, z - i * 2.5); } },
+    { w: d.t >= 0.25 && !first ? 1.5 : 0, len: 14, put: (z) => { makeSweeper(z - 7); } },
+    { w: d.t >= 0.5 && !first ? 1.5 : 0, len: 10, put: (z) => { // two jumpable obstacles side by side
+      const open = r3(); [0, 1, 2].filter((l) => l !== open).forEach((l) => makeObstacle(l, z - 5));
+      makeCoin(open, z - 5); } },
+    { w: 0.8, len: 6, put: (z) => { // power-up (one per segment at most)
+      if (powerPlaced) { makeGemAt(r3(), z - 3); return; }
+      powerPlaced = true;
+      makePowerAt(r3(), z - 3, (['magnet', 'shield', 'double'] as Power[])[Math.floor(Math.random() * 3)]); } },
+    { w: 0.5, len: 5, put: (z) => makeGemAt(r3(), z - 2) },
+  ];
+  const total = pats.reduce((a, p) => a + p.w, 0);
+  const pickPat = () => { let x = Math.random() * total; for (const p of pats) { x -= p.w; if (x <= 0) return p; } return pats[0]; };
+  let z = SPAWN_Z + 92; // nearest end of the segment
+  const end = SPAWN_Z + 14; // keep the area right before the gate clear
+  while (true) {
+    const p = pickPat();
+    if (z - p.len < end) break;
+    p.put(z);
+    z -= p.len + 3 + Math.random() * 4;
+  }
+}
+
+function resolveGate(g: Gate) {
+  g.resolved = true;
+  state.asked++;
+  const chosen = g.words[state.lane];
+  const ok = chosen === g.answer.word;
+  const panel = g.panels[g.words.indexOf(g.answer.word)];
+  const worldPos = new THREE.Vector3(); panel.getWorldPosition(worldPos);
+  if (ok) {
+    state.correct++; state.combo++;
+    if (!progress.learned.includes(g.answer.word)) progress.learned.push(g.answer.word);
+    progress.wrong = progress.wrong.filter((w) => w !== g.answer.word);
+    saveProgress(progress); state.bestCombo = Math.max(state.bestCombo, state.combo);
+    state.speed = Math.min(difficulty().max, state.speed + 0.5);
+    burst(worldPos, [0xffd23f, 0xff7a59, 0x4fb38f, 0xffffff], 28, 8);
+    sfx.good();
+    flash(`${g.answer.word}!`, 'good');
+    if (stage.boss) { bossState.hp = Math.max(0, bossState.hp - 1); bossShoot(); }
+  } else {
+    state.combo = 0;
+    state.wrongWords.push(g.answer.word);
+    if (!progress.wrong.includes(g.answer.word)) progress.wrong.push(g.answer.word);
+    saveProgress(progress);
+    loseHeart();
+    sfx.bad();
+    flash(`정답: ${g.answer.word}`, 'bad');
+    if (stage.boss) bossLaugh();
+    burst(worldPos, [0xffffff, 0xffd23f], 10, 4);
+  }
+  (panel.material as THREE.MeshBasicMaterial).color.set(ok ? 0xbff5c8 : 0xfff3a0);
+  g.panels.forEach((p, i) => { if (p !== panel) (p.material as THREE.MeshBasicMaterial).opacity = 0.35; void i; });
+  speak(g.answer.word);
+  setCombo();
+  updateHud();
+  state.oldGates.push(g);
+  state.gate = null;
+  if (state.hearts <= 0) { setTimeout(() => endGame(false), 700); return; }
+  if (stage.boss) { if (bossState.hp <= 0) return; /* defeat plays when the last shot lands */ }
+  else if (state.queue.length === 0) { setTimeout(() => endGame(true), 900); return; }
+  state.nextSpawnIn = 1.0;
+}
+
+function loseHeart() {
+  if (state.hearts <= 0) return;
+  state.hearts--;
+  state.shake = 0.35;
+  renderHearts(true);
+}
+
+function endGame(cleared: boolean) {
+  if (state.phase !== 'play') return;
+  state.phase = 'result';
+  setBoost(false);
+  hide('hud');
+  const acc = state.asked ? Math.round((state.correct / state.asked) * 100) : 0;
+  const stars = !cleared ? 0 : acc >= 95 ? 3 : acc >= 75 ? 2 : 1;
+  progress.stars[stage.index] = Math.max(progress.stars[stage.index] ?? 0, stars);
+  saveProgress(progress);
+  const hasNext = stage.index + 1 < STAGES.length && isUnlocked(progress, stage.index + 1);
+  $('nextBtn').classList.toggle('hidden', !hasNext);
+  $('resultTitle').textContent = cleared ? (stage.boss ? '보스 격파!' : '스테이지 클리어!') : '다시 도전!';
+  $('rAcc').textContent = `${acc}%`;
+  $('rCombo').textContent = String(state.bestCombo);
+  $('rCoins').textContent = String(state.coins);
+  const review = [...new Set(state.wrongWords)];
+  $('rReview').textContent = review.length ? review.join(' · ') : '없어요! 완벽해요';
+  const starSvg = (on: boolean) => `<svg viewBox="0 0 24 24" class="${on ? 'on' : ''}"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z" fill="${on ? '#ffd23f' : '#d7e4dc'}" stroke="#1d3b2f" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+  $('stars').innerHTML = [0, 1, 2].map((i) => starSvg(i < stars)).join('');
+  show('resultScreen');
+  if (cleared) [523, 659, 784, 1047, 1319].forEach((f, i) => setTimeout(() => tone(f, 0.25, 'triangle', 0.12), i * 110));
+}
+
+// ---------- HUD helpers ----------
+function show(id: string) { $(id).classList.remove('hidden'); }
+function hide(id: string) { $(id).classList.add('hidden'); }
+function updateHud() {
+  const bar = $('progressFill').parentElement!;
+  bar.classList.toggle('boss', !!stage.boss);
+  if (stage.boss) {
+    $('progressFill').style.width = `${(bossState.hp / BOSS_HP) * 100}%`;
+    $('progressText').textContent = `보스 ${bossState.hp} / ${BOSS_HP}`;
+    return;
+  }
+  const total = stage.words.length;
+  $('progressFill').style.width = `${(state.asked / total) * 100}%`;
+  $('progressText').textContent = `${state.asked} / ${total}`;
+}
+function renderHearts(justLost = false) {
+  const heart = (full: boolean, lost: boolean) => `<svg viewBox="0 0 24 24" class="${lost ? 'lost' : ''}"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="${full ? '#ff5a6e' : '#d7e4dc'}" stroke="#1d3b2f" stroke-width="2"/></svg>`;
+  $('hearts').innerHTML = Array.from({ length: MAX_HEARTS }, (_, i) => heart(i < state.hearts, justLost && i === state.hearts)).join('');
+}
+function setCombo() {
+  const el = $('combo');
+  el.textContent = state.combo >= 2 ? `${state.combo} COMBO!` : '';
+  el.classList.remove('pop'); void el.offsetWidth; if (state.combo >= 2) el.classList.add('pop');
+}
+function flash(text: string, kind: 'good' | 'bad') {
+  const el = $('feedback');
+  el.textContent = text;
+  el.className = `feedback ${kind}`;
+  void el.offsetWidth;
+  el.classList.add('show');
+}
+
+// ---------- input ----------
+function move(dir: -1 | 1) {
+  if (state.phase !== 'play') return;
+  const n = state.lane + dir;
+  if (n < 0 || n > 2) return;
+  state.lane = n;
+  tone(600 + dir * 80, 0.06, 'sine', 0.05);
+}
+function jump() {
+  if (state.phase !== 'play' || state.y > 0.01) return;
+  state.vy = JUMP_V;
+  sfx.jump();
+}
+function setBoost(on: boolean) {
+  if (on && state.phase !== 'play') return;
+  if (on && !state.boost) tone(500, 0.15, 'sine', 0.06, 900);
+  state.boost = on;
+  $('boostBtn').classList.toggle('held', on);
+}
+window.addEventListener('keyup', (e) => { if (e.key === 'ArrowUp' || e.key === 'w') setBoost(false); });
+window.addEventListener('blur', () => setBoost(false));
+window.addEventListener('keydown', (e) => {
+  if (e.repeat) return;
+  if (e.key === 'ArrowLeft' || e.key === 'a') move(-1);
+  else if (e.key === 'ArrowRight' || e.key === 'd') move(1);
+  else if (e.key === ' ') { e.preventDefault(); jump(); }
+  else if (e.key === 'ArrowUp' || e.key === 'w') { e.preventDefault(); setBoost(true); }
+  else if (e.key === 'Escape' && state.phase === 'play') pause();
+});
+let touchStart: { x: number; y: number } | null = null;
+canvas.addEventListener('pointerdown', (e) => { touchStart = { x: e.clientX, y: e.clientY }; });
+canvas.addEventListener('pointerup', (e) => {
+  if (!touchStart) return;
+  const dx = e.clientX - touchStart.x, dy = e.clientY - touchStart.y;
+  touchStart = null;
+  if (Math.abs(dx) < 30 && Math.abs(dy) < 30) return;
+  if (Math.abs(dx) > Math.abs(dy)) move(dx > 0 ? 1 : -1);
+  else if (dy < 0) jump();
+});
+$('leftBtn').addEventListener('pointerdown', () => move(-1));
+$('rightBtn').addEventListener('pointerdown', () => move(1));
+$('jumpBtn').addEventListener('pointerdown', jump);
+{
+  const b = $('boostBtn');
+  b.addEventListener('pointerdown', (e) => { b.setPointerCapture(e.pointerId); setBoost(true); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((ev) => b.addEventListener(ev, () => setBoost(false)));
+  b.addEventListener('contextmenu', (e) => e.preventDefault());
+}
+$('speakBtn').addEventListener('click', () => state.gate && speak(state.gate.answer.meaning, 'ko'));
+
+function pause() { setBoost(false); state.phase = 'pause'; show('pauseScreen'); }
+$('pauseBtn').addEventListener('click', pause);
+$('resumeBtn').addEventListener('click', () => { hide('pauseScreen'); state.phase = 'play'; last = performance.now(); });
+// ---------- stage map ----------
+const STAR = (on: boolean) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z" fill="${on ? '#ffd23f' : '#d7e4dc'}" stroke="#1d3b2f" stroke-width="2" stroke-linejoin="round"/></svg>`;
+const CROWN = `<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 18h18l-1.5-10-4.5 4-3-7-3 7-4.5-4z" fill="#ffd23f" stroke="#1d3b2f" stroke-width="2" stroke-linejoin="round"/></svg>`;
+const LOCK = `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#6b8a7a" stroke-width="3" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`;
+function renderMap() {
+  const totalStars = Object.values(progress.stars).reduce((a, b) => a + b, 0);
+  $('mapLearned').textContent = `${progress.learned.length} / ${ALL_WORDS.length}`;
+  $('mapStars').textContent = `${totalStars} / ${STAGES.length * 3}`;
+  const chapters: Stage[][] = [];
+  for (const s of STAGES) {
+    const last = chapters[chapters.length - 1];
+    if (last && last[0].topic === s.topic) last.push(s); else chapters.push([s]);
+  }
+  let current = -1;
+  $('mapList').innerHTML = chapters.map((ch, ci) => `
+    <section class="chapter">
+      <h3><span class="ch-no">${ci + 1}장</span>${ch[0].chapter}</h3>
+      <div class="stage-row">${ch.map((s) => {
+        const open = isUnlocked(progress, s.index);
+        const st = progress.stars[s.index] ?? 0;
+        const isCurrent = open && st === 0 && current < 0;
+        if (isCurrent) current = s.index;
+        const missed = s.boss ? s.words.filter((w) => progress.wrong.includes(w.word)).length : 0;
+        const preview = s.boss ? `${BOSSES[s.bossKey ?? s.topic]?.name ?? ''}<br>${missed ? `틀린 단어 ${missed}개 복습` : `${s.words.length}단어 복습`}` : s.words.slice(0, 3).map((w) => w.word).join(' · ');
+        const label = s.boss ? '보스' : String(STAGES.slice(0, s.index + 1).filter((x) => !x.boss).length);
+        return `<button class="stage-btn ${s.boss ? 'boss' : ''} ${open ? '' : 'locked'} ${isCurrent ? 'current' : ''}" data-stage="${s.index}" ${open ? '' : 'disabled'}
+          aria-label="${s.boss ? '보스전' : `${label}번 스테이지`} ${s.chapter}${open ? '' : ' (잠김)'}">
+          <span class="stage-no num">${open ? (s.boss ? CROWN + label : label) : LOCK}</span>
+          <span class="stage-stars">${open ? [0, 1, 2].map((i) => STAR(i < st)).join('') : ''}</span>
+          <span class="stage-words">${open ? preview + ' …' : `${s.words.length}단어`}</span>
+        </button>`;
+      }).join('')}</div>
+    </section>`).join('');
+  const cur = $('mapList').querySelector<HTMLElement>('.current');
+  requestAnimationFrame(() => cur?.scrollIntoView({ block: 'center' }));
+}
+$('mapList').addEventListener('click', (e) => {
+  const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.stage-btn');
+  if (b && !b.disabled) startGame(STAGES[Number(b.dataset.stage)]);
+});
+function openMap() {
+  clearWorld(); setBoost(false); resetBoss(false);
+  state.phase = 'title';
+  ['pauseScreen', 'resultScreen', 'hud', 'titleScreen'].forEach(hide);
+  renderMap(); show('mapScreen');
+}
+$('quitBtn').addEventListener('click', openMap);
+$('homeBtn').addEventListener('click', openMap);
+// ---------- character select ----------
+let thumbs: Record<string, string> | null = null;
+async function characterThumbs(): Promise<Record<string, string>> {
+  if (thumbs) return thumbs;
+  const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  r.setSize(180, 200);
+  const sc = new THREE.Scene();
+  sc.add(new THREE.HemisphereLight(0xffffff, 0x88aa99, 2));
+  const dl = new THREE.DirectionalLight(0xffffff, 1.6); dl.position.set(2, 4, 5); sc.add(dl);
+  const cam = new THREE.PerspectiveCamera(30, 180 / 200, 0.1, 50);
+  cam.position.set(0, 1.7, 6.2); cam.lookAt(0, 1.45, 0);
+  const out: Record<string, string> = {};
+  for (const c of CHARACTERS) {
+    const m = c.build();
+    m.rotation.y = -0.35;
+    sc.add(m);
+    await r.compileAsync(sc, cam); // shaders compile in parallel; wait or parts render blank
+    r.render(sc, cam);
+    out[c.id] = r.domElement.toDataURL();
+    sc.remove(m);
+  }
+  r.dispose();
+  thumbs = out;
+  return out;
+}
+async function openCharacters() {
+  hide('titleScreen'); show('charScreen');
+  if (!thumbs) $('charList').innerHTML = '<p>캐릭터를 불러오는 중…</p>';
+  const t = await characterThumbs();
+  $('charList').innerHTML = CHARACTERS.map((c) => `
+    <button class="char-card ${c.id === characterId ? 'picked' : ''}" data-char="${c.id}" aria-pressed="${c.id === characterId}">
+      <img src="${t[c.id]}" alt="" width="180" height="200">
+      <b>${c.name}</b><span>${c.desc}</span>
+    </button>`).join('');
+}
+$('charList').addEventListener('click', (e) => {
+  const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.char-card');
+  if (!b) return;
+  setCharacter(b.dataset.char!);
+  saveCharacter(characterId);
+  $('charList').querySelectorAll('.char-card').forEach((x) => { x.classList.toggle('picked', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+  tone(660, 0.1, 'triangle', 0.08);
+  updateCharButton();
+});
+function updateCharButton() { $('charBtnName').textContent = CHARACTERS.find((c) => c.id === characterId)!.name; }
+updateCharButton();
+$('charBtn').addEventListener('click', openCharacters);
+$('charDoneBtn').addEventListener('click', () => { hide('charScreen'); show('titleScreen'); });
+
+$('mapBackBtn').addEventListener('click', () => { hide('mapScreen'); show('titleScreen'); });
+$('retryBtn').addEventListener('click', () => startGame(stage));
+$('nextBtn').addEventListener('click', () => startGame(STAGES[stage.index + 1]));
+$('startBtn').addEventListener('click', async () => {
+  actx ??= new AudioContext();
+  if (actx.state === 'suspended') await actx.resume();
+  await document.fonts.load('700 80px Fredoka').catch(() => undefined);
+  openMap();
+});
+
+// ---------- loop ----------
+// limb swing direction per part name (fox legs / human legs & arms)
+const SWING: Record<string, number> = { legFL: 1, legBR: 1, legFR: -1, legBL: -1, legL: 1, legR: -1, armL: -1, armR: 1 };
+let baseFov = 55;
+function resize() {
+  const w = window.innerWidth, h = window.innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  baseFov = w / h < 1 ? 72 : 55; // portrait phones see more of the road
+  camera.fov = baseFov;
+  camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize);
+resize();
+
+let last = performance.now();
+function tick(now: number) {
+  requestAnimationFrame(tick);
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  step(dt);
+  renderer.render(scene, camera);
+}
+if (import.meta.env.DEV) {
+  // dev-only: advance the simulation without relying on rAF timing
+  Object.assign(window, {
+    __step: (sec: number) => { for (let t = 0; t < sec; t += 1 / 60) step(1 / 60); },
+    __state: state,
+  });
+}
+function step(dt: number) {
+  state.time += dt;
+  const playing = state.phase === 'play';
+  const speed = playing ? state.speed * (state.boost ? BOOST : 1) : state.phase === 'title' ? 8 : 0;
+  const dz = speed * dt;
+
+  // scroll ground & scenery
+  roadTex.offset.y += dz / 10;
+  for (const s of scenery) {
+    s.position.z += dz;
+    if (s.position.z > 12) placeScenery(s, s.position.z - 135);
+  }
+  updateWeather(dt, dz);
+  updateBoss(dt);
+  clouds.forEach((c) => { c.position.x += dt * 0.6; if (c.position.x > 70) c.position.x = -70; });
+
+  if (playing) {
+    state.distance += dz;
+    // spawn
+    const bossDown = stage.boss && bossState.hp <= 0;
+    if (!state.gate && (state.queue.length || stage.boss) && state.hearts > 0 && !bossDown) {
+      state.nextSpawnIn -= dt;
+      if (state.nextSpawnIn <= 0) spawnSegment();
+    }
+    // gates
+    if (state.gate) {
+      state.gate.group.position.z += dz;
+      if (state.gate.group.position.z >= 0 && !state.gate.resolved) resolveGate(state.gate);
+    }
+    state.oldGates = state.oldGates.filter((g) => {
+      g.group.position.z += dz;
+      if (g.group.position.z > 15) { scene.remove(g.group); return false; }
+      return true;
+    });
+    // devices
+    state.invuln = Math.max(0, state.invuln - dt);
+    state.magnet = Math.max(0, state.magnet - dt);
+    state.double = Math.max(0, state.double - dt);
+    for (const t of state.things) {
+      const m = t.mesh;
+      m.position.z += dz;
+      if (t.kind === 'coin') m.rotation.z += dt * 4;
+      else if (t.kind === 'gem' || t.kind === 'power') { const sp = m.getObjectByName('spinY'); if (sp) sp.rotation.y += dt * 3; }
+      else if (t.kind === 'sweep') {
+        m.position.x = Math.sin(state.time * 1.6 + (t.phase ?? 0)) * LANES[2];
+        t.lane = Math.round(m.position.x / LANES[2]) + 1;
+      }
+      if (t.kind === 'ghost' || t.kind === 'sweep') {
+        if (theme.motion === 'float') m.position.y = Math.sin(state.time * 4 + t.lane) * 0.15;
+        else if (theme.motion === 'roll') { const sp = m.getObjectByName('spin'); if (sp) sp.rotation.x -= dt * speed * 0.9; }
+      }
+      if (!t.alive) continue;
+      const pz = m.position.z;
+      // magnet pulls nearby coins and gems in
+      if (state.magnet > 0 && (t.kind === 'coin' || t.kind === 'gem') && pz > -16 && pz < 1.5) {
+        const k = Math.min(1, dt * 9);
+        m.position.x += (state.x - m.position.x) * k;
+        m.position.y += (state.y + 0.9 - m.position.y) * k;
+        m.position.z += (0 - pz) * k;
+        if (m.position.distanceTo(new THREE.Vector3(state.x, state.y + 0.9, 0)) < 1) collect(t);
+        continue;
+      }
+      if (Math.abs(pz) > 0.9 || t.lane !== state.lane) continue;
+      const footY = state.y;
+      switch (t.kind) {
+        case 'coin': case 'gem':
+          if (Math.abs(m.position.y - (footY + 0.9)) < 1.2) collect(t);
+          break;
+        case 'power':
+          t.alive = false; scene.remove(m); grantPower(t.power!);
+          break;
+        case 'pad':
+          if (footY < 0.35) { state.vy = JUMP_V * 1.5; tone(300, 0.3, 'sine', 0.12, 1200); const top = m.getObjectByName('padTop'); if (top) top.position.y = 0.95; }
+          break;
+        case 'wall':
+          if (Math.abs(pz) < 0.6) hitObstacle(t, '벽');
+          break;
+        default: // ghost, sweep: low enough to jump over
+          if (Math.abs(pz) < 0.7 && footY < 1.1) hitObstacle(t, theme.obstacleName);
+      }
+    }
+    state.things = state.things.filter((t) => {
+      if (t.mesh.position.z > 12 || !t.mesh.parent) { scene.remove(t.mesh); return false; }
+      return true;
+    });
+    shieldBubble.visible = state.shield;
+    shieldBubble.position.set(state.x, state.y + 1.2, 0);
+    renderPowers();
+    $('stats').textContent = `${Math.floor(state.distance)} m · 코인 ${state.coins}`;
+  }
+
+  // player motion
+  const targetX = LANES[state.lane];
+  const prevX = state.x;
+  state.x += (targetX - state.x) * Math.min(1, dt * 14);
+  if (playing) {
+    state.vy -= GRAVITY * dt;
+    state.y = Math.max(0, state.y + state.vy * dt);
+    if (state.y === 0) state.vy = 0;
+  }
+  player.position.set(state.x, state.y, 0);
+  player.rotation.z = (state.x - prevX) * -4;
+  const run = state.time * (speed > 0 ? speed * 0.9 : 0);
+  foxBody.position.y = state.y > 0 ? 0 : Math.abs(Math.sin(run)) * 0.18;
+  foxBody.rotation.x = state.y > 0 ? -0.25 : Math.sin(run) * 0.06;
+  const air = state.y > 0;
+  foxBody.children.forEach((c) => {
+    const sw = SWING[c.name];
+    if (sw) c.rotation.x = air ? (c.name.startsWith('arm') ? -2.4 : sw * 0.5) : sw * Math.sin(run) * (c.name.startsWith('arm') ? 0.8 : 0.9);
+    else if (c.name === 'tail') c.rotation.z = Math.sin(run * 0.5) * 0.4;
+  });
+  player.visible = state.invuln <= 0 || Math.floor(state.time * 14) % 2 === 0;
+  shadowBlob.position.x = state.x;
+  shadowBlob.scale.setScalar(1 - Math.min(0.5, state.y * 0.15));
+
+  // particles
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.life -= dt;
+    p.vel.y -= 18 * dt;
+    p.mesh.position.addScaledVector(p.vel, dt);
+    p.mesh.position.z += dz;
+    p.mesh.rotation.x += dt * 8; p.mesh.rotation.y += dt * 6;
+    p.mesh.scale.setScalar(Math.max(0.01, p.life));
+    if (p.life <= 0) { scene.remove(p.mesh); particles.splice(i, 1); }
+  }
+
+  // camera
+  state.shake = Math.max(0, state.shake - dt);
+  const sh = state.shake * 1.2;
+  camera.position.set(CAM_BASE.x + state.x * 0.45 + (Math.random() - 0.5) * sh, CAM_BASE.y + (Math.random() - 0.5) * sh, CAM_BASE.z);
+  // boss fights tilt the camera up so the boss shows below the question card
+  camera.lookAt(state.x * 0.35, boss.visible ? 3.6 : 1.4, -8);
+  // wider FOV while boosting = sense of speed
+  const fovTarget = baseFov + (state.boost && playing ? 12 : 0);
+  if (Math.abs(camera.fov - fovTarget) > 0.05) { camera.fov += (fovTarget - camera.fov) * Math.min(1, dt * 6); camera.updateProjectionMatrix(); }
+  sun.position.set(state.x + 6, 14, 6); sun.target.position.set(state.x, 0, -4);
+
+}
+requestAnimationFrame(tick);
