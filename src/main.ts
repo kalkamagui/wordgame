@@ -858,9 +858,11 @@ $('rightBtn').addEventListener('pointerdown', () => move(1));
 $('jumpBtn').addEventListener('pointerdown', jump);
 {
   // joystick: push left/right = one lane, keep holding = keep moving every REPEAT_MS until the edge;
+  // diagonal up-left/up-right = the same while running faster;
   // quick flick up (released within TAP_MS) = jump, hold up longer = boost
   const jog = $('jog'), knob = $('jogKnob');
-  const R = 46, TRIG = 26, CENTER = 14;
+  const R = 46, TRIG = 26, CENTER = 14, SIDE = 18;
+  const DIAG_MIN = 25, UP_MIN = 65; // degrees above horizontal
   let axis: 'none' | 'h' | 'v' = 'none';
   let holdDir = 0;
   const REPEAT_MS = 200, TAP_MS = 250;
@@ -900,25 +902,32 @@ $('jumpBtn').addEventListener('pointerdown', jump);
     const d = Math.hypot(dx, dy);
     if (d > R) { dx = (dx / d) * R; dy = (dy / d) * R; }
     knob.style.transform = `translate(${dx}px, ${dy}px)`;
-    // Axis lock: the first clear direction of a push wins (left/right OR up) until the knob
-    // comes back near the centre, so a sideways push that drifts upward never jumps/boosts.
+    // Zones by angle above horizontal: < DIAG_MIN° sideways = change lane only,
+    // DIAG_MIN..UP_MIN° diagonal = change lane AND run faster, > UP_MIN° straight up = jump/boost.
+    // A push locks to sideways ('h') or straight up ('v') until the knob returns near the centre,
+    // so sweeping sideways never triggers a jump.
     if (d < CENTER) {
-      if (axis === 'h') { stopHold(); armed = true; }
+      if (axis === 'h') { stopHold(); armed = true; holdDir = 0; setBoost(false); }
       if (axis === 'v') upEnd();
       axis = 'none';
       return;
     }
+    const upDeg = (Math.atan2(-dy, Math.abs(dx)) * 180) / Math.PI; // 90 = straight up, <0 = below
     if (axis === 'none' && d > TRIG) {
-      if (Math.abs(dx) >= Math.abs(dy)) axis = 'h';
-      else if (dy < 0 && -dy > Math.abs(dx) * 1.5) axis = 'v';
-      else return; // downward or too diagonal: wait for a clearer direction
+      if (upDeg > UP_MIN) axis = 'v';
+      else if (upDeg > -50) axis = 'h';
+      else return; // pushing down: nothing to do
       if (axis === 'v') {
         upSince = performance.now();
         upTimer = window.setTimeout(() => { upTimer = 0; if (upSince) setBoost(true); }, TAP_MS); // held → boost
       }
     }
     if (axis === 'h') {
-      const dir = dx > TRIG ? 1 : dx < -TRIG ? -1 : 0;
+      const diag = upDeg >= DIAG_MIN && d > TRIG;
+      if (diag !== state.boost) setBoost(diag);
+    }
+    if (axis === 'h') {
+      const dir = dx > SIDE ? 1 : dx < -SIDE ? -1 : 0;
       if (dir && (armed || dir !== holdDir)) { startHold(dir); holdDir = dir; armed = false; }
       else if (!dir) { stopHold(); armed = true; holdDir = 0; }
     }
