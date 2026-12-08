@@ -99,15 +99,29 @@ export interface Progress {
   wrong: string[]; // words missed and not yet answered correctly since — bosses ask these first
 }
 const KEY = 'wordforest.progress.v3'; // v3: one boss per 5 stages (indices changed)
-export function loadProgress(): Progress {
+// progress is stored per player profile: KEY.<profileId>; plain KEY is the pre-profile record
+let profileId = '';
+export function useProfileProgress(id: string, inheritLegacy = false) {
+  profileId = id;
+  if (!inheritLegacy) return;
+  try { // first run with profiles: hand the old single-player record to the first profile
+    const old = localStorage.getItem(KEY);
+    if (old && !localStorage.getItem(`${KEY}.${id}`)) localStorage.setItem(`${KEY}.${id}`, old);
+  } catch { /* storage unavailable */ }
+}
+const keyFor = (id = profileId) => (id ? `${KEY}.${id}` : KEY);
+export function loadProgress(id?: string): Progress {
   try {
-    const p = JSON.parse(localStorage.getItem(KEY) ?? '');
+    const p = JSON.parse(localStorage.getItem(keyFor(id)) ?? '');
     if (p && typeof p === 'object') return { stars: p.stars ?? {}, learned: p.learned ?? [], wrong: p.wrong ?? [] };
   } catch { /* empty or blocked storage */ }
   return { stars: {}, learned: [], wrong: [] };
 }
 export function saveProgress(p: Progress) {
-  try { localStorage.setItem(KEY, JSON.stringify(p)); } catch { /* storage unavailable */ }
+  try { localStorage.setItem(keyFor(), JSON.stringify(p)); } catch { /* storage unavailable */ }
+}
+export function deleteProgress(id: string) {
+  try { localStorage.removeItem(keyFor(id)); } catch { /* storage unavailable */ }
 }
 export const isUnlocked = (p: Progress, i: number) => i === 0 || (p.stars[i - 1] ?? 0) > 0;
 

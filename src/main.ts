@@ -2,9 +2,10 @@ import * as THREE from 'three';
 import { toon, gradTex, rand } from './mats';
 import { THEMES, type Theme, type Weather } from './themes';
 import { BOSSES } from './bosses';
-import { CHARACTERS, loadCharacter, saveCharacter } from './characters';
-import { makeWall, makePad, makeGem, makePower, makeShieldBubble, POWER_INFO, type Power } from './devices';
-import { STAGES, ALL_WORDS, pickDistractors, shuffle, loadProgress, saveProgress, isUnlocked, bossQueue, type Stage, type WordItem } from './stage';
+import { CHARACTERS } from './characters';
+import { listProfiles, currentProfile, selectProfile, addProfile, updateProfile, removeProfile, legacyOwner, clearLegacyOwner, MAX_PROFILES, NAME_MAX } from './profiles';
+import { makeWall, makePad, makeGem, makeHeart, makePower, makeShieldBubble, POWER_INFO, type Power } from './devices';
+import { STAGES, ALL_WORDS, pickDistractors, shuffle, loadProgress, saveProgress, useProfileProgress, deleteProgress, isUnlocked, bossQueue, type Stage, type WordItem } from './stage';
 
 // ---------- constants ----------
 const LANES = [-2.2, 0, 2.2];
@@ -13,7 +14,7 @@ const BASE_SPEED = 16; // overridden per stage by difficulty()
 const MAX_SPEED = 26;
 const GRAVITY = 38;
 const JUMP_V = 13;
-const MAX_HEARTS = 3;
+const MAX_HEARTS = 10;
 const BOOST = 1.7; // speed multiplier while the up arrow / boost button is held
 const COLORS = {
   ink: 0x1d3b2f,
@@ -209,7 +210,10 @@ applyTheme('an');
 const player = new THREE.Group();
 const foxBody = new THREE.Group(); // holds the current character's parts
 player.add(foxBody);
-let characterId = loadCharacter();
+// active player profile decides which progress and character are used
+useProfileProgress(currentProfile().id, legacyOwner() === currentProfile().id);
+if (legacyOwner()) clearLegacyOwner();
+let characterId = currentProfile().character;
 function setCharacter(id: string) {
   const def = CHARACTERS.find((c) => c.id === id) ?? CHARACTERS[0];
   characterId = def.id;
@@ -284,7 +288,7 @@ function makeGate(answer: WordItem, options: string[]): Gate {
 }
 
 // ---------- track devices ----------
-type Kind = 'coin' | 'gem' | 'ghost' | 'wall' | 'sweep' | 'pad' | 'power';
+type Kind = 'coin' | 'gem' | 'ghost' | 'wall' | 'sweep' | 'pad' | 'power' | 'heart';
 interface Thing { mesh: THREE.Object3D; lane: number; kind: Kind; alive: boolean; power?: Power; phase?: number; }
 const coinGeo = new THREE.CylinderGeometry(0.38, 0.38, 0.1, 18);
 const coinMat = toon(COLORS.coin);
@@ -305,6 +309,7 @@ function placeAt(o: THREE.Object3D, lane: number, z: number, y = 0) { o.position
 const makeWallAt = (lane: number, z: number) => addThing({ mesh: placeAt(makeWall(theme.edge === 0xffffff ? 0xff5a4e : theme.edge), lane, z), lane, kind: 'wall', alive: true });
 const makePadAt = (lane: number, z: number) => addThing({ mesh: placeAt(makePad(), lane, z), lane, kind: 'pad', alive: true });
 const makeGemAt = (lane: number, z: number, y = 1.1) => addThing({ mesh: placeAt(makeGem(), lane, z, y), lane, kind: 'gem', alive: true });
+const makeHeartAt = (lane: number, z: number) => addThing({ mesh: placeAt(makeHeart(), lane, z, 1.2), lane, kind: 'heart', alive: true });
 const makePowerAt = (lane: number, z: number, power: Power) => addThing({ mesh: placeAt(makePower(power), lane, z, 1.2), lane, kind: 'power', alive: true, power });
 function makeSweeper(z: number): Thing {
   const o = theme.obstacle();
@@ -329,6 +334,20 @@ function collect(t: Thing) {
     sfx.coin();
     burst(t.mesh.position.clone(), [0xffd23f, 0xffffff], 6, 3);
   }
+}
+function gainHeart() {
+  const pos = new THREE.Vector3(state.x, state.y + 1.2, 0);
+  if (state.hearts >= MAX_HEARTS) { // already full: small coin bonus instead
+    state.coins += 5;
+    flash('생명 가득! 코인 +5', 'good');
+  } else {
+    state.hearts++;
+    renderHearts();
+    flash('생명 +1', 'good');
+    const el = $('hearts'); el.classList.remove('gain'); void el.offsetWidth; el.classList.add('gain');
+  }
+  [660, 880, 1320].forEach((f, i) => setTimeout(() => tone(f, 0.14, 'sine', 0.1), i * 70));
+  burst(pos, [0xff5a6e, 0xffb3c6, 0xffffff], 18, 6);
 }
 function grantPower(p: Power) {
   const info = POWER_INFO[p];
@@ -620,7 +639,7 @@ const state = {
 };
 
 let stage: Stage = STAGES[0];
-const progress = loadProgress();
+let progress = loadProgress();
 
 function clearWorld() {
   [state.gate, ...state.oldGates].forEach((g) => g && scene.remove(g.group));
@@ -698,6 +717,8 @@ function spawnSegment() {
       powerPlaced = true;
       makePowerAt(r3(), z - 3, (['magnet', 'shield', 'double'] as Power[])[Math.floor(Math.random() * 3)]); } },
     { w: 0.5, len: 5, put: (z) => makeGemAt(r3(), z - 2) },
+    // heart (+1 life) — more likely when lives are running low
+    { w: state.hearts < MAX_HEARTS ? (state.hearts <= 4 ? 1.2 : 0.5) : 0.15, len: 6, put: (z) => makeHeartAt(r3(), z - 3) },
   ];
   const total = pats.reduce((a, p) => a + p.w, 0);
   const pickPat = () => { let x = Math.random() * total; for (const p of pats) { x -= p.w; if (x <= 0) return p; } return pats[0]; };
@@ -799,7 +820,9 @@ function updateHud() {
 }
 function renderHearts(justLost = false) {
   const heart = (full: boolean, lost: boolean) => `<svg viewBox="0 0 24 24" class="${lost ? 'lost' : ''}"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="${full ? '#ff5a6e' : '#d7e4dc'}" stroke="#1d3b2f" stroke-width="2"/></svg>`;
-  $('hearts').innerHTML = Array.from({ length: MAX_HEARTS }, (_, i) => heart(i < state.hearts, justLost && i === state.hearts)).join('');
+  // 10 hearts don't fit as icons on a phone: one heart + count
+  $('hearts').innerHTML = `${heart(state.hearts > 0, justLost)}<span class="heart-count num">${state.hearts}</span>`;
+  $('hearts').setAttribute('aria-label', `생명 ${state.hearts}개 남음`);
 }
 function setCombo() {
   const el = $('combo');
@@ -1033,7 +1056,7 @@ $('charList').addEventListener('click', (e) => {
   const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.char-card');
   if (!b) return;
   setCharacter(b.dataset.char!);
-  saveCharacter(characterId);
+  updateProfile(currentProfile().id, { character: characterId });
   $('charList').querySelectorAll('.char-card').forEach((x) => { x.classList.toggle('picked', x === b); x.setAttribute('aria-pressed', String(x === b)); });
   tone(660, 0.1, 'triangle', 0.08);
   updateCharButton();
@@ -1041,6 +1064,76 @@ $('charList').addEventListener('click', (e) => {
 function updateCharButton() { $('charBtnName').textContent = CHARACTERS.find((c) => c.id === characterId)!.name; }
 updateCharButton();
 $('charBtn').addEventListener('click', openCharacters);
+
+// ---------- player profiles ----------
+const esc = (t: string) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+function updateProfileButton() { $('profileBtnName').textContent = currentProfile().name; }
+updateProfileButton();
+function switchProfile(id: string) {
+  selectProfile(id);
+  const p = currentProfile();
+  useProfileProgress(p.id);
+  progress = loadProgress();
+  setCharacter(p.character);
+  updateCharButton();
+  updateProfileButton();
+}
+async function renderProfiles() {
+  const t = await characterThumbs();
+  const cur = currentProfile().id;
+  const all = listProfiles();
+  $('profileList').innerHTML = all.map((p) => {
+    const pr = loadProgress(p.id);
+    const stars = Object.values(pr.stars).reduce((a, b) => a + b, 0);
+    return `<div class="profile-card ${p.id === cur ? 'picked' : ''}">
+      <button class="profile-pick" data-pick="${p.id}" aria-pressed="${p.id === cur}">
+        <img src="${t[p.character] ?? t.fox}" alt="" width="180" height="200">
+        <b>${esc(p.name)}</b>
+        <span>단어 ${pr.learned.length} · 별 ${stars}</span>
+      </button>
+      ${all.length > 1 ? `<button class="profile-del" data-del="${p.id}" aria-label="${esc(p.name)} 삭제">×</button>` : ''}
+    </div>`;
+  }).join('') + (all.length < MAX_PROFILES ? `<button class="profile-add" id="profileAddBtn"><span>+</span>새 프로필</button>` : '');
+}
+async function openProfiles() {
+  hide('titleScreen'); show('profileScreen');
+  hide('profileForm');
+  if (!document.querySelector('.profile-card')) $('profileList').innerHTML = '<p>불러오는 중…</p>';
+  await renderProfiles();
+}
+$('profileBtn').addEventListener('click', openProfiles);
+$('profileDoneBtn').addEventListener('click', () => { hide('profileScreen'); show('titleScreen'); });
+$('profileList').addEventListener('click', async (e) => {
+  const el = e.target as HTMLElement;
+  const pick = el.closest<HTMLElement>('[data-pick]');
+  const del = el.closest<HTMLElement>('[data-del]');
+  if (del) {
+    const p = listProfiles().find((x) => x.id === del.dataset.del);
+    if (p && confirm(`'${p.name}' 프로필과 기록을 모두 지울까요? 되돌릴 수 없어요.`) && removeProfile(p.id)) {
+      deleteProgress(p.id);
+      switchProfile(currentProfile().id);
+      await renderProfiles();
+    }
+    return;
+  }
+  if (pick) { switchProfile(pick.dataset.pick!); tone(660, 0.1, 'triangle', 0.08); await renderProfiles(); return; }
+  if (el.closest('#profileAddBtn')) {
+    show('profileForm');
+    const input = $<HTMLInputElement>('profileName');
+    input.value = '';
+    input.focus();
+  }
+});
+$('profileForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const name = $<HTMLInputElement>('profileName').value;
+  const p = addProfile(name, 'fox');
+  if (!p) return;
+  switchProfile(p.id);
+  hide('profileForm');
+  await renderProfiles();
+});
+$('profileCancelBtn').addEventListener('click', () => hide('profileForm'));
 $('charDoneBtn').addEventListener('click', () => { hide('charScreen'); show('titleScreen'); });
 
 $('mapBackBtn').addEventListener('click', () => { hide('mapScreen'); show('titleScreen'); });
@@ -1126,7 +1219,7 @@ function step(dt: number) {
       const m = t.mesh;
       m.position.z += dz;
       if (t.kind === 'coin') m.rotation.z += dt * 4;
-      else if (t.kind === 'gem' || t.kind === 'power') { const sp = m.getObjectByName('spinY'); if (sp) sp.rotation.y += dt * 3; }
+      else if (t.kind === 'gem' || t.kind === 'power' || t.kind === 'heart') { const sp = m.getObjectByName('spinY'); if (sp) sp.rotation.y += dt * 3; }
       else if (t.kind === 'sweep') {
         m.position.x = Math.sin(state.time * 1.6 + (t.phase ?? 0)) * LANES[2];
         t.lane = Math.round(m.position.x / LANES[2]) + 1;
@@ -1151,6 +1244,9 @@ function step(dt: number) {
       switch (t.kind) {
         case 'coin': case 'gem':
           if (Math.abs(m.position.y - (footY + 0.9)) < 1.2) collect(t);
+          break;
+        case 'heart':
+          t.alive = false; scene.remove(m); gainHeart();
           break;
         case 'power':
           t.alive = false; scene.remove(m); grantPower(t.power!);

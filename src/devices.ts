@@ -100,6 +100,26 @@ export function makePower(kind: Power): THREE.Object3D {
   return g;
 }
 
+// red heart pickup: +1 life
+export function makeHeart(): THREE.Object3D {
+  const s = new THREE.Shape();
+  s.moveTo(0, -0.5);
+  s.bezierCurveTo(-0.15, -0.35, -0.6, -0.1, -0.6, 0.18);
+  s.bezierCurveTo(-0.6, 0.45, -0.3, 0.6, 0, 0.35);
+  s.bezierCurveTo(0.3, 0.6, 0.6, 0.45, 0.6, 0.18);
+  s.bezierCurveTo(0.6, -0.1, 0.15, -0.35, 0, -0.5);
+  const g = new THREE.Group();
+  const halo = new THREE.Mesh(new THREE.SphereGeometry(0.75, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffd6de, transparent: true, opacity: 0.4, depthWrite: false }));
+  g.add(halo);
+  const inner = new THREE.Group();
+  inner.name = 'spinY';
+  const heart = mesh(new THREE.ExtrudeGeometry(s, { depth: 0.22, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.05, bevelSegments: 2 }), toon(0xff5a6e));
+  heart.position.z = -0.11;
+  inner.add(heart);
+  g.add(inner);
+  return g;
+}
+
 // translucent bubble shown around the fox while the shield is up
 export function makeShieldBubble(): THREE.Mesh {
   const m = new THREE.Mesh(

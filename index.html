@@ -66,8 +66,28 @@
     <p class="sub">숲길을 달리며 맞는 단어 문을 통과하세요!</p>
     <div class="stage-chip">초등 필수 영단어 800개 · 38개 스테이지 + 보스 8</div>
     <button id="startBtn" class="big-btn">모험 시작</button>
+    <div class="row">
+      <button id="profileBtn" class="char-btn">플레이어: <b id="profileBtnName">플레이어 1</b> · 바꾸기</button>
     <button id="charBtn" class="char-btn">캐릭터: <b id="charBtnName">여우 루미</b> · 바꾸기</button>
-    <p class="help">← → 줄 바꾸기 · 스페이스 점프(유령 피하기) · ↑ 누르고 있으면 빠르게 · 화면 밀기도 돼요<br />틀린 단어 3번이면 다시 도전!</p>
+    </div>
+    <p class="help">← → 줄 바꾸기 · 스페이스 점프(유령 피하기) · ↑ 누르고 있으면 빠르게 · 화면 밀기도 돼요<br />생명 10개 · 틀릴 때마다 하나씩 줄어요</p>
+  </div>
+
+  <!-- Player profiles -->
+  <div id="profileScreen" class="overlay dim hidden">
+    <div class="card char-panel">
+      <h2>누가 할까요?</h2>
+      <div id="profileList" class="char-list"></div>
+      <form id="profileForm" class="profile-form hidden">
+        <label for="profileName">새 플레이어 이름</label>
+        <input id="profileName" maxlength="10" autocomplete="off" required placeholder="이름 (10자까지)">
+        <div class="row">
+          <button type="button" id="profileCancelBtn" class="big-btn white">취소</button>
+          <button type="submit" class="big-btn">만들기</button>
+        </div>
+      </form>
+      <button id="profileDoneBtn" class="big-btn">이 플레이어로 할래요</button>
+    </div>
   </div>
 
   <!-- Character select -->
