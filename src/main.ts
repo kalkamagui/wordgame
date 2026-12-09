@@ -387,10 +387,12 @@ function grantPower(p: Power) {
   else if (p === 'magnet') state.magnet = info.seconds;
   else if (p === 'fly') { state.fly = info.seconds; state.vy = 0; }
   else if (p === 'turbo') state.turbo = info.seconds;
+  else if (p === 'reverse') state.reverse = info.seconds;
   else state.double = info.seconds;
-  [523, 784, 1047].forEach((f, i) => setTimeout(() => tone(f, 0.15, 'triangle', 0.1), i * 70));
+  if (p === 'reverse') [660, 520, 400].forEach((f, i) => setTimeout(() => tone(f, 0.16, 'sawtooth', 0.07), i * 80)); // a wobbly 'uh-oh'
+  else [523, 784, 1047].forEach((f, i) => setTimeout(() => tone(f, 0.15, 'triangle', 0.1), i * 70));
   burst(new THREE.Vector3(state.x, state.y + 1.2, 0), [Number('0x' + info.color.slice(1)), 0xffffff], 18, 6);
-  flash(`${info.name}!`, 'good');
+  flash(p === 'reverse' ? '좌우 반대! ↔' : `${info.name}!`, p === 'reverse' ? 'bad' : 'good');
 }
 function hitObstacle(t: Thing, name: string) {
   if (state.invuln > 0) return;
@@ -415,6 +417,7 @@ let powersKey = '';
 function renderPowers() {
   const items: string[] = [];
   if (state.shield) items.push(`<span class="power" style="--c:${POWER_INFO.shield.color}">방패</span>`);
+  if (state.reverse > 0) items.push(`<span class="power" style="--c:${POWER_INFO.reverse.color}">좌우 반대 ${Math.ceil(state.reverse)}</span>`);
   if (state.turbo > 0) items.push(`<span class="power" style="--c:${POWER_INFO.turbo.color}">터보 ${Math.ceil(state.turbo)}</span>`);
   if (state.fly > 0) items.push(`<span class="power" style="--c:${POWER_INFO.fly.color}">날기 ${Math.ceil(state.fly)}</span>`);
   if (state.magnet > 0) items.push(`<span class="power" style="--c:${POWER_INFO.magnet.color}">자석 ${Math.ceil(state.magnet)}</span>`);
@@ -674,6 +677,7 @@ const state = {
   magnet: 0, // seconds left
   fly: 0,
   turbo: 0,
+  reverse: 0, // seconds left of swapped left/right
   double: 0,
   shield: false,
   padFlight: false, // airborne from a jump pad
@@ -699,7 +703,7 @@ function startGame(s: Stage = stage) {
   resetBoss(!!s.boss);
   Object.assign(state, {
     phase: 'play', speed: difficulty(s).base, lane: 1, x: 0, y: 0, vy: 0, hearts: MAX_HEARTS, combo: 0, bestCombo: 0,
-    coins: 0, distance: 0, correct: 0, asked: 0, queue: s.boss ? bossQueue(s, progress) : shuffle(activeWords(s.words, progress)), total: s.boss ? 0 : activeWords(s.words, progress).length, wrongWords: [], nextSpawnIn: 0.6, invuln: 0, shake: 0, boost: false, magnet: 0, fly: 0, turbo: 0, double: 0, shield: false, padFlight: false,
+    coins: 0, distance: 0, correct: 0, asked: 0, queue: s.boss ? bossQueue(s, progress) : shuffle(activeWords(s.words, progress)), total: s.boss ? 0 : activeWords(s.words, progress).length, wrongWords: [], nextSpawnIn: 0.6, invuln: 0, shake: 0, boost: false, magnet: 0, fly: 0, turbo: 0, reverse: 0, double: 0, shield: false, padFlight: false,
   });
   show('hud'); hide('titleScreen'); hide('mapScreen'); hide('resultScreen'); hide('pauseScreen');
   renderHearts(); updateHud(); setCombo();
@@ -777,7 +781,7 @@ function spawnSegment() {
     { w: 1.3, len: 6, put: (z) => { // power-up (one per segment at most)
       if (powerPlaced) { makeGemAt(r3(), z - 3); return; }
       powerPlaced = true;
-      makePowerAt(r3(), z - 3, (() => { const q = Math.random(); return q < 0.3 ? 'fly' : q < 0.55 ? 'turbo' : (['magnet', 'shield', 'double'] as Power[])[Math.floor(Math.random() * 3)]; })()); } },
+      makePowerAt(r3(), z - 3, (() => { const q = Math.random(); return q < 0.26 ? 'fly' : q < 0.48 ? 'turbo' : q < 0.62 ? 'reverse' : (['magnet', 'shield', 'double'] as Power[])[Math.floor(Math.random() * 3)]; })()); } },
     { w: 0.5, len: 5, put: (z) => makeGemAt(r3(), z - 2) },
     // heart (+1 life) — more likely when lives are running low
     { w: state.hearts < MAX_HEARTS ? (state.hearts <= 4 ? 1.2 : 0.5) : 0.15, len: 6, put: (z) => makeHeartAt(r3(), z - 3) },
@@ -905,6 +909,7 @@ function flash(text: string, kind: 'good' | 'bad') {
 // ---------- input ----------
 function move(dir: -1 | 1) {
   if (state.phase !== 'play') return;
+  if (state.reverse > 0) dir = (dir * -1) as -1 | 1; // the 'reverse' trap swaps left and right
   const n = state.lane + dir;
   if (n < 0 || n > 2) return;
   state.lane = n;
@@ -1530,6 +1535,7 @@ function step(dt: number) {
     state.invuln = Math.max(0, state.invuln - dt);
     state.magnet = Math.max(0, state.magnet - dt);
     state.turbo = Math.max(0, state.turbo - dt);
+    state.reverse = Math.max(0, state.reverse - dt);
     const wasFlying = state.fly > 0;
     state.fly = Math.max(0, state.fly - dt);
     if (wasFlying && state.fly === 0) state.invuln = Math.max(state.invuln, 1.2); // safe landing
