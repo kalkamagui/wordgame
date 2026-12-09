@@ -149,7 +149,10 @@ button { font-family: inherit; cursor: pointer; color: var(--ink); }
 .jog-arrow.right { top: 50%; right: 8px; margin-top: -10px; border-left: 13px solid var(--ink); border-right: 0; }
 /* touch screens: no on-screen buttons — swipe/hold anywhere on the screen instead */
 @media (pointer: coarse) {
-  .jog, .controls, .desk-only { display: none; }
+  .jog, .desk-only, #leftBtn, #rightBtn, #boostBtn { display: none; }
+  /* touch: steering is whole-screen; only the jump button stays, bottom right */
+  .controls { right: 18px; bottom: 34px; }
+  #jumpBtn { width: 88px; height: 88px; touch-action: manipulation; }
 }
 @media not (pointer: coarse) { .touch-only { display: none; } }
 
@@ -199,3 +202,23 @@ button { font-family: inherit; cursor: pointer; color: var(--ink); }
 .level-btn { border: 4px solid var(--ink); border-radius: 999px; background: #fff; box-shadow: 0 4px 0 var(--ink); padding: 8px 18px; font: inherit; font-size: 22px; color: var(--ink); }
 .level-btn.on { background: var(--yellow); }
 .level-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.map-actions { margin: 8px 16px; gap: 10px; flex: none; }
+.map-actions .review-btn { margin: 0; flex: 1; width: auto; font-size: 20px; }
+.wb-card { max-height: 94vh; gap: 8px; width: min(640px, 100%); }
+.wb-card h2 { font-size: 34px; }
+.wb-count { font-size: 20px; }
+.wb-search { width: 100%; box-sizing: border-box; font: inherit; font-size: 18px; padding: 8px 14px; border: 4px solid var(--ink); border-radius: 14px; }
+.wb-tabs { display: flex; gap: 6px; width: 100%; }
+.wb-tabs button { flex: 1; font: inherit; font-size: 17px; padding: 6px 0; border: 3px solid var(--ink); border-radius: 12px; background: #fff; color: var(--ink); }
+.wb-tabs button.on { background: var(--yellow); }
+.wb-list { width: 100%; overflow-y: auto; max-height: 46vh; display: flex; flex-direction: column; gap: 4px; text-align: left; }
+.wb-row { display: flex; align-items: center; gap: 10px; background: #fff; border: 3px solid var(--ink); border-radius: 12px; padding: 6px 10px; font-size: 18px; }
+.wb-row.known { background: #dff5e4; opacity: .75; }
+.wb-row input { width: 26px; height: 26px; flex: none; accent-color: #4fb38f; }
+.wb-row b { min-width: 7.5em; font-weight: 500; }
+.wb-row span { flex: 1; color: #2f5a48; font-size: 16px; }
+.wb-row i { font-style: normal; font-size: 13px; color: #fff; background: var(--coral); border-radius: 8px; padding: 1px 6px; }
+.wb-more { text-align: center; opacity: .7; margin: 6px 0; }
+.wb-pager { display: flex; align-items: center; gap: 8px; width: 100%; }
+.wb-pager span { flex: 1; font-size: 14px; line-height: 1.3; }
+.wb-pager .big-btn { padding: 8px 16px; font-size: 18px; }

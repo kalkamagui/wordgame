@@ -110,6 +110,7 @@ export function shuffle<T>(a: T[]): T[] {
 export interface Progress {
   stars: Record<number, number>;
   learned: string[]; // words answered correctly at least once
+  known: string[]; // words the player marked as memorized: skipped in stages
   wrong: string[]; // words missed and not yet answered correctly since — bosses ask these first
 }
 const KEY = 'wordforest.progress.v3'; // v3: one boss per 5 stages (indices changed)
@@ -128,9 +129,9 @@ const keyFor = (id = profileId) => (id ? `${KEY}.${id}` : KEY) + (level === 'el'
 export function loadProgress(id?: string): Progress {
   try {
     const p = JSON.parse(localStorage.getItem(keyFor(id)) ?? '');
-    if (p && typeof p === 'object') return { stars: p.stars ?? {}, learned: p.learned ?? [], wrong: p.wrong ?? [] };
+    if (p && typeof p === 'object') return { stars: p.stars ?? {}, learned: p.learned ?? [], known: p.known ?? [], wrong: p.wrong ?? [] };
   } catch { /* empty or blocked storage */ }
-  return { stars: {}, learned: [], wrong: [] };
+  return { stars: {}, learned: [], known: [], wrong: [] };
 }
 export function saveProgress(p: Progress) {
   try { localStorage.setItem(keyFor(), JSON.stringify(p)); } catch { /* storage unavailable */ }
@@ -141,17 +142,22 @@ export function deleteProgress(id: string) {
 export const isUnlocked = (p: Progress, i: number) => i === 0 || (p.stars[i - 1] ?? 0) > 0;
 
 // boss question order: missed words first, then never-answered words, then the rest
+/** words still to practise in a stage: memorized ones are skipped (if all are memorized, the whole stage is replayed) */
+export function activeWords(words: WordItem[], p: Progress): WordItem[] {
+  const todo = words.filter((w) => !p.known.includes(w.word));
+  return todo.length ? todo : words;
+}
 export function bossQueue(stage: Stage, p: Progress): WordItem[] {
-  const wrong = stage.words.filter((w) => p.wrong.includes(w.word));
-  const fresh = stage.words.filter((w) => !p.wrong.includes(w.word) && !p.learned.includes(w.word));
-  const rest = stage.words.filter((w) => !p.wrong.includes(w.word) && p.learned.includes(w.word));
+  const wrong = activeWords(stage.words, p).filter((w) => p.wrong.includes(w.word));
+  const fresh = activeWords(stage.words, p).filter((w) => !p.wrong.includes(w.word) && !p.learned.includes(w.word));
+  const rest = activeWords(stage.words, p).filter((w) => !p.wrong.includes(w.word) && p.learned.includes(w.word));
   return [...shuffle(wrong), ...shuffle(fresh), ...shuffle(rest)];
 }
 
 // the always-open review stage: up to 20 of the words the player has missed
 export const REVIEW_MAX = 20;
 export function makeReviewStage(p: Progress): Stage | null {
-  const words = shuffle(ALL_WORDS.filter((w) => p.wrong.includes(w.word))).slice(0, REVIEW_MAX);
+  const words = shuffle(ALL_WORDS.filter((w) => p.wrong.includes(w.word) && !p.known.includes(w.word))).slice(0, REVIEW_MAX);
   if (!words.length) return null;
   return { index: 18, topic: words[0].topic, chapter: '틀린 단어 복습', part: 1, parts: 1, words, review: true };
 }

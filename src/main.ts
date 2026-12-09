@@ -6,8 +6,8 @@ import BOOKS from './books.json';
 import { musicInit, musicPlay, musicToggle, musicEnabled } from './music';
 import { CHARACTERS } from './characters';
 import { listProfiles, currentProfile, selectProfile, addProfile, updateProfile, removeProfile, legacyOwner, clearLegacyOwner, MAX_PROFILES, NAME_MAX } from './profiles';
-import { makeWall, makePad, makeGem, makeHeart, makePower, makeShieldBubble, POWER_INFO, type Power } from './devices';
-import { STAGES, ALL_WORDS, pickDistractors, shuffle, loadProgress, saveProgress, useProfileProgress, setLevel, LEVELS, currentLevel, type Level, deleteProgress, isUnlocked, bossQueue, makeReviewStage, type Stage, type WordItem } from './stage';
+import { makeWall, makePad, makeGem, makeHeart, makePower, makeShieldBubble, makeWings, POWER_INFO, type Power } from './devices';
+import { STAGES, ALL_WORDS, pickDistractors, shuffle, loadProgress, saveProgress, useProfileProgress, setLevel, LEVELS, currentLevel, type Level, deleteProgress, isUnlocked, bossQueue, activeWords, makeReviewStage, type Stage, type WordItem } from './stage';
 
 // ---------- constants ----------
 const LANES = [-2.2, 0, 2.2];
@@ -330,8 +330,12 @@ function makeSweeper(z: number): Thing {
   return addThing({ mesh: o, lane: 1, kind: 'sweep', alive: true, phase: Math.random() * Math.PI * 2 });
 }
 
+const wings = makeWings(1.1);
+wings.position.set(0, 1.35, -0.1);
+wings.visible = false;
 const shieldBubble = makeShieldBubble();
 scene.add(shieldBubble);
+player.add(wings);
 
 function collect(t: Thing) {
   t.alive = false;
@@ -366,6 +370,7 @@ function grantPower(p: Power) {
   const info = POWER_INFO[p];
   if (p === 'shield') state.shield = true;
   else if (p === 'magnet') state.magnet = info.seconds;
+  else if (p === 'fly') { state.fly = info.seconds; state.vy = 0; }
   else state.double = info.seconds;
   [523, 784, 1047].forEach((f, i) => setTimeout(() => tone(f, 0.15, 'triangle', 0.1), i * 70));
   burst(new THREE.Vector3(state.x, state.y + 1.2, 0), [Number('0x' + info.color.slice(1)), 0xffffff], 18, 6);
@@ -394,6 +399,7 @@ let powersKey = '';
 function renderPowers() {
   const items: string[] = [];
   if (state.shield) items.push(`<span class="power" style="--c:${POWER_INFO.shield.color}">방패</span>`);
+  if (state.fly > 0) items.push(`<span class="power" style="--c:${POWER_INFO.fly.color}">날기 ${Math.ceil(state.fly)}</span>`);
   if (state.magnet > 0) items.push(`<span class="power" style="--c:${POWER_INFO.magnet.color}">자석 ${Math.ceil(state.magnet)}</span>`);
   if (state.double > 0) items.push(`<span class="power" style="--c:${POWER_INFO.double.color}">코인 2배 ${Math.ceil(state.double)}</span>`);
   const key = items.join('');
@@ -645,7 +651,9 @@ const state = {
   invuln: 0,
   shake: 0,
   boost: false,
+  total: 0, // words in the current (non-boss) run
   magnet: 0, // seconds left
+  fly: 0,
   double: 0,
   shield: false,
   padFlight: false, // airborne from a jump pad
@@ -671,7 +679,7 @@ function startGame(s: Stage = stage) {
   resetBoss(!!s.boss);
   Object.assign(state, {
     phase: 'play', speed: difficulty(s).base, lane: 1, x: 0, y: 0, vy: 0, hearts: MAX_HEARTS, combo: 0, bestCombo: 0,
-    coins: 0, distance: 0, correct: 0, asked: 0, queue: s.boss ? bossQueue(s, progress) : shuffle(s.words), wrongWords: [], nextSpawnIn: 0.6, invuln: 0, shake: 0, boost: false, magnet: 0, double: 0, shield: false, padFlight: false,
+    coins: 0, distance: 0, correct: 0, asked: 0, queue: s.boss ? bossQueue(s, progress) : shuffle(activeWords(s.words, progress)), total: s.boss ? 0 : activeWords(s.words, progress).length, wrongWords: [], nextSpawnIn: 0.6, invuln: 0, shake: 0, boost: false, magnet: 0, fly: 0, double: 0, shield: false, padFlight: false,
   });
   show('hud'); hide('titleScreen'); hide('mapScreen'); hide('resultScreen'); hide('pauseScreen');
   renderHearts(); updateHud(); setCombo();
@@ -742,10 +750,10 @@ function spawnSegment() {
     { w: d.t >= 0.5 && !first ? 1.5 : 0, len: 10, put: (z) => { // two jumpable obstacles side by side
       const open = r3(); [0, 1, 2].filter((l) => l !== open).forEach((l) => makeObstacle(l, z - 5));
       for (let i = 0; i < 5; i++) makeCoin(open, z - 1 - i * 2); } },
-    { w: 0.8, len: 6, put: (z) => { // power-up (one per segment at most)
+    { w: 1.3, len: 6, put: (z) => { // power-up (one per segment at most)
       if (powerPlaced) { makeGemAt(r3(), z - 3); return; }
       powerPlaced = true;
-      makePowerAt(r3(), z - 3, (['magnet', 'shield', 'double'] as Power[])[Math.floor(Math.random() * 3)]); } },
+      makePowerAt(r3(), z - 3, Math.random() < 0.45 ? 'fly' : (['magnet', 'shield', 'double'] as Power[])[Math.floor(Math.random() * 3)]); } },
     { w: 0.5, len: 5, put: (z) => makeGemAt(r3(), z - 2) },
     // heart (+1 life) — more likely when lives are running low
     { w: state.hearts < MAX_HEARTS ? (state.hearts <= 4 ? 1.2 : 0.5) : 0.15, len: 6, put: (z) => makeHeartAt(r3(), z - 3) },
@@ -847,7 +855,7 @@ function updateHud() {
     $('progressText').textContent = `보스 ${bossState.hp} / ${BOSS_HP}`;
     return;
   }
-  const total = stage.words.length;
+  const total = state.total || stage.words.length;
   $('progressFill').style.width = `${(state.asked / total) * 100}%`;
   $('progressText').textContent = `${state.asked} / ${total}`;
 }
@@ -883,6 +891,7 @@ function jump() {
   state.vy = JUMP_V;
   sfx.jump();
 }
+let boostK = 0; // 0..1 smoothed boost, so speed never snaps
 function setBoost(on: boolean) {
   if (on && state.phase !== 'play') return;
   if (on && !state.boost) tone(500, 0.15, 'sine', 0.06, 900);
@@ -945,10 +954,11 @@ $('jumpBtn').addEventListener('pointerdown', jump);
   let axis: 'none' | 'h' | 'v' = 'none';
   let holdDir = 0;
   const REPEAT_MS = 200, TAP_MS = 250;
-  let upSince = 0, upTimer = 0;
+  let upSince = 0, upTimer = 0, upSteered = false;
   const upEnd = () => {
     if (!upSince) return;
-    if (upTimer) { clearTimeout(upTimer); upTimer = 0; jump(); } // short flick → jump
+    if (upTimer) { clearTimeout(upTimer); upTimer = 0; if (!upSteered) jump(); } // short flick → jump
+    upTimer = 0; upSteered = false;
     upSince = 0;
     setBoost(false);
   };
@@ -1001,7 +1011,7 @@ $('jumpBtn').addEventListener('pointerdown', jump);
     // so sweeping sideways never triggers a jump.
     if (d < CENTER) {
       if (axis === 'h') { stopHold(); armed = true; holdDir = 0; setBoost(false); }
-      if (axis === 'v') upEnd();
+      if (axis === 'v') { stopHold(); armed = true; holdDir = 0; upEnd(); }
       axis = 'none';
       return;
     }
@@ -1018,6 +1028,15 @@ $('jumpBtn').addEventListener('pointerdown', jump);
     if (axis === 'h') {
       const diag = upDeg >= DIAG_MIN && d > TRIG;
       if (diag !== state.boost) setBoost(diag);
+    }
+    if (axis === 'v') {
+      // holding up (boosting): sliding the finger sideways still changes lanes, boost keeps going
+      const dir = dx > SIDE ? 1 : dx < -SIDE ? -1 : 0;
+      if (dir) {
+        upSteered = true;
+        if (upTimer) { clearTimeout(upTimer); upTimer = 0; setBoost(true); } // steering while up = run fast
+        if (armed || dir !== holdDir) { startHold(dir); holdDir = dir; armed = false; }
+      } else if (holdDir) { stopHold(); armed = true; holdDir = 0; }
     }
     if (axis === 'h') {
       const dir = dx > SIDE ? 1 : dx < -SIDE ? -1 : 0;
@@ -1114,13 +1133,14 @@ function renderMap() {
         const isCurrent = open && st === 0 && current < 0;
         if (isCurrent) current = s.index;
         const missed = s.boss ? s.words.filter((w) => progress.wrong.includes(w.word)).length : 0;
+        const memo = s.boss ? 0 : s.words.filter((w) => progress.known.includes(w.word)).length;
         const preview = s.boss ? `${BOSSES[s.bossKey ?? s.topic]?.name ?? ''}<br>${missed ? `틀린 단어 ${missed}개 복습` : `${s.words.length}단어 복습`}` : s.words.slice(0, 3).map((w) => w.word).join(' · ');
         const label = s.boss ? '보스' : String(STAGES.slice(0, s.index + 1).filter((x) => !x.boss).length);
         return `<button class="stage-btn ${s.boss ? 'boss' : ''} ${open ? '' : 'locked'} ${isCurrent ? 'current' : ''}" data-stage="${s.index}" ${open ? '' : 'disabled'}
           aria-label="${s.boss ? '보스전' : `${label}번 스테이지`} ${s.chapter}${open ? '' : ' (잠김)'}">
           <span class="stage-no num">${open ? (s.boss ? CROWN + label : label) : LOCK}</span>
           <span class="stage-stars">${open ? [0, 1, 2].map((i) => STAR(i < st)).join('') : ''}</span>
-          <span class="stage-words">${open ? preview + ' …' : `${s.words.length}단어`}</span>
+          <span class="stage-words">${open ? preview + ' …' : `${s.words.length}단어`}${open && memo ? `<br>외움 ${memo}/${s.words.length}` : ''}</span>
         </button>`;
       }).join('')}</div>
     </section>`).join('');
@@ -1133,6 +1153,53 @@ function paintReview() {
   b.disabled = n === 0;
   b.textContent = n ? `틀린 단어 복습 (${n}개)` : '틀린 단어가 아직 없어요';
 }
+// ---------- word book: mark words as memorized (they are skipped in stages) ----------
+let wbFilter: 'all' | 'todo' | 'known' | 'wrong' = 'all';
+let wbQuery = '';
+let wbPage = 0;
+const WB_PAGE = 100;
+function renderWordBook() {
+  const known = new Set(progress.known), wrong = new Set(progress.wrong);
+  const q = wbQuery.trim().toLowerCase();
+  const rows = ALL_WORDS.filter((w) => {
+    if (wbFilter === 'known' && !known.has(w.word)) return false;
+    if (wbFilter === 'todo' && known.has(w.word)) return false;
+    if (wbFilter === 'wrong' && !wrong.has(w.word)) return false;
+    return !q || w.word.toLowerCase().includes(q) || w.meaning.includes(q);
+  });
+  const pages = Math.max(1, Math.ceil(rows.length / WB_PAGE));
+  wbPage = Math.min(wbPage, pages - 1);
+  const from = wbPage * WB_PAGE;
+  $('wbCount').textContent = `외운 단어 ${progress.known.length} / ${ALL_WORDS.length}`;
+  $('wbPageNo').textContent = `${wbPage + 1} / ${pages} 페이지 · ${rows.length ? `${from + 1}–${Math.min(rows.length, from + WB_PAGE)}` : 0}번째 (총 ${rows.length}개)`;
+  ($('wbPrev') as HTMLButtonElement).disabled = wbPage === 0;
+  ($('wbNext') as HTMLButtonElement).disabled = wbPage >= pages - 1;
+  $('wbList').scrollTop = 0;
+  $('wbList').innerHTML = rows.slice(from, from + WB_PAGE).map((w) => `<label class="wb-row ${known.has(w.word) ? 'known' : ''}">
+    <input type="checkbox" data-w="${w.word}" ${known.has(w.word) ? 'checked' : ''}>
+    <b>${w.word}</b><span>${w.meaning}</span>${wrong.has(w.word) ? '<i>틀림</i>' : ''}</label>`).join('')
+    + (rows.length ? '' : '<p class="wb-more">해당하는 단어가 없어요.</p>');
+  document.querySelectorAll<HTMLElement>('#wbTabs button').forEach((b) => b.classList.toggle('on', b.dataset.f === wbFilter));
+}
+$('wbList').addEventListener('change', (e) => {
+  const input = e.target as HTMLInputElement;
+  const w = input.dataset.w;
+  if (!w) return;
+  progress.known = progress.known.filter((x) => x !== w);
+  if (input.checked) progress.known.push(w);
+  saveProgress(progress);
+  input.closest('label')!.classList.toggle('known', input.checked);
+  $('wbCount').textContent = `외운 단어 ${progress.known.length} / ${ALL_WORDS.length}`;
+});
+$('wbTabs').addEventListener('click', (e) => {
+  const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+  if (b) { wbFilter = b.dataset.f as typeof wbFilter; wbPage = 0; renderWordBook(); }
+});
+$('wbSearch').addEventListener('input', (e) => { wbQuery = (e.target as HTMLInputElement).value; wbPage = 0; renderWordBook(); });
+$('wbPrev').addEventListener('click', () => { wbPage--; renderWordBook(); });
+$('wbNext').addEventListener('click', () => { wbPage++; renderWordBook(); });
+$('wordBookBtn').addEventListener('click', () => { wbPage = 0; hide('mapScreen'); renderWordBook(); show('wordBook'); });
+$('wbClose').addEventListener('click', () => { hide('wordBook'); openMap(); });
 $('reviewBtn').addEventListener('click', () => { unlockSpeech(); startGame({ review: true } as Stage); });
 $('mapList').addEventListener('click', (e) => {
   const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.stage-btn');
@@ -1328,7 +1395,8 @@ function step(dt: number) {
   state.time += dt;
   const playing = state.phase === 'play';
   musicPlay(playing || state.phase === 'pause', !!stage?.boss);
-  const speed = playing ? state.speed * (state.boost ? BOOST : 1) : state.phase === 'title' ? 8 : 0;
+  boostK += ((state.boost && playing ? 1 : 0) - boostK) * Math.min(1, dt * 5); // ease in/out of the boost
+  const speed = playing ? state.speed * (1 + (BOOST - 1) * boostK) : state.phase === 'title' ? 8 : 0;
   const dz = speed * dt;
 
   // scroll ground & scenery
@@ -1370,6 +1438,9 @@ function step(dt: number) {
     // devices
     state.invuln = Math.max(0, state.invuln - dt);
     state.magnet = Math.max(0, state.magnet - dt);
+    const wasFlying = state.fly > 0;
+    state.fly = Math.max(0, state.fly - dt);
+    if (wasFlying && state.fly === 0) state.invuln = Math.max(state.invuln, 1.2); // safe landing
     state.double = Math.max(0, state.double - dt);
     for (const t of state.things) {
       const m = t.mesh;
@@ -1400,7 +1471,7 @@ function step(dt: number) {
       switch (t.kind) {
         case 'coin': case 'gem':
           // on a pad launch the coins sit on the flight arc: take every one in this lane
-          if (state.padFlight || Math.abs(m.position.y - (footY + 0.9)) < 1.2) collect(t);
+          if (state.padFlight || state.fly > 0 || Math.abs(m.position.y - (footY + 0.9)) < 1.2) collect(t);
           break;
         case 'heart':
           t.alive = false; scene.remove(m); gainHeart();
@@ -1409,19 +1480,23 @@ function step(dt: number) {
           t.alive = false; scene.remove(m); grantPower(t.power!);
           break;
         case 'pad':
-          if (footY < 0.35) { state.vy = PAD_VY; state.padFlight = true; tone(300, 0.3, 'sine', 0.12, 1200); const top = m.getObjectByName('padTop'); if (top) top.position.y = 0.95; }
+          if (state.fly <= 0 && footY < 0.35) { state.vy = PAD_VY; state.padFlight = true; tone(300, 0.3, 'sine', 0.12, 1200); const top = m.getObjectByName('padTop'); if (top) top.position.y = 0.95; }
           break;
         case 'wall':
-          if (Math.abs(pz) < 0.6) hitObstacle(t, '벽');
+          if (state.fly <= 0 && Math.abs(pz) < 0.6) hitObstacle(t, '벽');
           break;
         default: // ghost, sweep: low enough to jump over
-          if (Math.abs(pz) < 0.7 && footY < 1.1) hitObstacle(t, theme.obstacleName);
+          if (state.fly <= 0 && Math.abs(pz) < 0.7 && footY < 1.1) hitObstacle(t, theme.obstacleName);
       }
     }
     state.things = state.things.filter((t) => {
       if (t.mesh.position.z > 12 || !t.mesh.parent) { scene.remove(t.mesh); return false; }
       return true;
     });
+    wings.visible = state.fly > 0;
+    const flap = Math.sin(state.time * 16) * 0.55;
+    wings.getObjectByName('wingL')!.rotation.z = flap;
+    wings.getObjectByName('wingR')!.rotation.z = -flap;
     shieldBubble.visible = state.shield;
     shieldBubble.position.set(state.x, state.y + 1.2, 0);
     renderPowers();
@@ -1431,8 +1506,11 @@ function step(dt: number) {
   // player motion
   const targetX = LANES[state.lane];
   const prevX = state.x;
-  state.x += (targetX - state.x) * Math.min(1, dt * 14);
-  if (playing) {
+  state.x += (targetX - state.x) * Math.min(1, dt * 10);
+  if (playing && state.fly > 0) { // glide up to cruising height and hover
+    state.vy = 0;
+    state.y += (2.5 + Math.sin(state.time * 3) * 0.2 - state.y) * Math.min(1, dt * 4);
+  } else if (playing) {
     state.vy -= GRAVITY * dt;
     state.y = Math.max(0, state.y + state.vy * dt);
     if (state.y === 0) { state.vy = 0; state.padFlight = false; }

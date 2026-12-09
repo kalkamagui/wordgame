@@ -142,8 +142,28 @@
         <span class="pill"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z" fill="#ffd23f" stroke="#1d3b2f" stroke-width="2"/></svg><b id="mapStars" class="num">0 / 120</b></span>
       </div>
     </header>
-    <button id="reviewBtn" class="big-btn review-btn"></button>
+    <div class="row map-actions"><button id="reviewBtn" class="big-btn review-btn"></button><button id="wordBookBtn" class="big-btn white review-btn">단어장 · 외운 단어</button></div>
     <div id="mapList" class="map-list"></div>
+  </div>
+
+  <!-- Word book -->
+  <div id="wordBook" class="overlay dim hidden">
+    <div class="card wb-card">
+      <h2>단어장</h2>
+      <div id="wbCount" class="wb-count num"></div>
+      <p class="help">외운 단어에 체크하면 스테이지에서 나오지 않아요</p>
+      <input id="wbSearch" class="wb-search" type="search" placeholder="단어나 뜻 검색" autocomplete="off">
+      <div id="wbTabs" class="wb-tabs">
+        <button data-f="all">전체</button><button data-f="todo">안 외운</button><button data-f="known">외운</button><button data-f="wrong">틀린</button>
+      </div>
+      <div id="wbList" class="wb-list"></div>
+      <div class="wb-pager">
+        <button id="wbPrev" class="big-btn white">이전</button>
+        <span id="wbPageNo" class="num"></span>
+        <button id="wbNext" class="big-btn white">다음</button>
+      </div>
+      <button id="wbClose" class="big-btn">닫기</button>
+    </div>
   </div>
 
   <!-- Pause -->
