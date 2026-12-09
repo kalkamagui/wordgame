@@ -2,11 +2,12 @@ import * as THREE from 'three';
 import { toon, glow } from './mats';
 
 // Track devices beyond coins & the chapter obstacle: walls, jump pads, gems and power-ups.
-export type Power = 'magnet' | 'shield' | 'double' | 'fly';
+export type Power = 'magnet' | 'shield' | 'double' | 'fly' | 'turbo';
 export const POWER_INFO: Record<Power, { name: string; seconds: number; color: string }> = {
   magnet: { name: '자석', seconds: 8, color: '#ff5a4e' },
   shield: { name: '방패', seconds: 0, color: '#5aa9e6' }, // lasts until it blocks one hit
   double: { name: '코인 2배', seconds: 10, color: '#ffb800' },
+  turbo: { name: '터보', seconds: 8, color: '#ff7a1a' }, // boost is forced on, whatever the player does
   fly: { name: '날기', seconds: 7, color: '#6ec6ff' }, // glide over everything, coins are collected from the air
 };
 
@@ -92,6 +93,13 @@ export function makePower(kind: Power): THREE.Object3D {
     const c = mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.18, 6), toon(0xffffff));
     c.rotation.x = Math.PI / 2;
     inner.add(c);
+  } else if (kind === 'turbo') {
+    const bolt = new THREE.Shape();
+    bolt.moveTo(0.1, 0.62); bolt.lineTo(-0.3, -0.05); bolt.lineTo(-0.03, -0.05); bolt.lineTo(-0.12, -0.62);
+    bolt.lineTo(0.32, 0.1); bolt.lineTo(0.05, 0.1); bolt.closePath();
+    const b = mesh(new THREE.ExtrudeGeometry(bolt, { depth: 0.14, bevelEnabled: false }), toon(0xff7a1a));
+    b.position.z = -0.07;
+    inner.add(b);
   } else if (kind === 'fly') {
     inner.add(makeWings(0.8, 0xffffff));
     inner.add(mesh(new THREE.SphereGeometry(0.16, 10, 8), toon(0xffd23f)));
@@ -152,5 +160,15 @@ export function makeWings(size = 1, color = 0xffffff): THREE.Group {
     pivot.add(w);
     g.add(pivot);
   }
+  return g;
+}
+
+// small backpack the balloon is tied to. Built about 1 unit tall; main.ts scales it to the character.
+export function makeBackpack(): THREE.Group {
+  const g = new THREE.Group();
+  g.add(mesh(new THREE.BoxGeometry(0.62, 0.74, 0.34), toon(0xff6f91)));
+  g.add(mesh(new THREE.BoxGeometry(0.66, 0.26, 0.38), toon(0xffd166), 0, 0.26, 0));      // flap
+  g.add(mesh(new THREE.BoxGeometry(0.4, 0.26, 0.12), toon(0xffffff), 0, -0.16, -0.2));     // pocket
+  g.add(mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.1, 8), toon(0x1d3b2f), 0, 0.46, 0)); // ring the string ties to
   return g;
 }

@@ -6,7 +6,7 @@ import BOOKS from './books.json';
 import { musicInit, musicPlay, musicToggle, musicEnabled } from './music';
 import { CHARACTERS } from './characters';
 import { listProfiles, currentProfile, selectProfile, addProfile, updateProfile, removeProfile, legacyOwner, clearLegacyOwner, MAX_PROFILES, NAME_MAX } from './profiles';
-import { makeWall, makePad, makeGem, makeHeart, makePower, makeShieldBubble, makeWings, POWER_INFO, type Power } from './devices';
+import { makeWall, makePad, makeGem, makeHeart, makePower, makeShieldBubble, makeWings, makeBackpack, POWER_INFO, type Power } from './devices';
 import { STAGES, ALL_WORDS, pickDistractors, shuffle, loadProgress, saveProgress, useProfileProgress, setLevel, LEVELS, currentLevel, type Level, deleteProgress, isUnlocked, bossQueue, activeWords, makeReviewStage, type Stage, type WordItem } from './stage';
 
 // ---------- constants ----------
@@ -219,9 +219,13 @@ const LEVEL_KEY = 'wordforest.level.v1';
 setLevel((LEVELS.find((l) => l.id === localStorage.getItem(LEVEL_KEY))?.id ?? 'el') as Level);
 if (legacyOwner()) clearLegacyOwner();
 let characterId = currentProfile().character;
+let backpack: THREE.Group | null = null;
+let ghosted = false; // character is see-through (flying)
+const ghostOrig = new Map<THREE.Mesh, THREE.Material | THREE.Material[]>();
 function setCharacter(id: string) {
   const def = CHARACTERS.find((c) => c.id === id) ?? CHARACTERS[0];
   characterId = def.id;
+  if (ghosted) { ghosted = false; ghostOrig.clear(); }
   foxBody.clear();
   const model = def.build();
   // move parts up so the run animation can find limbs by name
@@ -230,9 +234,20 @@ function setCharacter(id: string) {
     c.scale.multiplyScalar(model.scale.x);
     foxBody.add(c);
   });
+  // backpack on the character's back (local -z; the camera looks at the back)
+  player.updateMatrixWorld(true);
+  const wb = new THREE.Box3().setFromObject(foxBody);
+  const cx = (wb.min.x + wb.max.x) / 2 - player.position.x, cz = (wb.min.z + wb.max.z) / 2 - player.position.z;
+  const bh = wb.max.y - wb.min.y, bd = wb.max.z - wb.min.z;
+  backpack = makeBackpack();
+  const k = Math.max(0.4, Math.min(0.9, bh * 0.3));
+  backpack.scale.setScalar(k);
+  // player is turned 180° about y, so local x/z are the negatives of world x/z
+  backpack.position.set(-cx, wb.min.y + bh * 0.5, -(cz + bd / 2) - 0.1 * k); // just behind the body (local -z is the back)
+  foxBody.add(backpack);
 }
-setCharacter(characterId);
 player.rotation.y = Math.PI; // facing away from camera (-z)
+setCharacter(characterId);
 scene.add(player);
 const shadowBlob = new THREE.Mesh(new THREE.CircleGeometry(0.7, 20), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.18 }));
 shadowBlob.rotation.x = -Math.PI / 2; shadowBlob.position.y = 0.02;
@@ -371,6 +386,7 @@ function grantPower(p: Power) {
   if (p === 'shield') state.shield = true;
   else if (p === 'magnet') state.magnet = info.seconds;
   else if (p === 'fly') { state.fly = info.seconds; state.vy = 0; }
+  else if (p === 'turbo') state.turbo = info.seconds;
   else state.double = info.seconds;
   [523, 784, 1047].forEach((f, i) => setTimeout(() => tone(f, 0.15, 'triangle', 0.1), i * 70));
   burst(new THREE.Vector3(state.x, state.y + 1.2, 0), [Number('0x' + info.color.slice(1)), 0xffffff], 18, 6);
@@ -399,6 +415,7 @@ let powersKey = '';
 function renderPowers() {
   const items: string[] = [];
   if (state.shield) items.push(`<span class="power" style="--c:${POWER_INFO.shield.color}">방패</span>`);
+  if (state.turbo > 0) items.push(`<span class="power" style="--c:${POWER_INFO.turbo.color}">터보 ${Math.ceil(state.turbo)}</span>`);
   if (state.fly > 0) items.push(`<span class="power" style="--c:${POWER_INFO.fly.color}">날기 ${Math.ceil(state.fly)}</span>`);
   if (state.magnet > 0) items.push(`<span class="power" style="--c:${POWER_INFO.magnet.color}">자석 ${Math.ceil(state.magnet)}</span>`);
   if (state.double > 0) items.push(`<span class="power" style="--c:${POWER_INFO.double.color}">코인 2배 ${Math.ceil(state.double)}</span>`);
@@ -651,9 +668,12 @@ const state = {
   invuln: 0,
   shake: 0,
   boost: false,
+  warm: 0, // seconds the world stays frozen right after a stage starts
+  ramp: 1, // 0..1 speed ease-in
   total: 0, // words in the current (non-boss) run
   magnet: 0, // seconds left
   fly: 0,
+  turbo: 0,
   double: 0,
   shield: false,
   padFlight: false, // airborne from a jump pad
@@ -679,11 +699,14 @@ function startGame(s: Stage = stage) {
   resetBoss(!!s.boss);
   Object.assign(state, {
     phase: 'play', speed: difficulty(s).base, lane: 1, x: 0, y: 0, vy: 0, hearts: MAX_HEARTS, combo: 0, bestCombo: 0,
-    coins: 0, distance: 0, correct: 0, asked: 0, queue: s.boss ? bossQueue(s, progress) : shuffle(activeWords(s.words, progress)), total: s.boss ? 0 : activeWords(s.words, progress).length, wrongWords: [], nextSpawnIn: 0.6, invuln: 0, shake: 0, boost: false, magnet: 0, fly: 0, double: 0, shield: false, padFlight: false,
+    coins: 0, distance: 0, correct: 0, asked: 0, queue: s.boss ? bossQueue(s, progress) : shuffle(activeWords(s.words, progress)), total: s.boss ? 0 : activeWords(s.words, progress).length, wrongWords: [], nextSpawnIn: 0.6, invuln: 0, shake: 0, boost: false, magnet: 0, fly: 0, turbo: 0, double: 0, shield: false, padFlight: false,
   });
   show('hud'); hide('titleScreen'); hide('mapScreen'); hide('resultScreen'); hide('pauseScreen');
   renderHearts(); updateHud(); setCombo();
   spawnSegment();
+  // get shader compiles / texture uploads out of the way before the world starts moving
+  try { renderer.compile(scene, camera); } catch { /* not fatal */ }
+  state.warm = 0.4; state.ramp = 0.35;
   const chapterNo = s.review ? 0 : [...new Set(STAGES.slice(0, s.index + 1).map((x) => x.topic))].length;
   flash(s.review ? `틀린 단어 복습 · ${s.words.length}개` : s.boss ? `보스 등장! ${bossName}` : `${chapterNo}장 · ${s.chapter}${s.parts > 1 ? ` ${s.part}` : ''}`, s.boss ? 'bad' : 'good');
   if (s.boss) bossLaugh();
@@ -697,7 +720,8 @@ function spawnGate() {
   state.gate = makeGate(answer, options);
   const shown = reverse ? answer.word : answer.meaning;
   $('promptMeaning').textContent = shown;
-  const bub = $('bubble'); bub.textContent = shown; bub.classList.remove('pop'); void bub.offsetWidth; bub.classList.add('pop');
+  bubBox = null; // re-measure for the new text
+  const bub = $('balloonFace'); bub.textContent = shown; bub.style.setProperty('--bc', BALLOON_COLORS[Math.floor(Math.random() * BALLOON_COLORS.length)]); bub.classList.remove('pop'); void bub.offsetWidth; bub.classList.add('pop');
   const p = $('prompt'); p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump');
   // wait for the previous English answer to finish, then a pause, then the Korean prompt
   const token = ++promptToken;
@@ -753,7 +777,7 @@ function spawnSegment() {
     { w: 1.3, len: 6, put: (z) => { // power-up (one per segment at most)
       if (powerPlaced) { makeGemAt(r3(), z - 3); return; }
       powerPlaced = true;
-      makePowerAt(r3(), z - 3, Math.random() < 0.45 ? 'fly' : (['magnet', 'shield', 'double'] as Power[])[Math.floor(Math.random() * 3)]); } },
+      makePowerAt(r3(), z - 3, (() => { const q = Math.random(); return q < 0.3 ? 'fly' : q < 0.55 ? 'turbo' : (['magnet', 'shield', 'double'] as Power[])[Math.floor(Math.random() * 3)]; })()); } },
     { w: 0.5, len: 5, put: (z) => makeGemAt(r3(), z - 2) },
     // heart (+1 life) — more likely when lives are running low
     { w: state.hearts < MAX_HEARTS ? (state.hearts <= 4 ? 1.2 : 0.5) : 0.15, len: 6, put: (z) => makeHeartAt(r3(), z - 3) },
@@ -891,6 +915,7 @@ function jump() {
   state.vy = JUMP_V;
   sfx.jump();
 }
+let runPhase = 0;
 let boostK = 0; // 0..1 smoothed boost, so speed never snaps
 function setBoost(on: boolean) {
   if (on && state.phase !== 'play') return;
@@ -1367,21 +1392,62 @@ $('startBtn').addEventListener('click', async () => {
 // ---------- loop ----------
 // limb swing direction per part name (fox legs / human legs & arms)
 const SWING: Record<string, number> = { legFL: 1, legBR: 1, legFR: -1, legBL: -1, legL: 1, legR: -1, armL: -1, armR: 1 };
-// keep the meaning bubble just to the upper-right of the runner's head
-const bubbleAnchor = new THREE.Vector3();
+// the question is printed on a balloon; the runner holds its string
+const BALLOON_COLORS = ['#ff9aa8', '#ffd166', '#8fe3c6', '#9ecbff', '#c9a7ff', '#ffb38a'];
+const handPos = new THREE.Vector3();
+let bubBox: THREE.Box3 | null = null, bubW = 0, bubH = 0;
+// while flying the character turns see-through so the gate words behind it stay readable
+function setGhost(on: boolean) {
+  if (on === ghosted) return;
+  ghosted = on;
+  if (on) {
+    [foxBody, wings].forEach((root) => root.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (!m.isMesh || m.userData.noGhost) return;
+      ghostOrig.set(m, m.material);
+      const clone = (mat: THREE.Material) => { const c = mat.clone(); c.transparent = true; c.opacity = 0.32; c.depthWrite = false; return c; };
+      m.material = Array.isArray(m.material) ? m.material.map(clone) : clone(m.material);
+    }));
+  } else {
+    ghostOrig.forEach((orig, m) => {
+      [m.material].flat().forEach((c) => c.dispose()); // the clones (materials are cached elsewhere, so restore, don't edit)
+      m.material = orig;
+    });
+    ghostOrig.clear();
+  }
+}
+let balloonLean = 0; // 0..1 how far the balloon is blown back
+let balloonOn = false; // read by the run animation: raise the arm while holding the string
 function placeBubble() {
-  const bub = $('bubble');
+  const bub = $('bubble'), face = $('balloonFace'), str = $('balloonString');
   const show = state.phase === 'play' && !!state.gate && !state.gate.resolved;
   bub.classList.toggle('hidden', !show);
+  str.classList.toggle('hidden', !show);
+  balloonOn = show;
   if (!show) return;
-  const box = new THREE.Box3().setFromObject(foxBody);
-  bubbleAnchor.set(box.max.x, box.max.y - (box.max.y - box.min.y) * 0.15, 0).project(camera);
+  if (!bubBox) { bubBox = new THREE.Box3().setFromObject(foxBody); bubW = face.offsetWidth; bubH = face.offsetHeight; } // measured once per question
+  // the string is tied to the ring on top of the backpack
+  if (backpack) { backpack.getWorldPosition(handPos); handPos.y += 0.5 * backpack.scale.y; }
+  else handPos.set(state.x, state.y + (bubBox.max.y - bubBox.min.y) * 0.7, 0);
+  handPos.project(camera);
   const w = window.innerWidth, h = window.innerHeight;
-  let x = (bubbleAnchor.x * 0.5 + 0.5) * w + 14;
-  const y = (-bubbleAnchor.y * 0.5 + 0.5) * h;
-  x = Math.min(x, w - bub.offsetWidth - 8); // stay on screen on narrow phones
-  bub.style.left = `${x}px`;
-  bub.style.top = `${y}px`;
+  const hx = (handPos.x * 0.5 + 0.5) * w, hy = (-handPos.y * 0.5 + 0.5) * h;
+  const t = state.time;
+  // running fast blows the balloon back: it sinks toward the pack, flattens, tilts and flutters
+  const leanTarget = Math.min(1, boostK * 0.9 + Math.max(0, state.speed - 14) / 40);
+  balloonLean += (leanTarget - balloonLean) * 0.12;
+  const lean = balloonLean;
+  const len = Math.min(120, Math.max(70, h * 0.11)) * (1 - 0.45 * lean); // short string: the balloon rides low beside the runner, below the gate signs
+  let kx = hx + (30 - 14 * lean) + Math.sin(t * 1.7) * (6 + 3 * lean) + Math.sin(t * 19) * 2 * lean;
+  kx = Math.max(bubW / 2 + 8, Math.min(kx, w - bubW / 2 - 8)); // stay on screen on narrow phones
+  const ky = hy - len + Math.sin(t * 2.3) * 5 + Math.sin(t * 23) * 2.5 * lean;
+  bub.style.transform = `translate(${kx.toFixed(1)}px, ${ky.toFixed(1)}px) translate(-50%, -100%)`;
+  face.style.rotate = `${(Math.sin(t * 1.7 + 1) * 4 + lean * (12 + Math.sin(t * 17) * 4)).toFixed(2)}deg`; // on the inner face: individual rotate/scale props would act on the position translate too
+  face.style.transform = `scale(${(1 + 0.1 * lean).toFixed(3)}, ${(1 - 0.12 * lean).toFixed(3)})`; // squashed by the wind
+  // a slack string that curves a little between the hand and the knot (trailing farther when fast)
+  const cx = (hx + kx) / 2 + Math.sin(t * 3) * 8 + 10 + lean * 14, cy = (hy + ky) / 2 + lean * 16;
+  str.firstElementChild!.setAttribute('d', `M ${hx.toFixed(1)} ${hy.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${kx.toFixed(1)} ${(ky + 13).toFixed(1)}`);
+  void bubH;
 }
 let baseFov = 55;
 function resize() {
@@ -1396,10 +1462,14 @@ window.addEventListener('resize', resize);
 resize();
 
 let last = performance.now();
+let dtAvg = 0;
 function tick(now: number) {
   requestAnimationFrame(tick);
-  const dt = Math.min(0.05, (now - last) / 1000);
+  const raw = Math.min(0.05, (now - last) / 1000);
   last = now;
+  dtAvg = dtAvg ? dtAvg + (raw - dtAvg) * 0.35 : raw; // smooth uneven frame times: motion stays even
+  const dt = state.warm > 0 ? 0 : dtAvg;
+  if (state.warm > 0) state.warm -= raw;
   step(dt);
   renderer.render(scene, camera);
   placeBubble();
@@ -1415,8 +1485,9 @@ function step(dt: number) {
   state.time += dt;
   const playing = state.phase === 'play';
   musicPlay(playing || state.phase === 'pause', !!stage?.boss);
-  boostK += ((state.boost && playing ? 1 : 0) - boostK) * Math.min(1, dt * 5); // ease in/out of the boost
-  const speed = playing ? state.speed * (1 + (BOOST - 1) * boostK) : state.phase === 'title' ? 8 : 0;
+  state.ramp = Math.min(1, state.ramp + dt / 1.4);
+  boostK += (((state.boost || state.turbo > 0) && playing ? 1 : 0) - boostK) * Math.min(1, dt * 5); // ease in/out of the boost
+  const speed = playing ? state.speed * (1 + (BOOST - 1) * boostK) * (0.35 + 0.65 * state.ramp) : state.phase === 'title' ? 8 : 0;
   const dz = speed * dt;
 
   // scroll ground & scenery
@@ -1458,6 +1529,7 @@ function step(dt: number) {
     // devices
     state.invuln = Math.max(0, state.invuln - dt);
     state.magnet = Math.max(0, state.magnet - dt);
+    state.turbo = Math.max(0, state.turbo - dt);
     const wasFlying = state.fly > 0;
     state.fly = Math.max(0, state.fly - dt);
     if (wasFlying && state.fly === 0) state.invuln = Math.max(state.invuln, 1.2); // safe landing
@@ -1478,7 +1550,8 @@ function step(dt: number) {
       if (!t.alive) continue;
       const pz = m.position.z;
       // magnet pulls nearby coins and gems in
-      if (state.magnet > 0 && (t.kind === 'coin' || t.kind === 'gem') && pz > -16 && pz < 1.5) {
+      // flying acts as a long-range magnet: every coin on the ground flies up to the runner
+      if ((state.magnet > 0 || state.fly > 0) && (t.kind === 'coin' || t.kind === 'gem') && pz > (state.fly > 0 ? -60 : -16) && pz < 1.5) {
         const k = Math.min(1, dt * 9);
         m.position.x += (state.x - m.position.x) * k;
         m.position.y += (state.y + 0.9 - m.position.y) * k;
@@ -1514,6 +1587,7 @@ function step(dt: number) {
       return true;
     });
     wings.visible = state.fly > 0;
+    setGhost(state.fly > 0);
     const flap = Math.sin(state.time * 16) * 0.55;
     wings.getObjectByName('wingL')!.rotation.z = flap;
     wings.getObjectByName('wingR')!.rotation.z = -flap;
@@ -1537,7 +1611,9 @@ function step(dt: number) {
   }
   player.position.set(state.x, state.y, 0);
   player.rotation.z = (state.x - prevX) * -4;
-  const run = state.time * (speed > 0 ? speed * 0.9 : 0);
+  // integrate the stride phase: state.time * speed made the legs spin wildly whenever speed changed (start, boost)
+  runPhase += (speed > 0 ? speed * 0.9 : 0) * dt;
+  const run = runPhase;
   foxBody.position.y = state.y > 0 ? 0 : Math.abs(Math.sin(run)) * 0.18;
   foxBody.rotation.x = state.y > 0 ? -0.25 : Math.sin(run) * 0.06;
   const air = state.y > 0;
@@ -1569,7 +1645,7 @@ function step(dt: number) {
   // boss fights tilt the camera up so the boss shows below the question card
   camera.lookAt(state.x * 0.35, boss.visible ? 3.6 : 1.4, -8);
   // wider FOV while boosting = sense of speed
-  const fovTarget = baseFov + (state.boost && playing ? 12 : 0);
+  const fovTarget = baseFov + ((state.boost || state.turbo > 0) && playing ? 12 : 0);
   if (Math.abs(camera.fov - fovTarget) > 0.05) { camera.fov += (fovTarget - camera.fov) * Math.min(1, dt * 6); camera.updateProjectionMatrix(); }
   sun.position.set(state.x + 6, 14, 6); sun.target.position.set(state.x, 0, -4);
 
