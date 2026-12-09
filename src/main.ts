@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { toon, gradTex, rand } from './mats';
 import { THEMES, type Theme, type Weather } from './themes';
 import { BOSSES } from './bosses';
+import { musicInit, musicPlay, musicToggle, musicEnabled } from './music';
 import { CHARACTERS } from './characters';
 import { listProfiles, currentProfile, selectProfile, addProfile, updateProfile, removeProfile, legacyOwner, clearLegacyOwner, MAX_PROFILES, NAME_MAX } from './profiles';
 import { makeWall, makePad, makeGem, makeHeart, makePower, makeShieldBubble, POWER_INFO, type Power } from './devices';
@@ -248,7 +249,7 @@ function wordTexture(text: string): THREE.CanvasTexture {
   // medium weight, no outline: big but not chunky
   let size = 320;
   g.font = `500 ${size}px Fredoka, sans-serif`;
-  while (g.measureText(text).width > W - 100 && size > 120) { size -= 10; g.font = `500 ${size}px Fredoka, sans-serif`; }
+  while (g.measureText(text).width > W - 100 && size > 70) { size -= 10; g.font = `500 ${size}px Fredoka, sans-serif`; }
   g.textAlign = 'center'; g.textBaseline = 'middle';
   g.fillStyle = '#1d3b2f';
   g.fillText(text, W / 2, H / 2 + size * 0.06);
@@ -270,11 +271,15 @@ interface Gate {
   resolved: boolean;
 }
 const postMat = toon(COLORS.roadEdge);
+// 'en2ko' = the prompt is an English word and the signs show Korean meanings
+let reverse = localStorage.getItem('wordforest.reverse.v1') === '1';
+const meaningOf = (w: string) => ALL_WORDS.find((x) => x.word === w)?.meaning ?? w;
+const labelOf = (w: string) => (reverse ? meaningOf(w) : w);
 function makeGate(answer: WordItem, options: string[]): Gate {
   const group = new THREE.Group();
   const panels: THREE.Mesh[] = [];
   options.forEach((w, i) => {
-    const mat = new THREE.MeshBasicMaterial({ map: wordTexture(w), transparent: true, fog: false }); // signs ignore fog so they read from far
+    const mat = new THREE.MeshBasicMaterial({ map: wordTexture(labelOf(w)), transparent: true, fog: false }); // signs ignore fog so they read from far
     const panel = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 0.98), mat);
     panel.position.set(LANES[i], 2.9, 0);
     panel.userData.lane = i;
@@ -678,14 +683,15 @@ function spawnGate() {
   const others = pickDistractors(answer, stage);
   const options = shuffle([answer.word, ...others]);
   state.gate = makeGate(answer, options);
-  $('promptMeaning').textContent = answer.meaning;
-  const bub = $('bubble'); bub.textContent = answer.meaning; bub.classList.remove('pop'); void bub.offsetWidth; bub.classList.add('pop');
+  const shown = reverse ? answer.word : answer.meaning;
+  $('promptMeaning').textContent = shown;
+  const bub = $('bubble'); bub.textContent = shown; bub.classList.remove('pop'); void bub.offsetWidth; bub.classList.add('pop');
   const p = $('prompt'); p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump');
   // wait for the previous English answer to finish, then a pause, then the Korean prompt
   const token = ++promptToken;
   speechDone
     .then(() => new Promise((r) => setTimeout(r, PAUSE_AFTER_ANSWER_MS)))
-    .then(() => { if (token === promptToken && state.phase === 'play' && state.gate?.answer === answer) say(answer, 'ko'); });
+    .then(() => { if (token === promptToken && state.phase === 'play' && state.gate?.answer === answer) say(answer, reverse ? 'en' : 'ko'); });
 }
 
 // lays out coins/ghosts between the player and a new gate
@@ -770,7 +776,7 @@ function resolveGate(g: Gate) {
     state.speed = Math.min(difficulty().max, state.speed + 0.5);
     burst(worldPos, [0xffd23f, 0xff7a59, 0x4fb38f, 0xffffff], 28, 8);
     sfx.good();
-    flash(`${g.answer.word}!`, 'good');
+    flash(`${labelOf(g.answer.word)}!`, 'good');
     if (stage.boss) { bossState.hp = Math.max(0, bossState.hp - 1); bossShoot(); }
   } else {
     state.combo = 0;
@@ -779,13 +785,13 @@ function resolveGate(g: Gate) {
     saveProgress(progress);
     loseHeart();
     sfx.bad();
-    flash(`정답: ${g.answer.word}`, 'bad');
+    flash(`정답: ${labelOf(g.answer.word)}`, 'bad');
     if (stage.boss) bossLaugh();
     burst(worldPos, [0xffffff, 0xffd23f], 10, 4);
   }
   (panel.material as THREE.MeshBasicMaterial).color.set(ok ? 0xbff5c8 : 0xfff3a0);
   g.panels.forEach((p, i) => { if (p !== panel) (p.material as THREE.MeshBasicMaterial).opacity = 0.35; void i; });
-  say(g.answer, 'en');
+  say(g.answer, reverse ? 'ko' : 'en');
   setCombo();
   updateHud();
   state.oldGates.push(g);
@@ -1023,10 +1029,20 @@ $('jumpBtn').addEventListener('pointerdown', jump);
   ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((ev) => b.addEventListener(ev, () => setBoost(false)));
   b.addEventListener('contextmenu', (e) => e.preventDefault());
 }
-$('speakBtn').addEventListener('click', () => { unlockSpeech(); if (state.gate) say(state.gate.answer, 'ko'); });
+$('speakBtn').addEventListener('click', () => { unlockSpeech(); if (state.gate) say(state.gate.answer, reverse ? 'en' : 'ko'); });
 
 function pause() { setBoost(false); stopSide(); state.phase = 'pause'; show('pauseScreen'); }
 $('pauseBtn').addEventListener('click', pause);
+const modeBtn = $('modeBtn'), modeBtn2 = $('modeBtn2');
+const paintMode = () => { const t = reverse ? '문제: 영어 → 문: 한국어 뜻' : '문제: 한국어 → 문: 영어 단어'; modeBtn.textContent = t; modeBtn2.textContent = t; };
+paintMode();
+const toggleMode = () => { reverse = !reverse; localStorage.setItem('wordforest.reverse.v1', reverse ? '1' : '0'); paintMode(); };
+modeBtn.addEventListener('click', toggleMode);
+modeBtn2.addEventListener('click', toggleMode);
+const musicBtn = $('musicBtn');
+const paintMusic = () => { musicBtn.textContent = musicEnabled() ? '🎵 배경음악 켜짐' : '🔇 배경음악 꺼짐'; };
+paintMusic();
+musicBtn.addEventListener('click', () => { musicToggle(); paintMusic(); });
 $('resumeBtn').addEventListener('click', () => {
   unlockSpeech(); hide('pauseScreen'); state.phase = 'play'; last = performance.now(); });
 // ---------- stage map ----------
@@ -1203,6 +1219,7 @@ $('startBtn').addEventListener('click', async () => {
   unlockSpeech();
   actx ??= new AudioContext();
   if (actx.state === 'suspended') await actx.resume();
+  musicInit(actx);
   await Promise.all(['500 80px Fredoka', '700 80px Fredoka'].map((f) => document.fonts.load(f))).catch(() => undefined);
   openMap();
 });
@@ -1257,6 +1274,7 @@ if (import.meta.env.DEV) {
 function step(dt: number) {
   state.time += dt;
   const playing = state.phase === 'play';
+  musicPlay(playing || state.phase === 'pause', !!stage?.boss);
   const speed = playing ? state.speed * (state.boost ? BOOST : 1) : state.phase === 'title' ? 8 : 0;
   const dz = speed * dt;
 
