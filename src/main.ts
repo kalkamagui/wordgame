@@ -1157,30 +1157,48 @@ function paintReview() {
 let wbFilter: 'all' | 'todo' | 'known' | 'wrong' = 'all';
 let wbQuery = '';
 let wbPage = 0;
-const WB_PAGE = 100;
+let wbRows: WordItem[] = []; // words shown on the current page
 function renderWordBook() {
   const known = new Set(progress.known), wrong = new Set(progress.wrong);
   const q = wbQuery.trim().toLowerCase();
-  const rows = ALL_WORDS.filter((w) => {
+  const match = (w: WordItem) => {
     if (wbFilter === 'known' && !known.has(w.word)) return false;
     if (wbFilter === 'todo' && known.has(w.word)) return false;
     if (wbFilter === 'wrong' && !wrong.has(w.word)) return false;
     return !q || w.word.toLowerCase().includes(q) || w.meaning.includes(q);
-  });
-  const pages = Math.max(1, Math.ceil(rows.length / WB_PAGE));
-  wbPage = Math.min(wbPage, pages - 1);
-  const from = wbPage * WB_PAGE;
+  };
+  // one page per stage (boss fights only repeat these words); pages with no match are skipped
+  const normal = STAGES.filter((x) => !x.boss);
+  const pages = normal.map((st, i) => ({ st, no: i + 1, rows: st.words.filter(match) })).filter((p) => p.rows.length);
+  wbPage = Math.max(0, Math.min(wbPage, pages.length - 1));
+  const cur = pages[wbPage];
+  wbRows = cur?.rows ?? [];
   $('wbCount').textContent = `외운 단어 ${progress.known.length} / ${ALL_WORDS.length}`;
-  $('wbPageNo').textContent = `${wbPage + 1} / ${pages} 페이지 · ${rows.length ? `${from + 1}–${Math.min(rows.length, from + WB_PAGE)}` : 0}번째 (총 ${rows.length}개)`;
+  $('wbStageTitle').textContent = cur ? `${cur.no}번 스테이지 · ${cur.st.chapter}` : '';
+  $('wbPageNo').textContent = cur ? `${wbPage + 1} / ${pages.length}` : '0 / 0';
+  const allKnown = wbRows.length > 0 && wbRows.every((w) => known.has(w.word));
+  const allBtn = $('wbAll') as HTMLButtonElement;
+  allBtn.disabled = !wbRows.length;
+  allBtn.textContent = allKnown ? '모두 해제' : '모두 외움';
   ($('wbPrev') as HTMLButtonElement).disabled = wbPage === 0;
-  ($('wbNext') as HTMLButtonElement).disabled = wbPage >= pages - 1;
+  ($('wbNext') as HTMLButtonElement).disabled = wbPage >= pages.length - 1;
   $('wbList').scrollTop = 0;
-  $('wbList').innerHTML = rows.slice(from, from + WB_PAGE).map((w) => `<label class="wb-row ${known.has(w.word) ? 'known' : ''}">
+  $('wbList').innerHTML = wbRows.map((w) => `<label class="wb-row ${known.has(w.word) ? 'known' : ''}">
     <input type="checkbox" data-w="${w.word}" ${known.has(w.word) ? 'checked' : ''}>
     <b>${w.word}</b><span>${w.meaning}</span>${wrong.has(w.word) ? '<i>틀림</i>' : ''}</label>`).join('')
-    + (rows.length ? '' : '<p class="wb-more">해당하는 단어가 없어요.</p>');
+    + (wbRows.length ? '' : '<p class="wb-more">해당하는 단어가 없어요.</p>');
   document.querySelectorAll<HTMLElement>('#wbTabs button').forEach((b) => b.classList.toggle('on', b.dataset.f === wbFilter));
 }
+$('wbAll').addEventListener('click', () => {
+  const known = new Set(progress.known);
+  const mark = !wbRows.every((w) => known.has(w.word));
+  wbRows.forEach((w) => (mark ? known.add(w.word) : known.delete(w.word)));
+  progress.known = [...known];
+  saveProgress(progress);
+  const keep = wbPage;
+  renderWordBook(); // a filtered tab may now be empty on this page: stay on a valid page
+  wbPage = Math.min(keep, wbPage);
+});
 $('wbList').addEventListener('change', (e) => {
   const input = e.target as HTMLInputElement;
   const w = input.dataset.w;
@@ -1190,6 +1208,8 @@ $('wbList').addEventListener('change', (e) => {
   saveProgress(progress);
   input.closest('label')!.classList.toggle('known', input.checked);
   $('wbCount').textContent = `외운 단어 ${progress.known.length} / ${ALL_WORDS.length}`;
+  const kn = new Set(progress.known);
+  $('wbAll').textContent = wbRows.every((w) => kn.has(w.word)) ? '모두 해제' : '모두 외움';
 });
 $('wbTabs').addEventListener('click', (e) => {
   const b = (e.target as HTMLElement).closest<HTMLElement>('button');
