@@ -7,7 +7,7 @@ import { musicInit, musicPlay, musicToggle, musicEnabled } from './music';
 import { CHARACTERS } from './characters';
 import { listProfiles, currentProfile, selectProfile, addProfile, updateProfile, removeProfile, legacyOwner, clearLegacyOwner, MAX_PROFILES, NAME_MAX } from './profiles';
 import { makeWall, makePad, makeGem, makeHeart, makePower, makeShieldBubble, POWER_INFO, type Power } from './devices';
-import { STAGES, ALL_WORDS, pickDistractors, shuffle, loadProgress, saveProgress, useProfileProgress, deleteProgress, isUnlocked, bossQueue, makeReviewStage, type Stage, type WordItem } from './stage';
+import { STAGES, ALL_WORDS, pickDistractors, shuffle, loadProgress, saveProgress, useProfileProgress, setLevel, LEVELS, currentLevel, type Level, deleteProgress, isUnlocked, bossQueue, makeReviewStage, type Stage, type WordItem } from './stage';
 
 // ---------- constants ----------
 const LANES = [-2.2, 0, 2.2];
@@ -215,6 +215,8 @@ const foxBody = new THREE.Group(); // holds the current character's parts
 player.add(foxBody);
 // active player profile decides which progress and character are used
 useProfileProgress(currentProfile().id, legacyOwner() === currentProfile().id);
+const LEVEL_KEY = 'wordforest.level.v1';
+setLevel((LEVELS.find((l) => l.id === localStorage.getItem(LEVEL_KEY))?.id ?? 'el') as Level);
 if (legacyOwner()) clearLegacyOwner();
 let characterId = currentProfile().character;
 function setCharacter(id: string) {
@@ -1035,6 +1037,25 @@ $('speakBtn').addEventListener('click', () => { unlockSpeech(); if (state.gate) 
 
 function pause() { setBoost(false); stopSide(); state.phase = 'pause'; show('pauseScreen'); }
 $('pauseBtn').addEventListener('click', pause);
+// ---------- word level (elementary / middle / high) ----------
+function paintLevel() {
+  const name = LEVELS.find((l) => l.id === currentLevel())!.name;
+  const normal = STAGES.filter((x) => !x.boss).length, bosses = STAGES.length - normal;
+  $('levelChip').textContent = `${name} 필수 영단어 ${ALL_WORDS.length}개 · ${normal}개 스테이지 + 보스 ${bosses}`;
+  $('levelRow').querySelectorAll<HTMLElement>('button').forEach((b) => b.classList.toggle('on', b.dataset.level === currentLevel()));
+}
+$('levelRow').innerHTML = LEVELS.map((l) => `<button class="level-btn" data-level="${l.id}">${l.name}</button>`).join('');
+$('levelRow').addEventListener('click', (e) => {
+  const b = (e.target as HTMLElement).closest<HTMLElement>('.level-btn');
+  if (!b) return;
+  setLevel(b.dataset.level as Level);
+  localStorage.setItem(LEVEL_KEY, currentLevel());
+  progress = loadProgress();
+  stage = STAGES[0];
+  paintLevel();
+});
+paintLevel();
+
 // ---------- story books (public/books/NN/<page>.webp, rendered from the picture-book PDFs) ----------
 let book = BOOKS[0], bookPage = 0;
 $('shelf').innerHTML = BOOKS.map((b) => `<button class="book" data-n="${b.n}"><span class="book-no num">${b.n}</span><b>${b.en}</b><small>${b.ko}</small></button>`).join('');

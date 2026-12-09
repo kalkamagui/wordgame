@@ -1,4 +1,10 @@
-import { RAW, TOPICS } from './words';
+import { RAW, RAW_MID, RAW_HIGH, RAW_TOEIC, TOPICS } from './words';
+
+export type Level = 'el' | 'mid' | 'high' | 'toeic';
+export const LEVELS: { id: Level; name: string }[] = [{ id: 'el', name: '초등' }, { id: 'mid', name: '중등' }, { id: 'high', name: '고등' }, { id: 'toeic', name: '토익' }];
+const RAW_OF: Record<Level, string> = { el: RAW, mid: RAW_MID, high: RAW_HIGH, toeic: RAW_TOEIC };
+let level: Level = 'el';
+export const currentLevel = () => level;
 
 export interface WordItem {
   word: string;
@@ -18,12 +24,11 @@ export interface Stage {
   bossKey?: string; // which boss model (bosses.ts) — unique per boss fight
 }
 
-export const ALL_WORDS: WordItem[] = RAW.trim()
-  .split('\n')
-  .map((line) => {
-    const [word, meaning, topic] = line.split('|');
-    return { word, meaning, topic };
-  });
+const parseWords = (raw: string): WordItem[] => raw.trim().split('\n').map((line) => {
+  const [word, meaning, topic] = line.split('|');
+  return { word, meaning, topic };
+});
+export let ALL_WORDS: WordItem[] = parseWords(RAW);
 
 // easier, concrete topics first; grammar words last
 const TOPIC_ORDER = ['an', 'fd', 'cl', 'bd', 'pp', 'hm', 'sc', 'nt', 'na', 'pl', 'sp', 'fe', 'vb', 'jb', 'fn'];
@@ -31,7 +36,7 @@ const STAGE_SIZE = 20;
 
 const STAGES_PER_BOSS = 5;
 
-export const STAGES: Stage[] = (() => {
+function buildStages(): Stage[] {
   const out: Stage[] = [];
   let sinceBoss: Stage[] = [];
   const usedBosses = new Set<string>();
@@ -49,6 +54,7 @@ export const STAGES: Stage[] = (() => {
   };
   for (const topic of TOPIC_ORDER) {
     const words = ALL_WORDS.filter((w) => w.topic === topic);
+    if (!words.length) continue;
     const parts = Math.max(1, Math.round(words.length / STAGE_SIZE));
     for (let p = 0; p < parts; p++) {
       const from = Math.round((p * words.length) / parts);
@@ -61,7 +67,14 @@ export const STAGES: Stage[] = (() => {
   }
   if (sinceBoss.length) pushBoss(true); // final boss
   return out;
-})();
+}
+export let STAGES: Stage[] = buildStages();
+/** switch the word set (elementary / middle / high); call loadProgress() afterwards */
+export function setLevel(l: Level) {
+  level = l;
+  ALL_WORDS = parseWords(RAW_OF[l]);
+  STAGES = buildStages();
+}
 
 // two words "clash" when they share a Korean meaning (big/large = 큰, see/look = 보다 ...)
 const norm = (m: string) =>
@@ -110,7 +123,8 @@ export function useProfileProgress(id: string, inheritLegacy = false) {
     if (old && !localStorage.getItem(`${KEY}.${id}`)) localStorage.setItem(`${KEY}.${id}`, old);
   } catch { /* storage unavailable */ }
 }
-const keyFor = (id = profileId) => (id ? `${KEY}.${id}` : KEY);
+// elementary keeps the original key so existing records stay; other levels get their own suffix
+const keyFor = (id = profileId) => (id ? `${KEY}.${id}` : KEY) + (level === 'el' ? '' : `.${level}`);
 export function loadProgress(id?: string): Progress {
   try {
     const p = JSON.parse(localStorage.getItem(keyFor(id)) ?? '');

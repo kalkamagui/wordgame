@@ -195,3 +195,7 @@ button { font-family: inherit; cursor: pointer; color: var(--ink); }
 .reader-title { flex: 1; text-align: left; font-size: 20px; }
 .reader-page { flex: 1; min-height: 0; display: flex; justify-content: center; }
 .reader-page img { max-width: 100%; max-height: 100%; object-fit: contain; border: 4px solid var(--ink); border-radius: 12px; background: #fff; }
+.level-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.level-btn { border: 4px solid var(--ink); border-radius: 999px; background: #fff; box-shadow: 0 4px 0 var(--ink); padding: 8px 18px; font: inherit; font-size: 22px; color: var(--ink); }
+.level-btn.on { background: var(--yellow); }
+.level-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
