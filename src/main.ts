@@ -1160,17 +1160,18 @@ function renderMap() {
       <div class="stage-row">${ch.map((s) => {
         const open = isUnlocked(progress, s.index);
         const st = progress.stars[s.index] ?? 0;
-        const isCurrent = open && st === 0 && current < 0;
+        const allKnown = open && s.words.length > 0 && s.words.every((w) => progress.known.includes(w.word));
+        const isCurrent = open && !allKnown && st === 0 && current < 0;
         if (isCurrent) current = s.index;
         const missed = s.boss ? s.words.filter((w) => progress.wrong.includes(w.word)).length : 0;
-        const memo = s.boss ? 0 : s.words.filter((w) => progress.known.includes(w.word)).length;
+        const memo = s.boss && !allKnown ? 0 : s.words.filter((w) => progress.known.includes(w.word)).length;
         const preview = s.boss ? `${BOSSES[s.bossKey ?? s.topic]?.name ?? ''}<br>${missed ? `틀린 단어 ${missed}개 복습` : `${s.words.length}단어 복습`}` : s.words.slice(0, 3).map((w) => w.word).join(' · ');
         const label = s.boss ? '보스' : String(STAGES.slice(0, s.index + 1).filter((x) => !x.boss).length);
-        return `<button class="stage-btn ${s.boss ? 'boss' : ''} ${open ? '' : 'locked'} ${isCurrent ? 'current' : ''}" data-stage="${s.index}" ${open ? '' : 'disabled'}
+        return `<button class="stage-btn ${s.boss ? 'boss' : ''} ${open ? '' : 'locked'} ${allKnown ? 'mastered' : ''} ${isCurrent ? 'current' : ''}" data-stage="${s.index}" ${open && !allKnown ? '' : 'disabled'}
           aria-label="${s.boss ? '보스전' : `${label}번 스테이지`} ${s.chapter}${open ? '' : ' (잠김)'}">
           <span class="stage-no num">${open ? (s.boss ? CROWN + label : label) : LOCK}</span>
           <span class="stage-stars">${open ? [0, 1, 2].map((i) => STAR(i < st)).join('') : ''}</span>
-          <span class="stage-words">${open ? preview + ' …' : `${s.words.length}단어`}${open && memo ? `<br>외움 ${memo}/${s.words.length}` : ''}</span>
+          <span class="stage-words">${allKnown ? `모두 외웠어요 ✓<br>${s.words.length}/${s.words.length}` : open ? preview + ' …' : `${s.words.length}단어`}${open && !allKnown && memo ? `<br>외움 ${memo}/${s.words.length}` : ''}</span>
         </button>`;
       }).join('')}</div>
     </section>`).join('');

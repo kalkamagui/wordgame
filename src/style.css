@@ -241,3 +241,4 @@ button { font-family: inherit; cursor: pointer; color: var(--ink); }
 .wb-stage b { font-size: 17px; font-weight: 500; text-align: left; }
 .wb-all { font: inherit; font-size: 14px; padding: 3px 12px; border: 3px solid var(--ink); border-radius: 10px; background: var(--yellow); color: var(--ink); white-space: nowrap; }
 .wb-all:disabled { opacity: .4; }
+.stage-btn.mastered { background: #e3ece7; border-color: #6b8a7a; box-shadow: 0 6px 0 #6b8a7a; cursor: default; opacity: .65; filter: grayscale(.5); }
