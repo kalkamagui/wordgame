@@ -14,6 +14,7 @@ export interface Stage {
   parts: number;
   words: WordItem[];
   boss?: boolean; // every 5 stages: review the words of those 5 stages vs the boss
+  review?: boolean; // always-open stage built from the player's missed words
   bossKey?: string; // which boss model (bosses.ts) — unique per boss fight
 }
 
@@ -131,4 +132,12 @@ export function bossQueue(stage: Stage, p: Progress): WordItem[] {
   const fresh = stage.words.filter((w) => !p.wrong.includes(w.word) && !p.learned.includes(w.word));
   const rest = stage.words.filter((w) => !p.wrong.includes(w.word) && p.learned.includes(w.word));
   return [...shuffle(wrong), ...shuffle(fresh), ...shuffle(rest)];
+}
+
+// the always-open review stage: up to 20 of the words the player has missed
+export const REVIEW_MAX = 20;
+export function makeReviewStage(p: Progress): Stage | null {
+  const words = shuffle(ALL_WORDS.filter((w) => p.wrong.includes(w.word))).slice(0, REVIEW_MAX);
+  if (!words.length) return null;
+  return { index: 18, topic: words[0].topic, chapter: '틀린 단어 복습', part: 1, parts: 1, words, review: true };
 }

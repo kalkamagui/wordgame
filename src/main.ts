@@ -2,11 +2,12 @@ import * as THREE from 'three';
 import { toon, gradTex, rand } from './mats';
 import { THEMES, type Theme, type Weather } from './themes';
 import { BOSSES } from './bosses';
+import BOOKS from './books.json';
 import { musicInit, musicPlay, musicToggle, musicEnabled } from './music';
 import { CHARACTERS } from './characters';
 import { listProfiles, currentProfile, selectProfile, addProfile, updateProfile, removeProfile, legacyOwner, clearLegacyOwner, MAX_PROFILES, NAME_MAX } from './profiles';
 import { makeWall, makePad, makeGem, makeHeart, makePower, makeShieldBubble, POWER_INFO, type Power } from './devices';
-import { STAGES, ALL_WORDS, pickDistractors, shuffle, loadProgress, saveProgress, useProfileProgress, deleteProgress, isUnlocked, bossQueue, type Stage, type WordItem } from './stage';
+import { STAGES, ALL_WORDS, pickDistractors, shuffle, loadProgress, saveProgress, useProfileProgress, deleteProgress, isUnlocked, bossQueue, makeReviewStage, type Stage, type WordItem } from './stage';
 
 // ---------- constants ----------
 const LANES = [-2.2, 0, 2.2];
@@ -661,6 +662,7 @@ function clearWorld() {
 }
 
 function startGame(s: Stage = stage) {
+  if (s.review) { const rs = makeReviewStage(progress); if (!rs) { openMap(); return; } s = rs; }
   stage = s;
   applyTheme(s.topic);
   clearWorld();
@@ -672,8 +674,8 @@ function startGame(s: Stage = stage) {
   show('hud'); hide('titleScreen'); hide('mapScreen'); hide('resultScreen'); hide('pauseScreen');
   renderHearts(); updateHud(); setCombo();
   spawnSegment();
-  const chapterNo = [...new Set(STAGES.slice(0, s.index + 1).map((x) => x.topic))].length;
-  flash(s.boss ? `보스 등장! ${bossName}` : `${chapterNo}장 · ${s.chapter}${s.parts > 1 ? ` ${s.part}` : ''}`, s.boss ? 'bad' : 'good');
+  const chapterNo = s.review ? 0 : [...new Set(STAGES.slice(0, s.index + 1).map((x) => x.topic))].length;
+  flash(s.review ? `틀린 단어 복습 · ${s.words.length}개` : s.boss ? `보스 등장! ${bossName}` : `${chapterNo}장 · ${s.chapter}${s.parts > 1 ? ` ${s.part}` : ''}`, s.boss ? 'bad' : 'good');
   if (s.boss) bossLaugh();
 }
 
@@ -816,9 +818,9 @@ function endGame(cleared: boolean) {
   hide('hud');
   const acc = state.asked ? Math.round((state.correct / state.asked) * 100) : 0;
   const stars = !cleared ? 0 : acc >= 95 ? 3 : acc >= 75 ? 2 : 1;
-  progress.stars[stage.index] = Math.max(progress.stars[stage.index] ?? 0, stars);
+  if (!stage.review) progress.stars[stage.index] = Math.max(progress.stars[stage.index] ?? 0, stars);
   saveProgress(progress);
-  const hasNext = stage.index + 1 < STAGES.length && isUnlocked(progress, stage.index + 1);
+  const hasNext = !stage.review && stage.index + 1 < STAGES.length && isUnlocked(progress, stage.index + 1);
   $('nextBtn').classList.toggle('hidden', !hasNext);
   $('resultTitle').textContent = cleared ? (stage.boss ? '보스 격파!' : '스테이지 클리어!') : '다시 도전!';
   $('rAcc').textContent = `${acc}%`;
@@ -1033,6 +1035,29 @@ $('speakBtn').addEventListener('click', () => { unlockSpeech(); if (state.gate) 
 
 function pause() { setBoost(false); stopSide(); state.phase = 'pause'; show('pauseScreen'); }
 $('pauseBtn').addEventListener('click', pause);
+// ---------- story books (public/books/NN/<page>.webp, rendered from the picture-book PDFs) ----------
+let book = BOOKS[0], bookPage = 0;
+$('shelf').innerHTML = BOOKS.map((b) => `<button class="book" data-n="${b.n}"><span class="book-no num">${b.n}</span><b>${b.en}</b><small>${b.ko}</small></button>`).join('');
+function paintBook() {
+  const img = $('readerImg') as HTMLImageElement;
+  img.src = `./books/${String(book.n).padStart(2, '0')}/${bookPage}.webp`;
+  $('readerTitle').textContent = `${book.n}권 ${book.en}`;
+  $('readerNo').textContent = `${bookPage + 1} / ${book.pages}`;
+  ($('readerPrev') as HTMLButtonElement).disabled = bookPage === 0;
+  $('readerNext').textContent = bookPage === book.pages - 1 ? '책 목록' : '다음';
+}
+function showShelf() { hide('readerScreen'); show('storyScreen'); }
+$('storyBtn').addEventListener('click', () => { hide('titleScreen'); show('storyScreen'); });
+$('shelf').addEventListener('click', (e) => {
+  const b = (e.target as HTMLElement).closest<HTMLElement>('.book');
+  if (!b) return;
+  book = BOOKS.find((x) => x.n === Number(b.dataset.n))!; bookPage = 0; paintBook();
+  hide('storyScreen'); show('readerScreen');
+});
+$('readerPrev').addEventListener('click', () => { if (bookPage > 0) { bookPage--; paintBook(); } });
+$('readerNext').addEventListener('click', () => { if (bookPage < book.pages - 1) { bookPage++; paintBook(); } else showShelf(); });
+$('readerBack').addEventListener('click', showShelf);
+$('storyClose').addEventListener('click', () => { hide('storyScreen'); show('titleScreen'); });
 const modeBtn = $('modeBtn'), modeBtn2 = $('modeBtn2');
 const paintMode = () => { const t = reverse ? '문제: 영어 → 문: 한국어 뜻' : '문제: 한국어 → 문: 영어 단어'; modeBtn.textContent = t; modeBtn2.textContent = t; };
 paintMode();
@@ -1081,6 +1106,13 @@ function renderMap() {
   const cur = $('mapList').querySelector<HTMLElement>('.current');
   requestAnimationFrame(() => cur?.scrollIntoView({ block: 'center' }));
 }
+function paintReview() {
+  const n = progress.wrong.length;
+  const b = $('reviewBtn') as HTMLButtonElement;
+  b.disabled = n === 0;
+  b.textContent = n ? `틀린 단어 복습 (${n}개)` : '틀린 단어가 아직 없어요';
+}
+$('reviewBtn').addEventListener('click', () => { unlockSpeech(); startGame({ review: true } as Stage); });
 $('mapList').addEventListener('click', (e) => {
   const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.stage-btn');
   if (b && !b.disabled) { unlockSpeech(); startGame(STAGES[Number(b.dataset.stage)]); }
@@ -1089,7 +1121,7 @@ function openMap() {
   clearWorld(); setBoost(false); resetBoss(false);
   state.phase = 'title';
   ['pauseScreen', 'resultScreen', 'hud', 'titleScreen'].forEach(hide);
-  renderMap(); show('mapScreen');
+  renderMap(); paintReview(); show('mapScreen');
 }
 $('quitBtn').addEventListener('click', openMap);
 $('homeBtn').addEventListener('click', openMap);
