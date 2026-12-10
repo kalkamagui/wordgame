@@ -148,14 +148,20 @@ function applyTheme(key: string) {
   setWeather(theme.weather);
 }
 
+// ---------- play speed, chosen on the title screen: 1 = the original pace, 5 = fastest ----------
+const SPEED_KEY = 'wordforest.speed.v1';
+const SPEED_MULT = [1, 1.15, 1.3, 1.45, 1.6]; // speed multiplier for level 1..5
+let speedLevel = Math.min(SPEED_MULT.length, Math.max(1, Math.round(Number(localStorage.getItem(SPEED_KEY))) || 1));
+
 // ---------- difficulty: stage 1 → 38 gets gradually faster and busier ----------
 function difficulty(s: Stage = stage) {
   const t = s.index / Math.max(1, STAGES.length - 1); // 0..1
-  const base = 14 + 8 * t; // 14 → 22 m/s
+  const mul = SPEED_MULT[speedLevel - 1];
+  const base = (14 + 8 * t) * mul; // 14 → 22 m/s at level 1
   return {
     t,
     base,
-    max: base + 7,
+    max: base + 7 * mul,
     secondFrom: t < 0.15 ? 99 : t < 0.5 ? 8 : 3, // when a 2nd obstacle joins each segment
     thirdFrom: t < 0.6 ? 99 : t < 0.85 ? 12 : 6,
   };
@@ -1110,6 +1116,25 @@ $('levelRow').addEventListener('click', (e) => {
   switchLevel(b.dataset.level as Level);
 });
 paintLevel();
+
+// ---------- play speed buttons (1..5) ----------
+function paintSpeed() {
+  $('speedRow').querySelectorAll<HTMLElement>('.speed-btn').forEach((b) => {
+    const on = Number(b.dataset.speed) === speedLevel;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+}
+$('speedRow').innerHTML = '<span class="speed-label">속도</span>'
+  + SPEED_MULT.map((_, i) => `<button class="level-btn speed-btn" data-speed="${i + 1}" aria-label="속도 ${i + 1}단계">${i + 1}</button>`).join('');
+$('speedRow').addEventListener('click', (e) => {
+  const b = (e.target as HTMLElement).closest<HTMLElement>('.speed-btn');
+  if (!b) return;
+  speedLevel = Number(b.dataset.speed);
+  localStorage.setItem(SPEED_KEY, String(speedLevel));
+  paintSpeed();
+});
+paintSpeed();
 
 // ---------- story books (public/books/NN/<page>.webp, rendered from the picture-book PDFs) ----------
 let book = BOOKS[0], bookPage = 0;
