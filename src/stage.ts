@@ -139,7 +139,11 @@ export function saveProgress(p: Progress) {
 export function deleteProgress(id: string) {
   try { localStorage.removeItem(keyFor(id)); } catch { /* storage unavailable */ }
 }
-export const isUnlocked = (p: Progress, i: number) => i === 0 || (p.stars[i - 1] ?? 0) > 0;
+export const isUnlocked = (p: Progress, i: number) => {
+  if (i === 0 || (p.stars[i - 1] ?? 0) > 0) return true;
+  const prev = STAGES[i - 1]; // a fully memorized stage counts as cleared
+  return !!prev && prev.words.length > 0 && prev.words.every((w) => p.known.includes(w.word));
+};
 
 // boss question order: missed words first, then never-answered words, then the rest
 /** words still to practise in a stage: memorized ones are skipped (if all are memorized, the whole stage is replayed) */
