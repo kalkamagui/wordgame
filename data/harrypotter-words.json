@@ -1,0 +1,2463 @@
+{
+ "source": "해리포터와 마법사의 돌(1편)을 원서로 읽는 학습자를 위한 어휘 목록 (직접 선별, 원문 미인용)",
+ "count": 351,
+ "words": [
+  {
+   "id": 1,
+   "word": "muggle",
+   "pos": "명사",
+   "ko": "마법을 쓰지 못하는 보통 사람",
+   "category": "세계 용어"
+  },
+  {
+   "id": 2,
+   "word": "quidditch",
+   "pos": "명사",
+   "ko": "퀴디치(빗자루를 타고 하는 마법 세계의 구기 종목)",
+   "category": "세계 용어"
+  },
+  {
+   "id": 3,
+   "word": "quaffle",
+   "pos": "명사",
+   "ko": "퀴디치에서 득점에 쓰는 큰 붉은 공",
+   "category": "세계 용어"
+  },
+  {
+   "id": 4,
+   "word": "bludger",
+   "pos": "명사",
+   "ko": "선수를 방해하며 날아다니는 쇠공",
+   "category": "세계 용어"
+  },
+  {
+   "id": 5,
+   "word": "snitch",
+   "pos": "명사",
+   "ko": "퀴디치의 작고 빠른 황금 공 (일반 뜻: 고자질하다)",
+   "category": "세계 용어"
+  },
+  {
+   "id": 6,
+   "word": "seeker",
+   "pos": "명사",
+   "ko": "스니치를 찾는 퀴디치 선수 (일반 뜻: 찾는 사람)",
+   "category": "세계 용어"
+  },
+  {
+   "id": 7,
+   "word": "chaser",
+   "pos": "명사",
+   "ko": "퀴디치에서 공을 넣는 선수 (일반 뜻: 쫓는 사람)",
+   "category": "세계 용어"
+  },
+  {
+   "id": 8,
+   "word": "beater",
+   "pos": "명사",
+   "ko": "블러저를 치는 퀴디치 선수 (일반 뜻: 때리는 사람)",
+   "category": "세계 용어"
+  },
+  {
+   "id": 9,
+   "word": "keeper",
+   "pos": "명사",
+   "ko": "퀴디치의 골키퍼 (일반 뜻: 관리인)",
+   "category": "세계 용어"
+  },
+  {
+   "id": 10,
+   "word": "galleon",
+   "pos": "명사",
+   "ko": "마법 세계의 금화",
+   "category": "세계 용어"
+  },
+  {
+   "id": 11,
+   "word": "sickle",
+   "pos": "명사",
+   "ko": "마법 세계의 은화 (일반 뜻: 낫)",
+   "category": "세계 용어"
+  },
+  {
+   "id": 12,
+   "word": "knut",
+   "pos": "명사",
+   "ko": "마법 세계의 동화",
+   "category": "세계 용어"
+  },
+  {
+   "id": 13,
+   "word": "prefect",
+   "pos": "명사",
+   "ko": "감독생(학생 대표)",
+   "category": "세계 용어"
+  },
+  {
+   "id": 14,
+   "word": "poltergeist",
+   "pos": "명사",
+   "ko": "소란을 피우는 장난꾸러기 유령",
+   "category": "세계 용어"
+  },
+  {
+   "id": 15,
+   "word": "gamekeeper",
+   "pos": "명사",
+   "ko": "사냥터·숲 관리인",
+   "category": "세계 용어"
+  },
+  {
+   "id": 16,
+   "word": "owlery",
+   "pos": "명사",
+   "ko": "올빼미 우리",
+   "category": "세계 용어"
+  },
+  {
+   "id": 17,
+   "word": "broomstick",
+   "pos": "명사",
+   "ko": "마법 빗자루",
+   "category": "세계 용어"
+  },
+  {
+   "id": 18,
+   "word": "wizarding",
+   "pos": "형용사",
+   "ko": "마법사 세계의",
+   "category": "세계 용어"
+  },
+  {
+   "id": 19,
+   "word": "sorting",
+   "pos": "명사",
+   "ko": "분류, 조 나누기",
+   "category": "세계 용어"
+  },
+  {
+   "id": 20,
+   "word": "cauldron",
+   "pos": "명사",
+   "ko": "마법약을 끓이는 큰 솥",
+   "category": "세계 용어"
+  },
+  {
+   "id": 21,
+   "word": "wand",
+   "pos": "명사",
+   "ko": "마법 지팡이",
+   "category": "세계 용어"
+  },
+  {
+   "id": 22,
+   "word": "potion",
+   "pos": "명사",
+   "ko": "마법약",
+   "category": "세계 용어"
+  },
+  {
+   "id": 23,
+   "word": "spell",
+   "pos": "명사",
+   "ko": "주문",
+   "category": "세계 용어"
+  },
+  {
+   "id": 24,
+   "word": "curse",
+   "pos": "명사",
+   "ko": "저주",
+   "category": "세계 용어"
+  },
+  {
+   "id": 25,
+   "word": "jinx",
+   "pos": "명사",
+   "ko": "재수 없는 일, 불운의 주문",
+   "category": "세계 용어"
+  },
+  {
+   "id": 26,
+   "word": "charm",
+   "pos": "명사",
+   "ko": "마법, 부적",
+   "category": "세계 용어"
+  },
+  {
+   "id": 27,
+   "word": "enchant",
+   "pos": "동사",
+   "ko": "마법을 걸다, 매혹하다",
+   "category": "세계 용어"
+  },
+  {
+   "id": 28,
+   "word": "vanish",
+   "pos": "동사",
+   "ko": "사라지다",
+   "category": "세계 용어"
+  },
+  {
+   "id": 29,
+   "word": "conjure",
+   "pos": "동사",
+   "ko": "주문으로 불러내다",
+   "category": "세계 용어"
+  },
+  {
+   "id": 30,
+   "word": "prophecy",
+   "pos": "명사",
+   "ko": "예언",
+   "category": "세계 용어"
+  },
+  {
+   "id": 31,
+   "word": "dungeon",
+   "pos": "명사",
+   "ko": "지하 감옥",
+   "category": "세계 용어"
+  },
+  {
+   "id": 32,
+   "word": "troll",
+   "pos": "명사",
+   "ko": "트롤(덩치 큰 괴물)",
+   "category": "세계 용어"
+  },
+  {
+   "id": 33,
+   "word": "goblin",
+   "pos": "명사",
+   "ko": "고블린(작은 요괴)",
+   "category": "세계 용어"
+  },
+  {
+   "id": 34,
+   "word": "centaur",
+   "pos": "명사",
+   "ko": "켄타우로스(반인반마)",
+   "category": "세계 용어"
+  },
+  {
+   "id": 35,
+   "word": "unicorn",
+   "pos": "명사",
+   "ko": "유니콘",
+   "category": "세계 용어"
+  },
+  {
+   "id": 36,
+   "word": "phoenix",
+   "pos": "명사",
+   "ko": "불사조",
+   "category": "세계 용어"
+  },
+  {
+   "id": 37,
+   "word": "dragon",
+   "pos": "명사",
+   "ko": "용",
+   "category": "세계 용어"
+  },
+  {
+   "id": 38,
+   "word": "hatch",
+   "pos": "동사",
+   "ko": "알에서 깨다",
+   "category": "세계 용어"
+  },
+  {
+   "id": 39,
+   "word": "cloak",
+   "pos": "명사",
+   "ko": "망토",
+   "category": "세계 용어"
+  },
+  {
+   "id": 40,
+   "word": "robe",
+   "pos": "명사",
+   "ko": "길고 헐렁한 겉옷",
+   "category": "세계 용어"
+  },
+  {
+   "id": 41,
+   "word": "torch",
+   "pos": "명사",
+   "ko": "(영국) 손전등 (미국: 횃불)",
+   "category": "영국식 표현"
+  },
+  {
+   "id": 42,
+   "word": "jumper",
+   "pos": "명사",
+   "ko": "(영국) 스웨터",
+   "category": "영국식 표현"
+  },
+  {
+   "id": 43,
+   "word": "trainers",
+   "pos": "명사",
+   "ko": "(영국) 운동화",
+   "category": "영국식 표현"
+  },
+  {
+   "id": 44,
+   "word": "sweets",
+   "pos": "명사",
+   "ko": "(영국) 사탕, 과자",
+   "category": "영국식 표현"
+  },
+  {
+   "id": 45,
+   "word": "biscuit",
+   "pos": "명사",
+   "ko": "(영국) 쿠키, 비스킷",
+   "category": "영국식 표현"
+  },
+  {
+   "id": 46,
+   "word": "crisps",
+   "pos": "명사",
+   "ko": "(영국) 감자칩",
+   "category": "영국식 표현"
+  },
+  {
+   "id": 47,
+   "word": "trolley",
+   "pos": "명사",
+   "ko": "(영국) 손수레, 카트",
+   "category": "영국식 표현"
+  },
+  {
+   "id": 48,
+   "word": "queue",
+   "pos": "명사",
+   "ko": "(영국) 줄, 대기 행렬",
+   "category": "영국식 표현"
+  },
+  {
+   "id": 49,
+   "word": "dustbin",
+   "pos": "명사",
+   "ko": "(영국) 쓰레기통",
+   "category": "영국식 표현"
+  },
+  {
+   "id": 50,
+   "word": "cupboard",
+   "pos": "명사",
+   "ko": "찬장, 벽장",
+   "category": "영국식 표현"
+  },
+  {
+   "id": 51,
+   "word": "post",
+   "pos": "명사",
+   "ko": "(영국) 우편",
+   "category": "영국식 표현"
+  },
+  {
+   "id": 52,
+   "word": "lorry",
+   "pos": "명사",
+   "ko": "(영국) 트럭",
+   "category": "영국식 표현"
+  },
+  {
+   "id": 53,
+   "word": "term",
+   "pos": "명사",
+   "ko": "학기",
+   "category": "영국식 표현"
+  },
+  {
+   "id": 54,
+   "word": "fortnight",
+   "pos": "명사",
+   "ko": "2주일",
+   "category": "영국식 표현"
+  },
+  {
+   "id": 55,
+   "word": "bloke",
+   "pos": "명사",
+   "ko": "(영국 구어) 녀석, 사내",
+   "category": "영국식 표현"
+  },
+  {
+   "id": 56,
+   "word": "mum",
+   "pos": "명사",
+   "ko": "(영국) 엄마",
+   "category": "영국식 표현"
+  },
+  {
+   "id": 57,
+   "word": "rubbish",
+   "pos": "명사",
+   "ko": "(영국) 쓰레기, 헛소리",
+   "category": "영국식 표현"
+  },
+  {
+   "id": 58,
+   "word": "brilliant",
+   "pos": "형용사",
+   "ko": "(영국 구어) 훌륭한",
+   "category": "영국식 표현"
+  },
+  {
+   "id": 59,
+   "word": "pudding",
+   "pos": "명사",
+   "ko": "(영국) 후식, 푸딩",
+   "category": "영국식 표현"
+  },
+  {
+   "id": 60,
+   "word": "pavement",
+   "pos": "명사",
+   "ko": "(영국) 인도, 보도",
+   "category": "영국식 표현"
+  },
+  {
+   "id": 61,
+   "word": "rucksack",
+   "pos": "명사",
+   "ko": "배낭",
+   "category": "영국식 표현"
+  },
+  {
+   "id": 62,
+   "word": "telly",
+   "pos": "명사",
+   "ko": "(영국 구어) 텔레비전",
+   "category": "영국식 표현"
+  },
+  {
+   "id": 63,
+   "word": "mad",
+   "pos": "형용사",
+   "ko": "(영국 구어) 미친, 말도 안 되는",
+   "category": "영국식 표현"
+  },
+  {
+   "id": 64,
+   "word": "bin",
+   "pos": "명사",
+   "ko": "(영국) 쓰레기통",
+   "category": "영국식 표현"
+  },
+  {
+   "id": 65,
+   "word": "nasty",
+   "pos": "형용사",
+   "ko": "못된, 불쾌한",
+   "category": "영국식 표현"
+  },
+  {
+   "id": 66,
+   "word": "mutter",
+   "pos": "동사",
+   "ko": "중얼거리다",
+   "category": "말하기와 소리"
+  },
+  {
+   "id": 67,
+   "word": "mumble",
+   "pos": "동사",
+   "ko": "웅얼거리다",
+   "category": "말하기와 소리"
+  },
+  {
+   "id": 68,
+   "word": "whisper",
+   "pos": "동사",
+   "ko": "속삭이다",
+   "category": "말하기와 소리"
+  },
+  {
+   "id": 69,
+   "word": "murmur",
+   "pos": "동사",
+   "ko": "낮게 말하다, 웅성거리다",
+   "category": "말하기와 소리"
+  },
+  {
+   "id": 70,
+   "word": "snap",
+   "pos": "동사",
+   "ko": "딱딱거리며 말하다",
+   "category": "말하기와 소리"
+  },
+  {
+   "id": 71,
+   "word": "hiss",
+   "pos": "동사",
+   "ko": "쉿 소리를 내다, 낮게 쏘아붙이다",
+   "category": "말하기와 소리"
+  },
+  {
+   "id": 72,
+   "word": "sneer",
+   "pos": "동사",
+   "ko": "비웃다",
+   "category": "말하기와 소리"
+  },
+  {
+   "id": 73,
+   "word": "growl",
+   "pos": "동사",
+   "ko": "으르렁거리다",
+   "category": "말하기와 소리"
+  },
+  {
+   "id": 74,
+   "word": "bellow",
+   "pos": "동사",
+   "ko": "고함치다",
+   "category": "말하기와 소리"
+  },
+  {
+   "id": 75,
+   "word": "shriek",
+   "pos": "동사",
+   "ko": "비명을 지르다",
+   "category": "말하기와 소리"
+  },
+  {
+   "id": 76,
+   "word": "gasp",
+   "pos": "동사",
+   "ko": "헉 하고 숨을 들이쉬다",
+   "category": "말하기와 소리"
+  },
+  {
+   "id": 77,
+   "word": "sigh",
+   "pos": "동사",
+   "ko": "한숨을 쉬다",
+   "category": "말하기와 소리"
+  },
+  {
+   "id": 78,
+   "word": "sob",
+   "pos": "동사",
+   "ko": "흐느끼다",
+   "category": "말하기와 소리"
+  },
+  {
+   "id": 79,
+   "word": "stammer",
+   "pos": "동사",
+   "ko": "말을 더듬다",
+   "category": "말하기와 소리"
+  },
+  {
+   "id": 80,
+   "word": "exclaim",
+   "pos": "동사",
+   "ko": "소리치다, 외치다",
+   "category": "말하기와 소리"
+  },
+  {
+   "id": 81,
+   "word": "demand",
+   "pos": "동사",
+   "ko": "요구하다",
+   "category": "말하기와 소리"
+  },
+  {
+   "id": 82,
+   "word": "interrupt",
+   "pos": "동사",
+   "ko": "끼어들다, 방해하다",
+   "category": "말하기와 소리"
+  },
+  {
+   "id": 83,
+   "word": "boom",
+   "pos": "동사",
+   "ko": "쾅쾅 울리다, 우렁차게 말하다",
+   "category": "말하기와 소리"
+  },
+  {
+   "id": 84,
+   "word": "squeak",
+   "pos": "동사",
+   "ko": "찍찍 소리를 내다",
+   "category": "말하기와 소리"
+  },
+  {
+   "id": 85,
+   "word": "echo",
+   "pos": "동사",
+   "ko": "메아리치다",
+   "category": "말하기와 소리"
+  },
+  {
+   "id": 86,
+   "word": "glare",
+   "pos": "동사",
+   "ko": "노려보다",
+   "category": "보기와 표정"
+  },
+  {
+   "id": 87,
+   "word": "stare",
+   "pos": "동사",
+   "ko": "빤히 보다",
+   "category": "보기와 표정"
+  },
+  {
+   "id": 88,
+   "word": "gaze",
+   "pos": "동사",
+   "ko": "응시하다",
+   "category": "보기와 표정"
+  },
+  {
+   "id": 89,
+   "word": "peer",
+   "pos": "동사",
+   "ko": "자세히 들여다보다",
+   "category": "보기와 표정"
+  },
+  {
+   "id": 90,
+   "word": "squint",
+   "pos": "동사",
+   "ko": "눈을 가늘게 뜨고 보다",
+   "category": "보기와 표정"
+  },
+  {
+   "id": 91,
+   "word": "glance",
+   "pos": "동사",
+   "ko": "흘끗 보다",
+   "category": "보기와 표정"
+  },
+  {
+   "id": 92,
+   "word": "spot",
+   "pos": "동사",
+   "ko": "발견하다, 알아채다",
+   "category": "보기와 표정"
+  },
+  {
+   "id": 93,
+   "word": "notice",
+   "pos": "동사",
+   "ko": "알아차리다",
+   "category": "보기와 표정"
+  },
+  {
+   "id": 94,
+   "word": "scowl",
+   "pos": "동사",
+   "ko": "얼굴을 찌푸리다",
+   "category": "보기와 표정"
+  },
+  {
+   "id": 95,
+   "word": "frown",
+   "pos": "동사",
+   "ko": "눈살을 찌푸리다",
+   "category": "보기와 표정"
+  },
+  {
+   "id": 96,
+   "word": "grin",
+   "pos": "동사",
+   "ko": "씩 웃다",
+   "category": "보기와 표정"
+  },
+  {
+   "id": 97,
+   "word": "smirk",
+   "pos": "동사",
+   "ko": "능글맞게 웃다",
+   "category": "보기와 표정"
+  },
+  {
+   "id": 98,
+   "word": "blush",
+   "pos": "동사",
+   "ko": "얼굴이 빨개지다",
+   "category": "보기와 표정"
+  },
+  {
+   "id": 99,
+   "word": "wink",
+   "pos": "동사",
+   "ko": "윙크하다",
+   "category": "보기와 표정"
+  },
+  {
+   "id": 100,
+   "word": "nod",
+   "pos": "동사",
+   "ko": "고개를 끄덕이다",
+   "category": "보기와 표정"
+  },
+  {
+   "id": 101,
+   "word": "shrug",
+   "pos": "동사",
+   "ko": "어깨를 으쓱하다",
+   "category": "보기와 표정"
+  },
+  {
+   "id": 102,
+   "word": "tremble",
+   "pos": "동사",
+   "ko": "떨다",
+   "category": "보기와 표정"
+  },
+  {
+   "id": 103,
+   "word": "shudder",
+   "pos": "동사",
+   "ko": "몸서리치다",
+   "category": "보기와 표정"
+  },
+  {
+   "id": 104,
+   "word": "stumble",
+   "pos": "동사",
+   "ko": "비틀거리다",
+   "category": "움직임"
+  },
+  {
+   "id": 105,
+   "word": "stagger",
+   "pos": "동사",
+   "ko": "휘청거리다",
+   "category": "움직임"
+  },
+  {
+   "id": 106,
+   "word": "creep",
+   "pos": "동사",
+   "ko": "살금살금 기다",
+   "category": "움직임"
+  },
+  {
+   "id": 107,
+   "word": "sneak",
+   "pos": "동사",
+   "ko": "몰래 움직이다",
+   "category": "움직임"
+  },
+  {
+   "id": 108,
+   "word": "tiptoe",
+   "pos": "동사",
+   "ko": "발끝으로 걷다",
+   "category": "움직임"
+  },
+  {
+   "id": 109,
+   "word": "dash",
+   "pos": "동사",
+   "ko": "돌진하다, 질주하다",
+   "category": "움직임"
+  },
+  {
+   "id": 110,
+   "word": "rush",
+   "pos": "동사",
+   "ko": "서두르다",
+   "category": "움직임"
+  },
+  {
+   "id": 111,
+   "word": "sprint",
+   "pos": "동사",
+   "ko": "전력 질주하다",
+   "category": "움직임"
+  },
+  {
+   "id": 112,
+   "word": "hurry",
+   "pos": "동사",
+   "ko": "서두르다",
+   "category": "움직임"
+  },
+  {
+   "id": 113,
+   "word": "trudge",
+   "pos": "동사",
+   "ko": "터벅터벅 걷다",
+   "category": "움직임"
+  },
+  {
+   "id": 114,
+   "word": "stride",
+   "pos": "동사",
+   "ko": "성큼성큼 걷다",
+   "category": "움직임"
+  },
+  {
+   "id": 115,
+   "word": "wander",
+   "pos": "동사",
+   "ko": "돌아다니다",
+   "category": "움직임"
+  },
+  {
+   "id": 116,
+   "word": "tumble",
+   "pos": "동사",
+   "ko": "굴러떨어지다",
+   "category": "움직임"
+  },
+  {
+   "id": 117,
+   "word": "scramble",
+   "pos": "동사",
+   "ko": "기어오르다, 허둥지둥 움직이다",
+   "category": "움직임"
+  },
+  {
+   "id": 118,
+   "word": "crawl",
+   "pos": "동사",
+   "ko": "기다",
+   "category": "움직임"
+  },
+  {
+   "id": 119,
+   "word": "swoop",
+   "pos": "동사",
+   "ko": "급강하하다",
+   "category": "움직임"
+  },
+  {
+   "id": 120,
+   "word": "soar",
+   "pos": "동사",
+   "ko": "높이 날아오르다",
+   "category": "움직임"
+  },
+  {
+   "id": 121,
+   "word": "hover",
+   "pos": "동사",
+   "ko": "공중에 떠 있다",
+   "category": "움직임"
+  },
+  {
+   "id": 122,
+   "word": "glide",
+   "pos": "동사",
+   "ko": "미끄러지듯 가다",
+   "category": "움직임"
+  },
+  {
+   "id": 123,
+   "word": "twist",
+   "pos": "동사",
+   "ko": "비틀다, 돌리다",
+   "category": "움직임"
+  },
+  {
+   "id": 124,
+   "word": "duck",
+   "pos": "동사",
+   "ko": "몸을 홱 숙이다",
+   "category": "움직임"
+  },
+  {
+   "id": 125,
+   "word": "dodge",
+   "pos": "동사",
+   "ko": "재빨리 피하다",
+   "category": "움직임"
+  },
+  {
+   "id": 126,
+   "word": "leap",
+   "pos": "동사",
+   "ko": "껑충 뛰다",
+   "category": "움직임"
+  },
+  {
+   "id": 127,
+   "word": "slip",
+   "pos": "동사",
+   "ko": "미끄러지다",
+   "category": "움직임"
+  },
+  {
+   "id": 128,
+   "word": "grab",
+   "pos": "동사",
+   "ko": "움켜잡다",
+   "category": "움직임"
+  },
+  {
+   "id": 129,
+   "word": "grip",
+   "pos": "동사",
+   "ko": "꽉 잡다",
+   "category": "움직임"
+  },
+  {
+   "id": 130,
+   "word": "clutch",
+   "pos": "동사",
+   "ko": "와락 붙잡다",
+   "category": "움직임"
+  },
+  {
+   "id": 131,
+   "word": "grasp",
+   "pos": "동사",
+   "ko": "붙잡다, 이해하다",
+   "category": "움직임"
+  },
+  {
+   "id": 132,
+   "word": "snatch",
+   "pos": "동사",
+   "ko": "낚아채다",
+   "category": "움직임"
+  },
+  {
+   "id": 133,
+   "word": "seize",
+   "pos": "동사",
+   "ko": "붙잡다",
+   "category": "움직임"
+  },
+  {
+   "id": 134,
+   "word": "shove",
+   "pos": "동사",
+   "ko": "떠밀다",
+   "category": "움직임"
+  },
+  {
+   "id": 135,
+   "word": "drag",
+   "pos": "동사",
+   "ko": "끌다",
+   "category": "움직임"
+  },
+  {
+   "id": 136,
+   "word": "hurl",
+   "pos": "동사",
+   "ko": "힘껏 던지다",
+   "category": "움직임"
+  },
+  {
+   "id": 137,
+   "word": "fling",
+   "pos": "동사",
+   "ko": "내던지다",
+   "category": "움직임"
+  },
+  {
+   "id": 138,
+   "word": "tap",
+   "pos": "동사",
+   "ko": "가볍게 두드리다",
+   "category": "움직임"
+  },
+  {
+   "id": 139,
+   "word": "knock",
+   "pos": "동사",
+   "ko": "두드리다, 노크하다",
+   "category": "움직임"
+  },
+  {
+   "id": 140,
+   "word": "pour",
+   "pos": "동사",
+   "ko": "붓다, 쏟아지다",
+   "category": "움직임"
+  },
+  {
+   "id": 141,
+   "word": "spill",
+   "pos": "동사",
+   "ko": "엎지르다",
+   "category": "움직임"
+  },
+  {
+   "id": 142,
+   "word": "scatter",
+   "pos": "동사",
+   "ko": "흩뿌리다",
+   "category": "움직임"
+  },
+  {
+   "id": 143,
+   "word": "wrap",
+   "pos": "동사",
+   "ko": "감싸다, 포장하다",
+   "category": "움직임"
+  },
+  {
+   "id": 144,
+   "word": "peculiar",
+   "pos": "형용사",
+   "ko": "이상한, 독특한",
+   "category": "묘사"
+  },
+  {
+   "id": 145,
+   "word": "bizarre",
+   "pos": "형용사",
+   "ko": "기괴한",
+   "category": "묘사"
+  },
+  {
+   "id": 146,
+   "word": "odd",
+   "pos": "형용사",
+   "ko": "이상한",
+   "category": "묘사"
+  },
+  {
+   "id": 147,
+   "word": "curious",
+   "pos": "형용사",
+   "ko": "호기심 많은, 신기한",
+   "category": "묘사"
+  },
+  {
+   "id": 148,
+   "word": "mysterious",
+   "pos": "형용사",
+   "ko": "신비로운",
+   "category": "묘사"
+  },
+  {
+   "id": 149,
+   "word": "ancient",
+   "pos": "형용사",
+   "ko": "고대의",
+   "category": "묘사"
+  },
+  {
+   "id": 150,
+   "word": "enormous",
+   "pos": "형용사",
+   "ko": "거대한",
+   "category": "묘사"
+  },
+  {
+   "id": 151,
+   "word": "tiny",
+   "pos": "형용사",
+   "ko": "아주 작은",
+   "category": "묘사"
+  },
+  {
+   "id": 152,
+   "word": "scrawny",
+   "pos": "형용사",
+   "ko": "바싹 마른",
+   "category": "묘사"
+  },
+  {
+   "id": 153,
+   "word": "skinny",
+   "pos": "형용사",
+   "ko": "깡마른",
+   "category": "묘사"
+  },
+  {
+   "id": 154,
+   "word": "beefy",
+   "pos": "형용사",
+   "ko": "살집이 좋은",
+   "category": "묘사"
+  },
+  {
+   "id": 155,
+   "word": "plump",
+   "pos": "형용사",
+   "ko": "통통한",
+   "category": "묘사"
+  },
+  {
+   "id": 156,
+   "word": "shabby",
+   "pos": "형용사",
+   "ko": "낡고 초라한",
+   "category": "묘사"
+  },
+  {
+   "id": 157,
+   "word": "grubby",
+   "pos": "형용사",
+   "ko": "꾀죄죄한",
+   "category": "묘사"
+  },
+  {
+   "id": 158,
+   "word": "dusty",
+   "pos": "형용사",
+   "ko": "먼지투성이의",
+   "category": "묘사"
+  },
+  {
+   "id": 159,
+   "word": "wizened",
+   "pos": "형용사",
+   "ko": "쭈글쭈글한",
+   "category": "묘사"
+  },
+  {
+   "id": 160,
+   "word": "pale",
+   "pos": "형용사",
+   "ko": "창백한",
+   "category": "묘사"
+  },
+  {
+   "id": 161,
+   "word": "shiny",
+   "pos": "형용사",
+   "ko": "반짝이는",
+   "category": "묘사"
+  },
+  {
+   "id": 162,
+   "word": "gleaming",
+   "pos": "형용사",
+   "ko": "번쩍이는",
+   "category": "묘사"
+  },
+  {
+   "id": 163,
+   "word": "glittering",
+   "pos": "형용사",
+   "ko": "반짝반짝 빛나는",
+   "category": "묘사"
+  },
+  {
+   "id": 164,
+   "word": "twinkling",
+   "pos": "형용사",
+   "ko": "깜박이며 빛나는",
+   "category": "묘사"
+  },
+  {
+   "id": 165,
+   "word": "gloomy",
+   "pos": "형용사",
+   "ko": "어두침침한, 우울한",
+   "category": "묘사"
+  },
+  {
+   "id": 166,
+   "word": "dim",
+   "pos": "형용사",
+   "ko": "어둑한",
+   "category": "묘사"
+  },
+  {
+   "id": 167,
+   "word": "damp",
+   "pos": "형용사",
+   "ko": "축축한",
+   "category": "묘사"
+  },
+  {
+   "id": 168,
+   "word": "chilly",
+   "pos": "형용사",
+   "ko": "쌀쌀한",
+   "category": "묘사"
+  },
+  {
+   "id": 169,
+   "word": "drafty",
+   "pos": "형용사",
+   "ko": "외풍이 심한",
+   "category": "묘사"
+  },
+  {
+   "id": 170,
+   "word": "cramped",
+   "pos": "형용사",
+   "ko": "비좁은",
+   "category": "묘사"
+  },
+  {
+   "id": 171,
+   "word": "spacious",
+   "pos": "형용사",
+   "ko": "널찍한",
+   "category": "묘사"
+  },
+  {
+   "id": 172,
+   "word": "crooked",
+   "pos": "형용사",
+   "ko": "구부러진, 삐뚤어진",
+   "category": "묘사"
+  },
+  {
+   "id": 173,
+   "word": "jagged",
+   "pos": "형용사",
+   "ko": "들쭉날쭉한",
+   "category": "묘사"
+  },
+  {
+   "id": 174,
+   "word": "hairy",
+   "pos": "형용사",
+   "ko": "털이 많은",
+   "category": "묘사"
+  },
+  {
+   "id": 175,
+   "word": "bushy",
+   "pos": "형용사",
+   "ko": "숱이 많은",
+   "category": "묘사"
+  },
+  {
+   "id": 176,
+   "word": "messy",
+   "pos": "형용사",
+   "ko": "지저분한, 헝클어진",
+   "category": "묘사"
+  },
+  {
+   "id": 177,
+   "word": "tidy",
+   "pos": "형용사",
+   "ko": "단정한",
+   "category": "묘사"
+  },
+  {
+   "id": 178,
+   "word": "heavy",
+   "pos": "형용사",
+   "ko": "무거운",
+   "category": "묘사"
+  },
+  {
+   "id": 179,
+   "word": "sturdy",
+   "pos": "형용사",
+   "ko": "튼튼한",
+   "category": "묘사"
+  },
+  {
+   "id": 180,
+   "word": "fragile",
+   "pos": "형용사",
+   "ko": "깨지기 쉬운",
+   "category": "묘사"
+  },
+  {
+   "id": 181,
+   "word": "smooth",
+   "pos": "형용사",
+   "ko": "매끄러운",
+   "category": "묘사"
+  },
+  {
+   "id": 182,
+   "word": "rough",
+   "pos": "형용사",
+   "ko": "거친",
+   "category": "묘사"
+  },
+  {
+   "id": 183,
+   "word": "sticky",
+   "pos": "형용사",
+   "ko": "끈적한",
+   "category": "묘사"
+  },
+  {
+   "id": 184,
+   "word": "slimy",
+   "pos": "형용사",
+   "ko": "끈적끈적 미끄러운",
+   "category": "묘사"
+  },
+  {
+   "id": 185,
+   "word": "foul",
+   "pos": "형용사",
+   "ko": "역겨운",
+   "category": "묘사"
+  },
+  {
+   "id": 186,
+   "word": "furious",
+   "pos": "형용사",
+   "ko": "몹시 화난",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 187,
+   "word": "terrified",
+   "pos": "형용사",
+   "ko": "겁에 질린",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 188,
+   "word": "bewildered",
+   "pos": "형용사",
+   "ko": "어리둥절한",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 189,
+   "word": "astonished",
+   "pos": "형용사",
+   "ko": "깜짝 놀란",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 190,
+   "word": "amazed",
+   "pos": "형용사",
+   "ko": "놀라워하는",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 191,
+   "word": "miserable",
+   "pos": "형용사",
+   "ko": "비참한",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 192,
+   "word": "smug",
+   "pos": "형용사",
+   "ko": "우쭐한",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 193,
+   "word": "spiteful",
+   "pos": "형용사",
+   "ko": "심술궂은",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 194,
+   "word": "jealous",
+   "pos": "형용사",
+   "ko": "질투하는",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 195,
+   "word": "nervous",
+   "pos": "형용사",
+   "ko": "긴장한",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 196,
+   "word": "anxious",
+   "pos": "형용사",
+   "ko": "불안한",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 197,
+   "word": "eager",
+   "pos": "형용사",
+   "ko": "간절히 바라는",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 198,
+   "word": "thrilled",
+   "pos": "형용사",
+   "ko": "아주 신이 난",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 199,
+   "word": "delighted",
+   "pos": "형용사",
+   "ko": "아주 기쁜",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 200,
+   "word": "relieved",
+   "pos": "형용사",
+   "ko": "안도한",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 201,
+   "word": "embarrassed",
+   "pos": "형용사",
+   "ko": "당황한, 창피한",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 202,
+   "word": "ashamed",
+   "pos": "형용사",
+   "ko": "부끄러운",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 203,
+   "word": "guilty",
+   "pos": "형용사",
+   "ko": "죄책감이 드는, 유죄의",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 204,
+   "word": "lonely",
+   "pos": "형용사",
+   "ko": "외로운",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 205,
+   "word": "grateful",
+   "pos": "형용사",
+   "ko": "감사하는",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 206,
+   "word": "suspicious",
+   "pos": "형용사",
+   "ko": "의심하는",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 207,
+   "word": "confident",
+   "pos": "형용사",
+   "ko": "자신 있는",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 208,
+   "word": "cunning",
+   "pos": "형용사",
+   "ko": "교활한, 영리한",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 209,
+   "word": "sly",
+   "pos": "형용사",
+   "ko": "음흉한",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 210,
+   "word": "clever",
+   "pos": "형용사",
+   "ko": "영리한",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 211,
+   "word": "brave",
+   "pos": "형용사",
+   "ko": "용감한",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 212,
+   "word": "loyal",
+   "pos": "형용사",
+   "ko": "충성스러운",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 213,
+   "word": "stubborn",
+   "pos": "형용사",
+   "ko": "고집 센",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 214,
+   "word": "arrogant",
+   "pos": "형용사",
+   "ko": "거만한",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 215,
+   "word": "rude",
+   "pos": "형용사",
+   "ko": "무례한",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 216,
+   "word": "cruel",
+   "pos": "형용사",
+   "ko": "잔인한",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 217,
+   "word": "wicked",
+   "pos": "형용사",
+   "ko": "사악한",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 218,
+   "word": "gentle",
+   "pos": "형용사",
+   "ko": "상냥한",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 219,
+   "word": "cheerful",
+   "pos": "형용사",
+   "ko": "쾌활한",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 220,
+   "word": "grumpy",
+   "pos": "형용사",
+   "ko": "심술 난",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 221,
+   "word": "cranky",
+   "pos": "형용사",
+   "ko": "짜증 잘 내는",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 222,
+   "word": "clumsy",
+   "pos": "형용사",
+   "ko": "서투른",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 223,
+   "word": "fierce",
+   "pos": "형용사",
+   "ko": "사나운",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 224,
+   "word": "timid",
+   "pos": "형용사",
+   "ko": "소심한",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 225,
+   "word": "reckless",
+   "pos": "형용사",
+   "ko": "무모한",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 226,
+   "word": "desperate",
+   "pos": "형용사",
+   "ko": "절박한",
+   "category": "감정과 성격"
+  },
+  {
+   "id": 227,
+   "word": "forbidden",
+   "pos": "형용사",
+   "ko": "금지된",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 228,
+   "word": "hidden",
+   "pos": "형용사",
+   "ko": "숨겨진",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 229,
+   "word": "invisible",
+   "pos": "형용사",
+   "ko": "보이지 않는",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 230,
+   "word": "dangerous",
+   "pos": "형용사",
+   "ko": "위험한",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 231,
+   "word": "ordinary",
+   "pos": "형용사",
+   "ko": "평범한",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 232,
+   "word": "normal",
+   "pos": "형용사",
+   "ko": "정상적인",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 233,
+   "word": "famous",
+   "pos": "형용사",
+   "ko": "유명한",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 234,
+   "word": "remarkable",
+   "pos": "형용사",
+   "ko": "놀랄 만한",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 235,
+   "word": "extraordinary",
+   "pos": "형용사",
+   "ko": "비범한",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 236,
+   "word": "sudden",
+   "pos": "형용사",
+   "ko": "갑작스러운",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 237,
+   "word": "immediately",
+   "pos": "부사",
+   "ko": "즉시",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 238,
+   "word": "suddenly",
+   "pos": "부사",
+   "ko": "갑자기",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 239,
+   "word": "nearly",
+   "pos": "부사",
+   "ko": "거의",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 240,
+   "word": "barely",
+   "pos": "부사",
+   "ko": "간신히, 거의 ~않는",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 241,
+   "word": "hardly",
+   "pos": "부사",
+   "ko": "거의 ~않는",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 242,
+   "word": "rarely",
+   "pos": "부사",
+   "ko": "드물게",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 243,
+   "word": "furiously",
+   "pos": "부사",
+   "ko": "맹렬히, 몹시 화가 나서",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 244,
+   "word": "nervously",
+   "pos": "부사",
+   "ko": "초조하게",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 245,
+   "word": "quietly",
+   "pos": "부사",
+   "ko": "조용히",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 246,
+   "word": "silently",
+   "pos": "부사",
+   "ko": "소리 없이",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 247,
+   "word": "carefully",
+   "pos": "부사",
+   "ko": "조심스럽게",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 248,
+   "word": "mystery",
+   "pos": "명사",
+   "ko": "수수께끼, 미스터리",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 249,
+   "word": "secret",
+   "pos": "명사",
+   "ko": "비밀",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 250,
+   "word": "rumor",
+   "pos": "명사",
+   "ko": "소문",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 251,
+   "word": "legend",
+   "pos": "명사",
+   "ko": "전설",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 252,
+   "word": "fate",
+   "pos": "명사",
+   "ko": "운명",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 253,
+   "word": "destiny",
+   "pos": "명사",
+   "ko": "운명, 숙명",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 254,
+   "word": "courage",
+   "pos": "명사",
+   "ko": "용기",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 255,
+   "word": "loyalty",
+   "pos": "명사",
+   "ko": "충성",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 256,
+   "word": "bravery",
+   "pos": "명사",
+   "ko": "용감함",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 257,
+   "word": "ambition",
+   "pos": "명사",
+   "ko": "야망",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 258,
+   "word": "cunning",
+   "pos": "명사",
+   "ko": "교활함",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 259,
+   "word": "punishment",
+   "pos": "명사",
+   "ko": "벌",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 260,
+   "word": "detention",
+   "pos": "명사",
+   "ko": "벌로 남게 하기",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 261,
+   "word": "trouble",
+   "pos": "명사",
+   "ko": "곤란, 문제",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 262,
+   "word": "accident",
+   "pos": "명사",
+   "ko": "사고",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 263,
+   "word": "mistake",
+   "pos": "명사",
+   "ko": "실수",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 264,
+   "word": "temper",
+   "pos": "명사",
+   "ko": "성질, 화",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 265,
+   "word": "guilt",
+   "pos": "명사",
+   "ko": "죄책감",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 266,
+   "word": "envy",
+   "pos": "명사",
+   "ko": "부러움, 질투",
+   "category": "상황과 개념"
+  },
+  {
+   "id": 267,
+   "word": "orphan",
+   "pos": "명사",
+   "ko": "고아",
+   "category": "사람과 신분"
+  },
+  {
+   "id": 268,
+   "word": "guardian",
+   "pos": "명사",
+   "ko": "보호자",
+   "category": "사람과 신분"
+  },
+  {
+   "id": 269,
+   "word": "relative",
+   "pos": "명사",
+   "ko": "친척",
+   "category": "사람과 신분"
+  },
+  {
+   "id": 270,
+   "word": "neighbor",
+   "pos": "명사",
+   "ko": "이웃",
+   "category": "사람과 신분"
+  },
+  {
+   "id": 271,
+   "word": "stranger",
+   "pos": "명사",
+   "ko": "낯선 사람",
+   "category": "사람과 신분"
+  },
+  {
+   "id": 272,
+   "word": "headmaster",
+   "pos": "명사",
+   "ko": "교장",
+   "category": "사람과 신분"
+  },
+  {
+   "id": 273,
+   "word": "professor",
+   "pos": "명사",
+   "ko": "교수, 선생님",
+   "category": "사람과 신분"
+  },
+  {
+   "id": 274,
+   "word": "caretaker",
+   "pos": "명사",
+   "ko": "관리인",
+   "category": "사람과 신분"
+  },
+  {
+   "id": 275,
+   "word": "ghost",
+   "pos": "명사",
+   "ko": "유령",
+   "category": "사람과 신분"
+  },
+  {
+   "id": 276,
+   "word": "giant",
+   "pos": "명사",
+   "ko": "거인",
+   "category": "사람과 신분"
+  },
+  {
+   "id": 277,
+   "word": "thief",
+   "pos": "명사",
+   "ko": "도둑",
+   "category": "사람과 신분"
+  },
+  {
+   "id": 278,
+   "word": "villain",
+   "pos": "명사",
+   "ko": "악당",
+   "category": "사람과 신분"
+  },
+  {
+   "id": 279,
+   "word": "rival",
+   "pos": "명사",
+   "ko": "라이벌",
+   "category": "사람과 신분"
+  },
+  {
+   "id": 280,
+   "word": "champion",
+   "pos": "명사",
+   "ko": "챔피언",
+   "category": "사람과 신분"
+  },
+  {
+   "id": 281,
+   "word": "hero",
+   "pos": "명사",
+   "ko": "영웅",
+   "category": "사람과 신분"
+  },
+  {
+   "id": 282,
+   "word": "corridor",
+   "pos": "명사",
+   "ko": "복도",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 283,
+   "word": "staircase",
+   "pos": "명사",
+   "ko": "계단",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 284,
+   "word": "passage",
+   "pos": "명사",
+   "ko": "통로, 구절",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 285,
+   "word": "chamber",
+   "pos": "명사",
+   "ko": "방, 실",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 286,
+   "word": "cellar",
+   "pos": "명사",
+   "ko": "지하 저장실",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 287,
+   "word": "attic",
+   "pos": "명사",
+   "ko": "다락방",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 288,
+   "word": "tower",
+   "pos": "명사",
+   "ko": "탑",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 289,
+   "word": "platform",
+   "pos": "명사",
+   "ko": "승강장",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 290,
+   "word": "compartment",
+   "pos": "명사",
+   "ko": "(기차의) 객실 칸",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 291,
+   "word": "dormitory",
+   "pos": "명사",
+   "ko": "기숙사 방",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 292,
+   "word": "common room",
+   "pos": "명사",
+   "ko": "휴게실, 공용 휴게 공간",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 293,
+   "word": "hall",
+   "pos": "명사",
+   "ko": "큰 방, 강당",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 294,
+   "word": "fireplace",
+   "pos": "명사",
+   "ko": "벽난로",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 295,
+   "word": "chimney",
+   "pos": "명사",
+   "ko": "굴뚝",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 296,
+   "word": "doorway",
+   "pos": "명사",
+   "ko": "출입구",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 297,
+   "word": "hut",
+   "pos": "명사",
+   "ko": "오두막",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 298,
+   "word": "cottage",
+   "pos": "명사",
+   "ko": "작은 시골집",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 299,
+   "word": "alley",
+   "pos": "명사",
+   "ko": "골목",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 300,
+   "word": "vault",
+   "pos": "명사",
+   "ko": "금고실, 지하 보관실",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 301,
+   "word": "trunk",
+   "pos": "명사",
+   "ko": "큰 여행용 가방, 나무 줄기",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 302,
+   "word": "parchment",
+   "pos": "명사",
+   "ko": "양피지",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 303,
+   "word": "quill",
+   "pos": "명사",
+   "ko": "깃펜",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 304,
+   "word": "envelope",
+   "pos": "명사",
+   "ko": "봉투",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 305,
+   "word": "parcel",
+   "pos": "명사",
+   "ko": "소포",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 306,
+   "word": "scar",
+   "pos": "명사",
+   "ko": "흉터",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 307,
+   "word": "lightning",
+   "pos": "명사",
+   "ko": "번개",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 308,
+   "word": "mirror",
+   "pos": "명사",
+   "ko": "거울",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 309,
+   "word": "portrait",
+   "pos": "명사",
+   "ko": "초상화",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 310,
+   "word": "statue",
+   "pos": "명사",
+   "ko": "조각상",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 311,
+   "word": "armor",
+   "pos": "명사",
+   "ko": "갑옷",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 312,
+   "word": "chess",
+   "pos": "명사",
+   "ko": "체스",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 313,
+   "word": "key",
+   "pos": "명사",
+   "ko": "열쇠",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 314,
+   "word": "chain",
+   "pos": "명사",
+   "ko": "사슬",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 315,
+   "word": "rope",
+   "pos": "명사",
+   "ko": "밧줄",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 316,
+   "word": "lantern",
+   "pos": "명사",
+   "ko": "등불",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 317,
+   "word": "candle",
+   "pos": "명사",
+   "ko": "양초",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 318,
+   "word": "feast",
+   "pos": "명사",
+   "ko": "잔치",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 319,
+   "word": "cobweb",
+   "pos": "명사",
+   "ko": "거미줄",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 320,
+   "word": "whisker",
+   "pos": "명사",
+   "ko": "(동물의) 수염",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 321,
+   "word": "tabby",
+   "pos": "명사",
+   "ko": "줄무늬 고양이",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 322,
+   "word": "toad",
+   "pos": "명사",
+   "ko": "두꺼비",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 323,
+   "word": "owl",
+   "pos": "명사",
+   "ko": "올빼미",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 324,
+   "word": "raven",
+   "pos": "명사",
+   "ko": "까마귀",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 325,
+   "word": "serpent",
+   "pos": "명사",
+   "ko": "큰 뱀",
+   "category": "장소와 사물"
+  },
+  {
+   "id": 326,
+   "word": "inherit",
+   "pos": "동사",
+   "ko": "물려받다",
+   "category": "행동과 사건"
+  },
+  {
+   "id": 327,
+   "word": "deliver",
+   "pos": "동사",
+   "ko": "배달하다",
+   "category": "행동과 사건"
+  },
+  {
+   "id": 328,
+   "word": "discover",
+   "pos": "동사",
+   "ko": "발견하다",
+   "category": "행동과 사건"
+  },
+  {
+   "id": 329,
+   "word": "explore",
+   "pos": "동사",
+   "ko": "탐험하다",
+   "category": "행동과 사건"
+  },
+  {
+   "id": 330,
+   "word": "investigate",
+   "pos": "동사",
+   "ko": "조사하다",
+   "category": "행동과 사건"
+  },
+  {
+   "id": 331,
+   "word": "suspect",
+   "pos": "동사",
+   "ko": "의심하다",
+   "category": "행동과 사건"
+  },
+  {
+   "id": 332,
+   "word": "admit",
+   "pos": "동사",
+   "ko": "인정하다",
+   "category": "행동과 사건"
+  },
+  {
+   "id": 333,
+   "word": "confess",
+   "pos": "동사",
+   "ko": "고백하다",
+   "category": "행동과 사건"
+  },
+  {
+   "id": 334,
+   "word": "deny",
+   "pos": "동사",
+   "ko": "부인하다",
+   "category": "행동과 사건"
+  },
+  {
+   "id": 335,
+   "word": "pretend",
+   "pos": "동사",
+   "ko": "~인 척하다",
+   "category": "행동과 사건"
+  },
+  {
+   "id": 336,
+   "word": "disguise",
+   "pos": "동사",
+   "ko": "변장시키다",
+   "category": "행동과 사건"
+  },
+  {
+   "id": 337,
+   "word": "escape",
+   "pos": "동사",
+   "ko": "탈출하다",
+   "category": "행동과 사건"
+  },
+  {
+   "id": 338,
+   "word": "rescue",
+   "pos": "동사",
+   "ko": "구조하다",
+   "category": "행동과 사건"
+  },
+  {
+   "id": 339,
+   "word": "defeat",
+   "pos": "동사",
+   "ko": "물리치다",
+   "category": "행동과 사건"
+  },
+  {
+   "id": 340,
+   "word": "defend",
+   "pos": "동사",
+   "ko": "방어하다",
+   "category": "행동과 사건"
+  },
+  {
+   "id": 341,
+   "word": "attack",
+   "pos": "동사",
+   "ko": "공격하다",
+   "category": "행동과 사건"
+  },
+  {
+   "id": 342,
+   "word": "threaten",
+   "pos": "동사",
+   "ko": "위협하다",
+   "category": "행동과 사건"
+  },
+  {
+   "id": 343,
+   "word": "protect",
+   "pos": "동사",
+   "ko": "보호하다",
+   "category": "행동과 사건"
+  },
+  {
+   "id": 344,
+   "word": "betray",
+   "pos": "동사",
+   "ko": "배신하다",
+   "category": "행동과 사건"
+  },
+  {
+   "id": 345,
+   "word": "trick",
+   "pos": "동사",
+   "ko": "속이다",
+   "category": "행동과 사건"
+  },
+  {
+   "id": 346,
+   "word": "steal",
+   "pos": "동사",
+   "ko": "훔치다",
+   "category": "행동과 사건"
+  },
+  {
+   "id": 347,
+   "word": "guard",
+   "pos": "동사",
+   "ko": "지키다",
+   "category": "행동과 사건"
+  },
+  {
+   "id": 348,
+   "word": "sort",
+   "pos": "동사",
+   "ko": "분류하다",
+   "category": "행동과 사건"
+  },
+  {
+   "id": 349,
+   "word": "belong",
+   "pos": "동사",
+   "ko": "속하다",
+   "category": "행동과 사건"
+  },
+  {
+   "id": 350,
+   "word": "deserve",
+   "pos": "동사",
+   "ko": "~할 자격이 있다",
+   "category": "행동과 사건"
+  },
+  {
+   "id": 351,
+   "word": "miss",
+   "pos": "동사",
+   "ko": "놓치다, 그리워하다",
+   "category": "행동과 사건"
+  }
+ ]
+}
