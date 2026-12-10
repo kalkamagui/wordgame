@@ -1,0 +1,4806 @@
+{
+ "source": "초등 권장 800단어 예문 (직접 작성, 원문 미인용)",
+ "count": 800,
+ "words": [
+  {
+   "id": 1,
+   "word": "a",
+   "exampleEn": "I have a red ball.",
+   "exampleKo": "나는 빨간 공이 하나 있어요."
+  },
+  {
+   "id": 2,
+   "word": "about",
+   "exampleEn": "This book is about a brave fox.",
+   "exampleKo": "이 책은 용감한 여우에 대한 이야기예요."
+  },
+  {
+   "id": 3,
+   "word": "above",
+   "exampleEn": "The bird is flying above the tree.",
+   "exampleKo": "새가 나무 위를 날고 있어요."
+  },
+  {
+   "id": 4,
+   "word": "across",
+   "exampleEn": "We walked across the bridge.",
+   "exampleKo": "우리는 다리를 걸어서 건넜어요."
+  },
+  {
+   "id": 5,
+   "word": "act",
+   "exampleEn": "Let's act like animals.",
+   "exampleKo": "동물처럼 행동해 보자."
+  },
+  {
+   "id": 6,
+   "word": "add",
+   "exampleEn": "Please add some sugar to the milk.",
+   "exampleKo": "우유에 설탕을 조금 넣어 주세요."
+  },
+  {
+   "id": 7,
+   "word": "address",
+   "exampleEn": "Write your address on the card.",
+   "exampleKo": "카드에 네 주소를 써 줘."
+  },
+  {
+   "id": 8,
+   "word": "adult",
+   "exampleEn": "An adult must go with the children.",
+   "exampleKo": "어른이 아이들과 함께 가야 해요."
+  },
+  {
+   "id": 9,
+   "word": "afraid",
+   "exampleEn": "I am afraid of the dark.",
+   "exampleKo": "나는 어둠이 무서워요."
+  },
+  {
+   "id": 10,
+   "word": "after",
+   "exampleEn": "We play after school.",
+   "exampleKo": "우리는 방과 후에 놀아요."
+  },
+  {
+   "id": 11,
+   "word": "afternoon",
+   "exampleEn": "I read books in the afternoon.",
+   "exampleKo": "나는 오후에 책을 읽어요."
+  },
+  {
+   "id": 12,
+   "word": "again",
+   "exampleEn": "Can you say it again?",
+   "exampleKo": "다시 한 번 말해 줄래?"
+  },
+  {
+   "id": 13,
+   "word": "against",
+   "exampleEn": "The ladder is against the wall.",
+   "exampleKo": "사다리가 벽에 기대어 있어요."
+  },
+  {
+   "id": 14,
+   "word": "age",
+   "exampleEn": "What is your age?",
+   "exampleKo": "네 나이는 몇 살이니?"
+  },
+  {
+   "id": 15,
+   "word": "ago",
+   "exampleEn": "I met him two days ago.",
+   "exampleKo": "나는 이틀 전에 그를 만났어요."
+  },
+  {
+   "id": 16,
+   "word": "agree",
+   "exampleEn": "I agree with you.",
+   "exampleKo": "나는 네 생각에 동의해."
+  },
+  {
+   "id": 17,
+   "word": "ahead",
+   "exampleEn": "The park is straight ahead.",
+   "exampleKo": "공원은 바로 앞에 있어요."
+  },
+  {
+   "id": 18,
+   "word": "air",
+   "exampleEn": "Fresh air is good for you.",
+   "exampleKo": "맑은 공기는 몸에 좋아요."
+  },
+  {
+   "id": 19,
+   "word": "airplane",
+   "exampleEn": "The airplane is very fast.",
+   "exampleKo": "비행기는 아주 빨라요."
+  },
+  {
+   "id": 20,
+   "word": "album",
+   "exampleEn": "I put the photos in an album.",
+   "exampleKo": "나는 사진을 앨범에 넣었어요."
+  },
+  {
+   "id": 21,
+   "word": "all",
+   "exampleEn": "All the children are happy.",
+   "exampleKo": "아이들이 모두 행복해요."
+  },
+  {
+   "id": 22,
+   "word": "almost",
+   "exampleEn": "It is almost time for lunch.",
+   "exampleKo": "거의 점심시간이에요."
+  },
+  {
+   "id": 23,
+   "word": "alone",
+   "exampleEn": "She plays alone in the garden.",
+   "exampleKo": "그녀는 정원에서 혼자 놀아요."
+  },
+  {
+   "id": 24,
+   "word": "along",
+   "exampleEn": "We walked along the river.",
+   "exampleKo": "우리는 강을 따라 걸었어요."
+  },
+  {
+   "id": 25,
+   "word": "already",
+   "exampleEn": "I already did my homework.",
+   "exampleKo": "나는 벌써 숙제를 했어요."
+  },
+  {
+   "id": 26,
+   "word": "alright",
+   "exampleEn": "Are you alright?",
+   "exampleKo": "너 괜찮니?"
+  },
+  {
+   "id": 27,
+   "word": "also",
+   "exampleEn": "I like pizza and I also like pasta.",
+   "exampleKo": "나는 피자를 좋아하고 파스타도 좋아해요."
+  },
+  {
+   "id": 28,
+   "word": "always",
+   "exampleEn": "He always brushes his teeth.",
+   "exampleKo": "그는 항상 이를 닦아요."
+  },
+  {
+   "id": 29,
+   "word": "and",
+   "exampleEn": "I have a cat and a dog.",
+   "exampleKo": "나는 고양이와 개가 있어요."
+  },
+  {
+   "id": 30,
+   "word": "animal",
+   "exampleEn": "A tiger is a big animal.",
+   "exampleKo": "호랑이는 큰 동물이에요."
+  },
+  {
+   "id": 31,
+   "word": "another",
+   "exampleEn": "Can I have another cookie?",
+   "exampleKo": "쿠키 하나 더 먹어도 돼요?"
+  },
+  {
+   "id": 32,
+   "word": "answer",
+   "exampleEn": "Please answer the question.",
+   "exampleKo": "질문에 대답해 주세요."
+  },
+  {
+   "id": 33,
+   "word": "any",
+   "exampleEn": "Do you have any pets?",
+   "exampleKo": "너는 반려동물이 있니?"
+  },
+  {
+   "id": 34,
+   "word": "apartment",
+   "exampleEn": "We live in an apartment.",
+   "exampleKo": "우리는 아파트에 살아요."
+  },
+  {
+   "id": 35,
+   "word": "apple",
+   "exampleEn": "I eat an apple every day.",
+   "exampleKo": "나는 매일 사과를 먹어요."
+  },
+  {
+   "id": 36,
+   "word": "area",
+   "exampleEn": "This area is very quiet.",
+   "exampleKo": "이 지역은 아주 조용해요."
+  },
+  {
+   "id": 37,
+   "word": "arm",
+   "exampleEn": "He broke his arm.",
+   "exampleKo": "그는 팔이 부러졌어요."
+  },
+  {
+   "id": 38,
+   "word": "around",
+   "exampleEn": "The kids ran around the tree.",
+   "exampleKo": "아이들이 나무 주위를 뛰어다녔어요."
+  },
+  {
+   "id": 39,
+   "word": "arrive",
+   "exampleEn": "The train will arrive soon.",
+   "exampleKo": "기차가 곧 도착할 거예요."
+  },
+  {
+   "id": 40,
+   "word": "art",
+   "exampleEn": "I like art class.",
+   "exampleKo": "나는 미술 시간이 좋아요."
+  },
+  {
+   "id": 41,
+   "word": "as",
+   "exampleEn": "She is as tall as her brother.",
+   "exampleKo": "그녀는 오빠만큼 키가 커요."
+  },
+  {
+   "id": 42,
+   "word": "ask",
+   "exampleEn": "Please ask the teacher.",
+   "exampleKo": "선생님께 여쭤보세요."
+  },
+  {
+   "id": 43,
+   "word": "at",
+   "exampleEn": "Meet me at the gate.",
+   "exampleKo": "문 앞에서 만나자."
+  },
+  {
+   "id": 44,
+   "word": "aunt",
+   "exampleEn": "My aunt lives in Busan.",
+   "exampleKo": "우리 이모는 부산에 살아요."
+  },
+  {
+   "id": 45,
+   "word": "autumn",
+   "exampleEn": "Leaves fall in autumn.",
+   "exampleKo": "가을에는 나뭇잎이 떨어져요."
+  },
+  {
+   "id": 46,
+   "word": "away",
+   "exampleEn": "The bird flew away.",
+   "exampleKo": "새가 날아갔어요."
+  },
+  {
+   "id": 47,
+   "word": "baby",
+   "exampleEn": "The baby is sleeping.",
+   "exampleKo": "아기가 자고 있어요."
+  },
+  {
+   "id": 48,
+   "word": "back",
+   "exampleEn": "Put the bag on your back.",
+   "exampleKo": "가방을 등에 메세요."
+  },
+  {
+   "id": 49,
+   "word": "bad",
+   "exampleEn": "The milk smells bad.",
+   "exampleKo": "우유에서 안 좋은 냄새가 나요."
+  },
+  {
+   "id": 50,
+   "word": "badminton",
+   "exampleEn": "We play badminton in the park.",
+   "exampleKo": "우리는 공원에서 배드민턴을 쳐요."
+  },
+  {
+   "id": 51,
+   "word": "bag",
+   "exampleEn": "My bag is heavy.",
+   "exampleKo": "내 가방은 무거워요."
+  },
+  {
+   "id": 52,
+   "word": "bake",
+   "exampleEn": "Mom will bake a cake.",
+   "exampleKo": "엄마가 케이크를 구우실 거예요."
+  },
+  {
+   "id": 53,
+   "word": "ball",
+   "exampleEn": "Throw the ball to me.",
+   "exampleKo": "나한테 공을 던져 줘."
+  },
+  {
+   "id": 54,
+   "word": "banana",
+   "exampleEn": "Monkeys love bananas.",
+   "exampleKo": "원숭이는 바나나를 좋아해요."
+  },
+  {
+   "id": 55,
+   "word": "bank",
+   "exampleEn": "The bank is next to the school.",
+   "exampleKo": "은행은 학교 옆에 있어요."
+  },
+  {
+   "id": 56,
+   "word": "base",
+   "exampleEn": "The tower has a strong base.",
+   "exampleKo": "그 탑은 튼튼한 기초를 가졌어요."
+  },
+  {
+   "id": 57,
+   "word": "baseball",
+   "exampleEn": "He plays baseball every Sunday.",
+   "exampleKo": "그는 매주 일요일에 야구를 해요."
+  },
+  {
+   "id": 58,
+   "word": "basket",
+   "exampleEn": "The basket is full of apples.",
+   "exampleKo": "바구니가 사과로 가득 찼어요."
+  },
+  {
+   "id": 59,
+   "word": "basketball",
+   "exampleEn": "I am good at basketball.",
+   "exampleKo": "나는 농구를 잘해요."
+  },
+  {
+   "id": 60,
+   "word": "bat",
+   "exampleEn": "He hit the ball with a bat.",
+   "exampleKo": "그는 방망이로 공을 쳤어요."
+  },
+  {
+   "id": 61,
+   "word": "bath",
+   "exampleEn": "I take a bath at night.",
+   "exampleKo": "나는 밤에 목욕을 해요."
+  },
+  {
+   "id": 62,
+   "word": "be",
+   "exampleEn": "I want to be a doctor.",
+   "exampleKo": "나는 의사가 되고 싶어요."
+  },
+  {
+   "id": 63,
+   "word": "beach",
+   "exampleEn": "We played on the beach.",
+   "exampleKo": "우리는 해변에서 놀았어요."
+  },
+  {
+   "id": 64,
+   "word": "bear",
+   "exampleEn": "A bear lives in the forest.",
+   "exampleKo": "곰은 숲에 살아요."
+  },
+  {
+   "id": 65,
+   "word": "beauty",
+   "exampleEn": "The beauty of the flower made me smile.",
+   "exampleKo": "꽃의 아름다움에 미소가 지어졌어요."
+  },
+  {
+   "id": 66,
+   "word": "because",
+   "exampleEn": "I am happy because it is my birthday.",
+   "exampleKo": "내 생일이라서 행복해요."
+  },
+  {
+   "id": 67,
+   "word": "become",
+   "exampleEn": "Tadpoles become frogs.",
+   "exampleKo": "올챙이는 개구리가 돼요."
+  },
+  {
+   "id": 68,
+   "word": "bed",
+   "exampleEn": "I go to bed at nine.",
+   "exampleKo": "나는 아홉 시에 잠자리에 들어요."
+  },
+  {
+   "id": 69,
+   "word": "bee",
+   "exampleEn": "A bee is on the flower.",
+   "exampleKo": "벌 한 마리가 꽃 위에 있어요."
+  },
+  {
+   "id": 70,
+   "word": "beef",
+   "exampleEn": "We had beef for dinner.",
+   "exampleKo": "우리는 저녁으로 소고기를 먹었어요."
+  },
+  {
+   "id": 71,
+   "word": "before",
+   "exampleEn": "Wash your hands before lunch.",
+   "exampleKo": "점심 먹기 전에 손을 씻어라."
+  },
+  {
+   "id": 72,
+   "word": "begin",
+   "exampleEn": "The class will begin at nine.",
+   "exampleKo": "수업은 아홉 시에 시작해요."
+  },
+  {
+   "id": 73,
+   "word": "behind",
+   "exampleEn": "The cat is behind the door.",
+   "exampleKo": "고양이가 문 뒤에 있어요."
+  },
+  {
+   "id": 74,
+   "word": "believe",
+   "exampleEn": "I believe you.",
+   "exampleKo": "나는 너를 믿어."
+  },
+  {
+   "id": 75,
+   "word": "bell",
+   "exampleEn": "The bell rang loudly.",
+   "exampleKo": "종이 크게 울렸어요."
+  },
+  {
+   "id": 76,
+   "word": "below",
+   "exampleEn": "The fish swim below the boat.",
+   "exampleKo": "물고기들이 배 아래에서 헤엄쳐요."
+  },
+  {
+   "id": 77,
+   "word": "belt",
+   "exampleEn": "He wears a black belt.",
+   "exampleKo": "그는 검은 허리띠를 매고 있어요."
+  },
+  {
+   "id": 78,
+   "word": "beside",
+   "exampleEn": "Sit beside me.",
+   "exampleKo": "내 옆에 앉아."
+  },
+  {
+   "id": 79,
+   "word": "between",
+   "exampleEn": "The park is between the school and the shop.",
+   "exampleKo": "공원은 학교와 가게 사이에 있어요."
+  },
+  {
+   "id": 80,
+   "word": "big",
+   "exampleEn": "An elephant is big.",
+   "exampleKo": "코끼리는 커요."
+  },
+  {
+   "id": 81,
+   "word": "bike",
+   "exampleEn": "I ride my bike to school.",
+   "exampleKo": "나는 자전거를 타고 학교에 가요."
+  },
+  {
+   "id": 82,
+   "word": "bill",
+   "exampleEn": "Can we have the bill, please?",
+   "exampleKo": "계산서 좀 주세요."
+  },
+  {
+   "id": 83,
+   "word": "bird",
+   "exampleEn": "A bird sings in the tree.",
+   "exampleKo": "새가 나무에서 노래해요."
+  },
+  {
+   "id": 84,
+   "word": "birth",
+   "exampleEn": "The birth of the baby made everyone happy.",
+   "exampleKo": "아기의 탄생에 모두가 기뻐했어요."
+  },
+  {
+   "id": 85,
+   "word": "biscuit",
+   "exampleEn": "I ate a biscuit with milk.",
+   "exampleKo": "나는 우유와 함께 비스킷을 먹었어요."
+  },
+  {
+   "id": 86,
+   "word": "black",
+   "exampleEn": "The cat is black.",
+   "exampleKo": "고양이는 검은색이에요."
+  },
+  {
+   "id": 87,
+   "word": "blood",
+   "exampleEn": "Blood is red.",
+   "exampleKo": "피는 빨간색이에요."
+  },
+  {
+   "id": 88,
+   "word": "blue",
+   "exampleEn": "The sky is blue.",
+   "exampleKo": "하늘은 파란색이에요."
+  },
+  {
+   "id": 89,
+   "word": "board",
+   "exampleEn": "The teacher writes on the board.",
+   "exampleKo": "선생님이 칠판에 글씨를 쓰세요."
+  },
+  {
+   "id": 90,
+   "word": "boat",
+   "exampleEn": "We went fishing in a boat.",
+   "exampleKo": "우리는 보트를 타고 낚시하러 갔어요."
+  },
+  {
+   "id": 91,
+   "word": "body",
+   "exampleEn": "Exercise is good for your body.",
+   "exampleKo": "운동은 몸에 좋아요."
+  },
+  {
+   "id": 92,
+   "word": "bone",
+   "exampleEn": "The dog has a bone.",
+   "exampleKo": "개가 뼈다귀를 물고 있어요."
+  },
+  {
+   "id": 93,
+   "word": "book",
+   "exampleEn": "I read a book every night.",
+   "exampleKo": "나는 매일 밤 책을 읽어요."
+  },
+  {
+   "id": 94,
+   "word": "borrow",
+   "exampleEn": "Can I borrow your pencil?",
+   "exampleKo": "네 연필 좀 빌려도 될까?"
+  },
+  {
+   "id": 95,
+   "word": "both",
+   "exampleEn": "Both of my parents are teachers.",
+   "exampleKo": "우리 부모님은 두 분 다 선생님이에요."
+  },
+  {
+   "id": 96,
+   "word": "bottle",
+   "exampleEn": "She drinks water from a bottle.",
+   "exampleKo": "그녀는 병에 든 물을 마셔요."
+  },
+  {
+   "id": 97,
+   "word": "bottom",
+   "exampleEn": "The key is at the bottom of the bag.",
+   "exampleKo": "열쇠는 가방 맨 아래에 있어요."
+  },
+  {
+   "id": 98,
+   "word": "box",
+   "exampleEn": "The toys are in the box.",
+   "exampleKo": "장난감이 상자 안에 있어요."
+  },
+  {
+   "id": 99,
+   "word": "boy",
+   "exampleEn": "The boy is kicking a ball.",
+   "exampleKo": "그 소년은 공을 차고 있어요."
+  },
+  {
+   "id": 100,
+   "word": "brave",
+   "exampleEn": "The brave boy saved the cat.",
+   "exampleKo": "용감한 소년이 고양이를 구했어요."
+  },
+  {
+   "id": 101,
+   "word": "bread",
+   "exampleEn": "I eat bread for breakfast.",
+   "exampleKo": "나는 아침으로 빵을 먹어요."
+  },
+  {
+   "id": 102,
+   "word": "break",
+   "exampleEn": "Don't break the glass.",
+   "exampleKo": "유리잔을 깨지 마."
+  },
+  {
+   "id": 103,
+   "word": "breakfast",
+   "exampleEn": "We have breakfast at seven.",
+   "exampleKo": "우리는 일곱 시에 아침을 먹어요."
+  },
+  {
+   "id": 104,
+   "word": "bridge",
+   "exampleEn": "The bridge is very long.",
+   "exampleKo": "그 다리는 아주 길어요."
+  },
+  {
+   "id": 105,
+   "word": "bright",
+   "exampleEn": "The moon is bright tonight.",
+   "exampleKo": "오늘 밤 달이 밝아요."
+  },
+  {
+   "id": 106,
+   "word": "bring",
+   "exampleEn": "Please bring your book tomorrow.",
+   "exampleKo": "내일 책을 가져오세요."
+  },
+  {
+   "id": 107,
+   "word": "brother",
+   "exampleEn": "My brother is five years old.",
+   "exampleKo": "내 남동생은 다섯 살이에요."
+  },
+  {
+   "id": 108,
+   "word": "brown",
+   "exampleEn": "The bear is brown.",
+   "exampleKo": "그 곰은 갈색이에요."
+  },
+  {
+   "id": 109,
+   "word": "brush",
+   "exampleEn": "I brush my hair every morning.",
+   "exampleKo": "나는 매일 아침 머리를 빗어요."
+  },
+  {
+   "id": 110,
+   "word": "build",
+   "exampleEn": "Birds build nests in trees.",
+   "exampleKo": "새들은 나무에 둥지를 지어요."
+  },
+  {
+   "id": 111,
+   "word": "burn",
+   "exampleEn": "Paper burns easily.",
+   "exampleKo": "종이는 쉽게 타요."
+  },
+  {
+   "id": 112,
+   "word": "bus",
+   "exampleEn": "I take the bus to school.",
+   "exampleKo": "나는 버스를 타고 학교에 가요."
+  },
+  {
+   "id": 113,
+   "word": "business",
+   "exampleEn": "My uncle has a small business.",
+   "exampleKo": "우리 삼촌은 작은 사업을 해요."
+  },
+  {
+   "id": 114,
+   "word": "busy",
+   "exampleEn": "Dad is busy today.",
+   "exampleKo": "아빠는 오늘 바빠요."
+  },
+  {
+   "id": 115,
+   "word": "but",
+   "exampleEn": "I like soup, but I don't like carrots.",
+   "exampleKo": "나는 수프는 좋아하지만 당근은 싫어해요."
+  },
+  {
+   "id": 116,
+   "word": "butter",
+   "exampleEn": "I put butter on the bread.",
+   "exampleKo": "나는 빵에 버터를 발랐어요."
+  },
+  {
+   "id": 117,
+   "word": "button",
+   "exampleEn": "Press the red button.",
+   "exampleKo": "빨간 단추를 누르세요."
+  },
+  {
+   "id": 118,
+   "word": "buy",
+   "exampleEn": "I want to buy a new bag.",
+   "exampleKo": "나는 새 가방을 사고 싶어요."
+  },
+  {
+   "id": 119,
+   "word": "by",
+   "exampleEn": "The picture was drawn by my sister.",
+   "exampleKo": "그 그림은 우리 언니가 그렸어요."
+  },
+  {
+   "id": 120,
+   "word": "cake",
+   "exampleEn": "We ate a birthday cake.",
+   "exampleKo": "우리는 생일 케이크를 먹었어요."
+  },
+  {
+   "id": 121,
+   "word": "call",
+   "exampleEn": "Please call me tonight.",
+   "exampleKo": "오늘 밤에 나한테 전화해 줘."
+  },
+  {
+   "id": 122,
+   "word": "camera",
+   "exampleEn": "She took a picture with her camera.",
+   "exampleKo": "그녀는 카메라로 사진을 찍었어요."
+  },
+  {
+   "id": 123,
+   "word": "camp",
+   "exampleEn": "We went to camp in summer.",
+   "exampleKo": "우리는 여름에 캠프에 갔어요."
+  },
+  {
+   "id": 124,
+   "word": "campaign",
+   "exampleEn": "Our class started a clean-up campaign.",
+   "exampleKo": "우리 반은 깨끗이 하기 캠페인을 시작했어요."
+  },
+  {
+   "id": 125,
+   "word": "can",
+   "exampleEn": "I can swim.",
+   "exampleKo": "나는 수영할 수 있어요."
+  },
+  {
+   "id": 126,
+   "word": "candy",
+   "exampleEn": "The candy is sweet.",
+   "exampleKo": "그 사탕은 달콤해요."
+  },
+  {
+   "id": 127,
+   "word": "cap",
+   "exampleEn": "He wears a blue cap.",
+   "exampleKo": "그는 파란 모자를 쓰고 있어요."
+  },
+  {
+   "id": 128,
+   "word": "car",
+   "exampleEn": "My dad drives a red car.",
+   "exampleKo": "우리 아빠는 빨간 자동차를 운전해요."
+  },
+  {
+   "id": 129,
+   "word": "card",
+   "exampleEn": "I made a card for my mom.",
+   "exampleKo": "나는 엄마를 위해 카드를 만들었어요."
+  },
+  {
+   "id": 130,
+   "word": "care",
+   "exampleEn": "Please care for the baby bird.",
+   "exampleKo": "아기 새를 잘 돌봐 주세요."
+  },
+  {
+   "id": 131,
+   "word": "carrot",
+   "exampleEn": "Rabbits like carrots.",
+   "exampleKo": "토끼는 당근을 좋아해요."
+  },
+  {
+   "id": 132,
+   "word": "carry",
+   "exampleEn": "Can you carry this bag?",
+   "exampleKo": "이 가방 좀 들어 줄래?"
+  },
+  {
+   "id": 133,
+   "word": "case",
+   "exampleEn": "In that case, let's stay home.",
+   "exampleKo": "그런 경우라면 집에 있자."
+  },
+  {
+   "id": 134,
+   "word": "cash",
+   "exampleEn": "I paid in cash.",
+   "exampleKo": "나는 현금으로 냈어요."
+  },
+  {
+   "id": 135,
+   "word": "cat",
+   "exampleEn": "The cat is sleeping on the sofa.",
+   "exampleKo": "고양이가 소파에서 자고 있어요."
+  },
+  {
+   "id": 136,
+   "word": "catch",
+   "exampleEn": "Can you catch the ball?",
+   "exampleKo": "공을 잡을 수 있니?"
+  },
+  {
+   "id": 137,
+   "word": "center",
+   "exampleEn": "The fountain is in the center of the park.",
+   "exampleKo": "분수는 공원 중심에 있어요."
+  },
+  {
+   "id": 138,
+   "word": "certain",
+   "exampleEn": "I am certain that he will come.",
+   "exampleKo": "나는 그가 올 거라고 확신해요."
+  },
+  {
+   "id": 139,
+   "word": "chair",
+   "exampleEn": "Sit on the chair.",
+   "exampleKo": "의자에 앉으세요."
+  },
+  {
+   "id": 140,
+   "word": "chance",
+   "exampleEn": "This is your last chance.",
+   "exampleKo": "이것이 마지막 기회야."
+  },
+  {
+   "id": 141,
+   "word": "change",
+   "exampleEn": "I want to change my shirt.",
+   "exampleKo": "나는 셔츠를 갈아입고 싶어요."
+  },
+  {
+   "id": 142,
+   "word": "cheap",
+   "exampleEn": "These pencils are cheap.",
+   "exampleKo": "이 연필들은 값이 싸요."
+  },
+  {
+   "id": 143,
+   "word": "check",
+   "exampleEn": "Please check your answer.",
+   "exampleKo": "답을 확인해 보세요."
+  },
+  {
+   "id": 144,
+   "word": "cheese",
+   "exampleEn": "Mice love cheese.",
+   "exampleKo": "쥐는 치즈를 좋아해요."
+  },
+  {
+   "id": 145,
+   "word": "chicken",
+   "exampleEn": "We had fried chicken for dinner.",
+   "exampleKo": "우리는 저녁으로 치킨을 먹었어요."
+  },
+  {
+   "id": 146,
+   "word": "child",
+   "exampleEn": "The child is drawing a picture.",
+   "exampleKo": "아이가 그림을 그리고 있어요."
+  },
+  {
+   "id": 147,
+   "word": "chocolate",
+   "exampleEn": "I love chocolate ice cream.",
+   "exampleKo": "나는 초콜릿 아이스크림을 아주 좋아해요."
+  },
+  {
+   "id": 148,
+   "word": "choose",
+   "exampleEn": "Choose one color.",
+   "exampleKo": "색깔 하나를 고르세요."
+  },
+  {
+   "id": 149,
+   "word": "church",
+   "exampleEn": "The church is on the hill.",
+   "exampleKo": "교회는 언덕 위에 있어요."
+  },
+  {
+   "id": 150,
+   "word": "circle",
+   "exampleEn": "Draw a circle on the paper.",
+   "exampleKo": "종이에 동그라미를 그리세요."
+  },
+  {
+   "id": 151,
+   "word": "city",
+   "exampleEn": "Seoul is a big city.",
+   "exampleKo": "서울은 큰 도시예요."
+  },
+  {
+   "id": 152,
+   "word": "class",
+   "exampleEn": "My class starts at nine.",
+   "exampleKo": "내 수업은 아홉 시에 시작해요."
+  },
+  {
+   "id": 153,
+   "word": "clean",
+   "exampleEn": "My room is clean.",
+   "exampleKo": "내 방은 깨끗해요."
+  },
+  {
+   "id": 154,
+   "word": "clear",
+   "exampleEn": "The sky is clear today.",
+   "exampleKo": "오늘은 하늘이 맑아요."
+  },
+  {
+   "id": 155,
+   "word": "clever",
+   "exampleEn": "The clever fox found the key.",
+   "exampleKo": "영리한 여우가 열쇠를 찾았어요."
+  },
+  {
+   "id": 156,
+   "word": "climb",
+   "exampleEn": "Monkeys climb trees.",
+   "exampleKo": "원숭이는 나무에 올라가요."
+  },
+  {
+   "id": 157,
+   "word": "clock",
+   "exampleEn": "The clock is on the wall.",
+   "exampleKo": "시계는 벽에 걸려 있어요."
+  },
+  {
+   "id": 158,
+   "word": "close",
+   "exampleEn": "Please close the door.",
+   "exampleKo": "문을 닫아 주세요."
+  },
+  {
+   "id": 159,
+   "word": "clothes",
+   "exampleEn": "I wash my clothes on Sunday.",
+   "exampleKo": "나는 일요일에 옷을 빨아요."
+  },
+  {
+   "id": 160,
+   "word": "cloud",
+   "exampleEn": "A white cloud is in the sky.",
+   "exampleKo": "하얀 구름이 하늘에 있어요."
+  },
+  {
+   "id": 161,
+   "word": "club",
+   "exampleEn": "I joined the music club.",
+   "exampleKo": "나는 음악 동아리에 들어갔어요."
+  },
+  {
+   "id": 162,
+   "word": "coat",
+   "exampleEn": "Wear a coat. It is cold.",
+   "exampleKo": "외투를 입어. 추워."
+  },
+  {
+   "id": 163,
+   "word": "coffee",
+   "exampleEn": "My dad drinks coffee in the morning.",
+   "exampleKo": "아빠는 아침에 커피를 드세요."
+  },
+  {
+   "id": 164,
+   "word": "cold",
+   "exampleEn": "The water is cold.",
+   "exampleKo": "물이 차가워요."
+  },
+  {
+   "id": 165,
+   "word": "collect",
+   "exampleEn": "I collect stamps.",
+   "exampleKo": "나는 우표를 모아요."
+  },
+  {
+   "id": 166,
+   "word": "college",
+   "exampleEn": "My sister goes to college.",
+   "exampleKo": "우리 언니는 대학에 다녀요."
+  },
+  {
+   "id": 167,
+   "word": "color",
+   "exampleEn": "What color do you like?",
+   "exampleKo": "너는 무슨 색을 좋아하니?"
+  },
+  {
+   "id": 168,
+   "word": "come",
+   "exampleEn": "Please come to my party.",
+   "exampleKo": "내 파티에 와 주세요."
+  },
+  {
+   "id": 169,
+   "word": "comic",
+   "exampleEn": "I read a comic book.",
+   "exampleKo": "나는 만화책을 읽어요."
+  },
+  {
+   "id": 170,
+   "word": "company",
+   "exampleEn": "My mom works at a big company.",
+   "exampleKo": "우리 엄마는 큰 회사에서 일해요."
+  },
+  {
+   "id": 171,
+   "word": "compute",
+   "exampleEn": "The computer can compute fast.",
+   "exampleKo": "컴퓨터는 빠르게 계산할 수 있어요."
+  },
+  {
+   "id": 172,
+   "word": "condition",
+   "exampleEn": "The road is in good condition.",
+   "exampleKo": "도로 상태가 좋아요."
+  },
+  {
+   "id": 173,
+   "word": "congratulate",
+   "exampleEn": "I congratulate you on your win.",
+   "exampleKo": "네가 이긴 것을 축하해."
+  },
+  {
+   "id": 174,
+   "word": "control",
+   "exampleEn": "Use the remote to control the TV.",
+   "exampleKo": "리모컨으로 텔레비전을 조절해요."
+  },
+  {
+   "id": 175,
+   "word": "cook",
+   "exampleEn": "My dad likes to cook.",
+   "exampleKo": "우리 아빠는 요리하는 것을 좋아해요."
+  },
+  {
+   "id": 176,
+   "word": "cookie",
+   "exampleEn": "I baked a chocolate cookie.",
+   "exampleKo": "나는 초콜릿 쿠키를 구웠어요."
+  },
+  {
+   "id": 177,
+   "word": "cool",
+   "exampleEn": "The wind is cool.",
+   "exampleKo": "바람이 시원해요."
+  },
+  {
+   "id": 178,
+   "word": "corner",
+   "exampleEn": "The shop is on the corner.",
+   "exampleKo": "가게는 모퉁이에 있어요."
+  },
+  {
+   "id": 179,
+   "word": "cost",
+   "exampleEn": "How much does it cost?",
+   "exampleKo": "그건 얼마예요?"
+  },
+  {
+   "id": 180,
+   "word": "could",
+   "exampleEn": "I could run fast when I was young.",
+   "exampleKo": "나는 어렸을 때 빨리 달릴 수 있었어요."
+  },
+  {
+   "id": 181,
+   "word": "country",
+   "exampleEn": "Korea is a beautiful country.",
+   "exampleKo": "한국은 아름다운 나라예요."
+  },
+  {
+   "id": 182,
+   "word": "couple",
+   "exampleEn": "The old couple walks in the park.",
+   "exampleKo": "나이 드신 부부가 공원을 걸어요."
+  },
+  {
+   "id": 183,
+   "word": "course",
+   "exampleEn": "I am taking a swimming course.",
+   "exampleKo": "나는 수영 강좌를 듣고 있어요."
+  },
+  {
+   "id": 184,
+   "word": "court",
+   "exampleEn": "They play tennis on the court.",
+   "exampleKo": "그들은 코트에서 테니스를 쳐요."
+  },
+  {
+   "id": 185,
+   "word": "cousin",
+   "exampleEn": "My cousin is my best friend.",
+   "exampleKo": "내 사촌은 내 가장 친한 친구예요."
+  },
+  {
+   "id": 186,
+   "word": "cover",
+   "exampleEn": "Cover the pot with a lid.",
+   "exampleKo": "냄비에 뚜껑을 덮으세요."
+  },
+  {
+   "id": 187,
+   "word": "cow",
+   "exampleEn": "A cow gives us milk.",
+   "exampleKo": "소는 우리에게 우유를 줘요."
+  },
+  {
+   "id": 188,
+   "word": "crayon",
+   "exampleEn": "I draw with a red crayon.",
+   "exampleKo": "나는 빨간 크레용으로 그려요."
+  },
+  {
+   "id": 189,
+   "word": "cream",
+   "exampleEn": "I like cream on my cake.",
+   "exampleKo": "나는 케이크에 크림이 올라간 게 좋아요."
+  },
+  {
+   "id": 190,
+   "word": "cross",
+   "exampleEn": "Look both ways before you cross the street.",
+   "exampleKo": "길을 건너기 전에 양쪽을 살피세요."
+  },
+  {
+   "id": 191,
+   "word": "cry",
+   "exampleEn": "The baby began to cry.",
+   "exampleKo": "아기가 울기 시작했어요."
+  },
+  {
+   "id": 192,
+   "word": "culture",
+   "exampleEn": "I like to learn about other cultures.",
+   "exampleKo": "나는 다른 나라의 문화를 배우는 게 좋아요."
+  },
+  {
+   "id": 193,
+   "word": "cup",
+   "exampleEn": "I drank a cup of tea.",
+   "exampleKo": "나는 차 한 잔을 마셨어요."
+  },
+  {
+   "id": 194,
+   "word": "curtain",
+   "exampleEn": "Open the curtain, please.",
+   "exampleKo": "커튼을 열어 주세요."
+  },
+  {
+   "id": 195,
+   "word": "customer",
+   "exampleEn": "The customer bought two apples.",
+   "exampleKo": "손님이 사과 두 개를 샀어요."
+  },
+  {
+   "id": 196,
+   "word": "cut",
+   "exampleEn": "Cut the apple in half.",
+   "exampleKo": "사과를 반으로 자르세요."
+  },
+  {
+   "id": 197,
+   "word": "dance",
+   "exampleEn": "They dance to the music.",
+   "exampleKo": "그들은 음악에 맞춰 춤을 춰요."
+  },
+  {
+   "id": 198,
+   "word": "danger",
+   "exampleEn": "There is danger near the river.",
+   "exampleKo": "강 근처는 위험해요."
+  },
+  {
+   "id": 199,
+   "word": "dark",
+   "exampleEn": "It is dark outside.",
+   "exampleKo": "바깥은 어두워요."
+  },
+  {
+   "id": 200,
+   "word": "date",
+   "exampleEn": "What is the date today?",
+   "exampleKo": "오늘 날짜가 뭐예요?"
+  },
+  {
+   "id": 201,
+   "word": "daughter",
+   "exampleEn": "She has one daughter.",
+   "exampleKo": "그녀에게는 딸이 하나 있어요."
+  },
+  {
+   "id": 202,
+   "word": "day",
+   "exampleEn": "It is a sunny day.",
+   "exampleKo": "화창한 날이에요."
+  },
+  {
+   "id": 203,
+   "word": "dead",
+   "exampleEn": "The flowers are dead.",
+   "exampleKo": "꽃들이 죽었어요."
+  },
+  {
+   "id": 204,
+   "word": "death",
+   "exampleEn": "The death of the old tree made us sad.",
+   "exampleKo": "늙은 나무가 죽어서 우리는 슬펐어요."
+  },
+  {
+   "id": 205,
+   "word": "decide",
+   "exampleEn": "I can't decide what to wear.",
+   "exampleKo": "나는 뭘 입을지 결정을 못 하겠어요."
+  },
+  {
+   "id": 206,
+   "word": "deep",
+   "exampleEn": "The lake is very deep.",
+   "exampleKo": "그 호수는 아주 깊어요."
+  },
+  {
+   "id": 207,
+   "word": "delicious",
+   "exampleEn": "This soup is delicious.",
+   "exampleKo": "이 수프는 맛있어요."
+  },
+  {
+   "id": 208,
+   "word": "design",
+   "exampleEn": "I like the design of this bag.",
+   "exampleKo": "나는 이 가방의 디자인이 마음에 들어요."
+  },
+  {
+   "id": 209,
+   "word": "desk",
+   "exampleEn": "My desk is near the window.",
+   "exampleKo": "내 책상은 창가에 있어요."
+  },
+  {
+   "id": 210,
+   "word": "dialogue",
+   "exampleEn": "Read the dialogue with your friend.",
+   "exampleKo": "친구와 함께 대화를 읽어 보세요."
+  },
+  {
+   "id": 211,
+   "word": "die",
+   "exampleEn": "Plants die without water.",
+   "exampleKo": "식물은 물이 없으면 죽어요."
+  },
+  {
+   "id": 212,
+   "word": "difficult",
+   "exampleEn": "This question is difficult.",
+   "exampleKo": "이 문제는 어려워요."
+  },
+  {
+   "id": 213,
+   "word": "dinner",
+   "exampleEn": "We eat dinner at six.",
+   "exampleKo": "우리는 여섯 시에 저녁을 먹어요."
+  },
+  {
+   "id": 214,
+   "word": "discuss",
+   "exampleEn": "Let's discuss the plan.",
+   "exampleKo": "계획에 대해 토론해 봅시다."
+  },
+  {
+   "id": 215,
+   "word": "do",
+   "exampleEn": "I do my homework after school.",
+   "exampleKo": "나는 방과 후에 숙제를 해요."
+  },
+  {
+   "id": 216,
+   "word": "doctor",
+   "exampleEn": "The doctor is kind.",
+   "exampleKo": "그 의사 선생님은 친절해요."
+  },
+  {
+   "id": 217,
+   "word": "dog",
+   "exampleEn": "My dog likes to run.",
+   "exampleKo": "우리 개는 달리는 것을 좋아해요."
+  },
+  {
+   "id": 218,
+   "word": "doll",
+   "exampleEn": "She has a pretty doll.",
+   "exampleKo": "그녀는 예쁜 인형이 있어요."
+  },
+  {
+   "id": 219,
+   "word": "door",
+   "exampleEn": "Knock on the door.",
+   "exampleKo": "문을 두드리세요."
+  },
+  {
+   "id": 220,
+   "word": "double",
+   "exampleEn": "I want a double burger.",
+   "exampleKo": "나는 두 겹짜리 버거를 먹고 싶어요."
+  },
+  {
+   "id": 221,
+   "word": "doughnut",
+   "exampleEn": "I ate a doughnut for a snack.",
+   "exampleKo": "나는 간식으로 도넛을 먹었어요."
+  },
+  {
+   "id": 222,
+   "word": "down",
+   "exampleEn": "The ball rolled down the hill.",
+   "exampleKo": "공이 언덕 아래로 굴러갔어요."
+  },
+  {
+   "id": 223,
+   "word": "draw",
+   "exampleEn": "Can you draw a cat?",
+   "exampleKo": "고양이를 그릴 수 있니?"
+  },
+  {
+   "id": 224,
+   "word": "dream",
+   "exampleEn": "I had a good dream last night.",
+   "exampleKo": "나는 어젯밤 좋은 꿈을 꿨어요."
+  },
+  {
+   "id": 225,
+   "word": "dress",
+   "exampleEn": "She wore a yellow dress.",
+   "exampleKo": "그녀는 노란 원피스를 입었어요."
+  },
+  {
+   "id": 226,
+   "word": "drink",
+   "exampleEn": "I drink milk every day.",
+   "exampleKo": "나는 매일 우유를 마셔요."
+  },
+  {
+   "id": 227,
+   "word": "drive",
+   "exampleEn": "My uncle can drive a bus.",
+   "exampleKo": "우리 삼촌은 버스를 운전할 수 있어요."
+  },
+  {
+   "id": 228,
+   "word": "drop",
+   "exampleEn": "Don't drop the egg.",
+   "exampleKo": "달걀을 떨어뜨리지 마."
+  },
+  {
+   "id": 229,
+   "word": "drum",
+   "exampleEn": "He plays the drum well.",
+   "exampleKo": "그는 북을 잘 쳐요."
+  },
+  {
+   "id": 230,
+   "word": "dry",
+   "exampleEn": "The towel is dry.",
+   "exampleKo": "수건이 말라 있어요."
+  },
+  {
+   "id": 231,
+   "word": "duck",
+   "exampleEn": "The duck swims in the pond.",
+   "exampleKo": "오리가 연못에서 헤엄쳐요."
+  },
+  {
+   "id": 232,
+   "word": "during",
+   "exampleEn": "I read a book during lunch.",
+   "exampleKo": "나는 점심시간 동안 책을 읽었어요."
+  },
+  {
+   "id": 233,
+   "word": "ear",
+   "exampleEn": "A rabbit has long ears.",
+   "exampleKo": "토끼는 귀가 길어요."
+  },
+  {
+   "id": 234,
+   "word": "early",
+   "exampleEn": "I wake up early.",
+   "exampleKo": "나는 일찍 일어나요."
+  },
+  {
+   "id": 235,
+   "word": "earth",
+   "exampleEn": "The earth is round.",
+   "exampleKo": "지구는 둥글어요."
+  },
+  {
+   "id": 236,
+   "word": "east",
+   "exampleEn": "The sun rises in the east.",
+   "exampleKo": "해는 동쪽에서 떠요."
+  },
+  {
+   "id": 237,
+   "word": "eat",
+   "exampleEn": "Let's eat lunch together.",
+   "exampleKo": "같이 점심 먹자."
+  },
+  {
+   "id": 238,
+   "word": "egg",
+   "exampleEn": "I had an egg for breakfast.",
+   "exampleKo": "나는 아침으로 달걀을 먹었어요."
+  },
+  {
+   "id": 239,
+   "word": "eight",
+   "exampleEn": "I have eight pencils.",
+   "exampleKo": "나는 연필이 여덟 자루 있어요."
+  },
+  {
+   "id": 240,
+   "word": "elephant",
+   "exampleEn": "The elephant has a long nose.",
+   "exampleKo": "코끼리는 코가 길어요."
+  },
+  {
+   "id": 241,
+   "word": "eleven",
+   "exampleEn": "My brother is eleven years old.",
+   "exampleKo": "우리 오빠는 열한 살이에요."
+  },
+  {
+   "id": 242,
+   "word": "end",
+   "exampleEn": "This is the end of the story.",
+   "exampleKo": "이것이 이야기의 끝이에요."
+  },
+  {
+   "id": 243,
+   "word": "energy",
+   "exampleEn": "Kids have a lot of energy.",
+   "exampleKo": "아이들은 에너지가 많아요."
+  },
+  {
+   "id": 244,
+   "word": "enough",
+   "exampleEn": "We have enough food.",
+   "exampleKo": "우리는 음식이 충분해요."
+  },
+  {
+   "id": 245,
+   "word": "enter",
+   "exampleEn": "Please enter the room.",
+   "exampleKo": "방으로 들어오세요."
+  },
+  {
+   "id": 246,
+   "word": "evening",
+   "exampleEn": "We walk in the evening.",
+   "exampleKo": "우리는 저녁에 산책해요."
+  },
+  {
+   "id": 247,
+   "word": "every",
+   "exampleEn": "I brush my teeth every day.",
+   "exampleKo": "나는 매일 이를 닦아요."
+  },
+  {
+   "id": 248,
+   "word": "example",
+   "exampleEn": "Can you give me an example?",
+   "exampleKo": "예를 하나 들어 줄래?"
+  },
+  {
+   "id": 249,
+   "word": "exercise",
+   "exampleEn": "Exercise makes you strong.",
+   "exampleKo": "운동은 너를 튼튼하게 해 줘요."
+  },
+  {
+   "id": 250,
+   "word": "eye",
+   "exampleEn": "She has big brown eyes.",
+   "exampleKo": "그녀는 크고 갈색인 눈을 가졌어요."
+  },
+  {
+   "id": 251,
+   "word": "face",
+   "exampleEn": "Wash your face.",
+   "exampleKo": "세수하세요."
+  },
+  {
+   "id": 252,
+   "word": "fact",
+   "exampleEn": "It is a fact.",
+   "exampleKo": "그건 사실이에요."
+  },
+  {
+   "id": 253,
+   "word": "fail",
+   "exampleEn": "Don't be afraid to fail.",
+   "exampleKo": "실패하는 것을 두려워하지 마."
+  },
+  {
+   "id": 254,
+   "word": "fall",
+   "exampleEn": "Leaves fall in autumn.",
+   "exampleKo": "가을에는 나뭇잎이 떨어져요."
+  },
+  {
+   "id": 255,
+   "word": "family",
+   "exampleEn": "I love my family.",
+   "exampleKo": "나는 우리 가족을 사랑해요."
+  },
+  {
+   "id": 256,
+   "word": "fan",
+   "exampleEn": "Turn on the fan, please.",
+   "exampleKo": "선풍기를 켜 주세요."
+  },
+  {
+   "id": 257,
+   "word": "far",
+   "exampleEn": "The school is not far.",
+   "exampleKo": "학교는 멀지 않아요."
+  },
+  {
+   "id": 258,
+   "word": "farm",
+   "exampleEn": "There are cows on the farm.",
+   "exampleKo": "농장에는 소들이 있어요."
+  },
+  {
+   "id": 259,
+   "word": "fast",
+   "exampleEn": "A cheetah runs fast.",
+   "exampleKo": "치타는 빨리 달려요."
+  },
+  {
+   "id": 260,
+   "word": "fat",
+   "exampleEn": "The cat is fat.",
+   "exampleKo": "그 고양이는 뚱뚱해요."
+  },
+  {
+   "id": 261,
+   "word": "father",
+   "exampleEn": "My father cooks well.",
+   "exampleKo": "우리 아버지는 요리를 잘하세요."
+  },
+  {
+   "id": 262,
+   "word": "favorite",
+   "exampleEn": "Blue is my favorite color.",
+   "exampleKo": "파란색은 내가 가장 좋아하는 색이에요."
+  },
+  {
+   "id": 263,
+   "word": "feel",
+   "exampleEn": "I feel happy today.",
+   "exampleKo": "나는 오늘 기분이 좋아요."
+  },
+  {
+   "id": 264,
+   "word": "festival",
+   "exampleEn": "We went to the music festival.",
+   "exampleKo": "우리는 음악 축제에 갔어요."
+  },
+  {
+   "id": 265,
+   "word": "field",
+   "exampleEn": "The kids play in the field.",
+   "exampleKo": "아이들이 들판에서 놀아요."
+  },
+  {
+   "id": 266,
+   "word": "fight",
+   "exampleEn": "Don't fight with your friend.",
+   "exampleKo": "친구와 싸우지 마."
+  },
+  {
+   "id": 267,
+   "word": "file",
+   "exampleEn": "Save the file on the computer.",
+   "exampleKo": "그 파일을 컴퓨터에 저장하세요."
+  },
+  {
+   "id": 268,
+   "word": "fill",
+   "exampleEn": "Fill the cup with water.",
+   "exampleKo": "컵에 물을 채우세요."
+  },
+  {
+   "id": 269,
+   "word": "film",
+   "exampleEn": "We watched a funny film.",
+   "exampleKo": "우리는 웃긴 영화를 봤어요."
+  },
+  {
+   "id": 270,
+   "word": "find",
+   "exampleEn": "I can't find my key.",
+   "exampleKo": "내 열쇠를 못 찾겠어요."
+  },
+  {
+   "id": 271,
+   "word": "fine",
+   "exampleEn": "I am fine, thank you.",
+   "exampleKo": "저는 잘 지내요, 고마워요."
+  },
+  {
+   "id": 272,
+   "word": "finger",
+   "exampleEn": "I have ten fingers.",
+   "exampleKo": "나는 손가락이 열 개예요."
+  },
+  {
+   "id": 273,
+   "word": "finish",
+   "exampleEn": "Finish your homework first.",
+   "exampleKo": "숙제를 먼저 끝내라."
+  },
+  {
+   "id": 274,
+   "word": "fire",
+   "exampleEn": "Fire is hot.",
+   "exampleKo": "불은 뜨거워요."
+  },
+  {
+   "id": 275,
+   "word": "first",
+   "exampleEn": "I am the first in line.",
+   "exampleKo": "나는 줄에서 첫 번째예요."
+  },
+  {
+   "id": 276,
+   "word": "fish",
+   "exampleEn": "Fish live in water.",
+   "exampleKo": "물고기는 물에 살아요."
+  },
+  {
+   "id": 277,
+   "word": "five",
+   "exampleEn": "There are five apples.",
+   "exampleKo": "사과가 다섯 개 있어요."
+  },
+  {
+   "id": 278,
+   "word": "fix",
+   "exampleEn": "Dad can fix my bike.",
+   "exampleKo": "아빠가 내 자전거를 고쳐 주실 수 있어요."
+  },
+  {
+   "id": 279,
+   "word": "floor",
+   "exampleEn": "The floor is wet.",
+   "exampleKo": "바닥이 젖었어요."
+  },
+  {
+   "id": 280,
+   "word": "flower",
+   "exampleEn": "The flower smells nice.",
+   "exampleKo": "그 꽃은 향기가 좋아요."
+  },
+  {
+   "id": 281,
+   "word": "fly",
+   "exampleEn": "Birds can fly.",
+   "exampleKo": "새는 날 수 있어요."
+  },
+  {
+   "id": 282,
+   "word": "focus",
+   "exampleEn": "Focus on your work.",
+   "exampleKo": "네 일에 집중해라."
+  },
+  {
+   "id": 283,
+   "word": "food",
+   "exampleEn": "I like Korean food.",
+   "exampleKo": "나는 한국 음식을 좋아해요."
+  },
+  {
+   "id": 284,
+   "word": "fool",
+   "exampleEn": "Don't be a fool.",
+   "exampleKo": "바보같이 굴지 마."
+  },
+  {
+   "id": 285,
+   "word": "foot",
+   "exampleEn": "My foot hurts.",
+   "exampleKo": "발이 아파요."
+  },
+  {
+   "id": 286,
+   "word": "football",
+   "exampleEn": "They play football on Saturday.",
+   "exampleKo": "그들은 토요일에 축구를 해요."
+  },
+  {
+   "id": 287,
+   "word": "for",
+   "exampleEn": "This gift is for you.",
+   "exampleKo": "이 선물은 너를 위한 거야."
+  },
+  {
+   "id": 288,
+   "word": "forest",
+   "exampleEn": "Many animals live in the forest.",
+   "exampleKo": "숲에는 많은 동물이 살아요."
+  },
+  {
+   "id": 289,
+   "word": "forget",
+   "exampleEn": "Don't forget your lunch box.",
+   "exampleKo": "도시락을 잊지 마."
+  },
+  {
+   "id": 290,
+   "word": "fork",
+   "exampleEn": "Use a fork for the salad.",
+   "exampleKo": "샐러드는 포크로 드세요."
+  },
+  {
+   "id": 291,
+   "word": "form",
+   "exampleEn": "Fill out this form.",
+   "exampleKo": "이 서식을 작성해 주세요."
+  },
+  {
+   "id": 292,
+   "word": "four",
+   "exampleEn": "A dog has four legs.",
+   "exampleKo": "개는 다리가 네 개예요."
+  },
+  {
+   "id": 293,
+   "word": "fox",
+   "exampleEn": "A fox has a big tail.",
+   "exampleKo": "여우는 꼬리가 커요."
+  },
+  {
+   "id": 294,
+   "word": "free",
+   "exampleEn": "The museum is free today.",
+   "exampleKo": "박물관은 오늘 무료예요."
+  },
+  {
+   "id": 295,
+   "word": "fresh",
+   "exampleEn": "These vegetables are fresh.",
+   "exampleKo": "이 채소들은 신선해요."
+  },
+  {
+   "id": 296,
+   "word": "friend",
+   "exampleEn": "She is my best friend.",
+   "exampleKo": "그녀는 내 가장 친한 친구예요."
+  },
+  {
+   "id": 297,
+   "word": "from",
+   "exampleEn": "I am from Korea.",
+   "exampleKo": "나는 한국에서 왔어요."
+  },
+  {
+   "id": 298,
+   "word": "front",
+   "exampleEn": "The bus stops in front of the school.",
+   "exampleKo": "버스는 학교 앞에 서요."
+  },
+  {
+   "id": 299,
+   "word": "fruit",
+   "exampleEn": "I eat fruit every day.",
+   "exampleKo": "나는 매일 과일을 먹어요."
+  },
+  {
+   "id": 300,
+   "word": "full",
+   "exampleEn": "The bag is full of books.",
+   "exampleKo": "가방이 책으로 가득 찼어요."
+  },
+  {
+   "id": 301,
+   "word": "fun",
+   "exampleEn": "The game was fun.",
+   "exampleKo": "그 게임은 재미있었어요."
+  },
+  {
+   "id": 302,
+   "word": "future",
+   "exampleEn": "I want to be a teacher in the future.",
+   "exampleKo": "나는 미래에 선생님이 되고 싶어요."
+  },
+  {
+   "id": 303,
+   "word": "game",
+   "exampleEn": "Let's play a game.",
+   "exampleKo": "게임 하자."
+  },
+  {
+   "id": 304,
+   "word": "garden",
+   "exampleEn": "We grow flowers in the garden.",
+   "exampleKo": "우리는 정원에서 꽃을 키워요."
+  },
+  {
+   "id": 305,
+   "word": "gas",
+   "exampleEn": "The car needs gas.",
+   "exampleKo": "그 차는 기름이 필요해요."
+  },
+  {
+   "id": 306,
+   "word": "gentleman",
+   "exampleEn": "He is a kind gentleman.",
+   "exampleKo": "그는 친절한 신사예요."
+  },
+  {
+   "id": 307,
+   "word": "get",
+   "exampleEn": "I get up at seven.",
+   "exampleKo": "나는 일곱 시에 일어나요."
+  },
+  {
+   "id": 308,
+   "word": "girl",
+   "exampleEn": "The girl is reading a book.",
+   "exampleKo": "그 소녀는 책을 읽고 있어요."
+  },
+  {
+   "id": 309,
+   "word": "give",
+   "exampleEn": "Give me your hand.",
+   "exampleKo": "네 손을 줘 봐."
+  },
+  {
+   "id": 310,
+   "word": "glad",
+   "exampleEn": "I am glad to meet you.",
+   "exampleKo": "만나서 기뻐요."
+  },
+  {
+   "id": 311,
+   "word": "glass",
+   "exampleEn": "I drank a glass of water.",
+   "exampleKo": "나는 물 한 잔을 마셨어요."
+  },
+  {
+   "id": 312,
+   "word": "go",
+   "exampleEn": "Let's go to the park.",
+   "exampleKo": "공원에 가자."
+  },
+  {
+   "id": 313,
+   "word": "goal",
+   "exampleEn": "Our goal is to win.",
+   "exampleKo": "우리의 목표는 이기는 거예요."
+  },
+  {
+   "id": 314,
+   "word": "god",
+   "exampleEn": "People pray to God.",
+   "exampleKo": "사람들은 신에게 기도해요."
+  },
+  {
+   "id": 315,
+   "word": "gold",
+   "exampleEn": "The ring is made of gold.",
+   "exampleKo": "그 반지는 금으로 만들어졌어요."
+  },
+  {
+   "id": 316,
+   "word": "good",
+   "exampleEn": "You did a good job.",
+   "exampleKo": "참 잘했어요."
+  },
+  {
+   "id": 317,
+   "word": "goodbye",
+   "exampleEn": "Say goodbye to your friends.",
+   "exampleKo": "친구들에게 작별 인사를 하세요."
+  },
+  {
+   "id": 318,
+   "word": "grandfather",
+   "exampleEn": "My grandfather tells good stories.",
+   "exampleKo": "우리 할아버지는 재미있는 이야기를 해 주세요."
+  },
+  {
+   "id": 319,
+   "word": "grape",
+   "exampleEn": "Grapes are sweet.",
+   "exampleKo": "포도는 달아요."
+  },
+  {
+   "id": 320,
+   "word": "grass",
+   "exampleEn": "The cow eats grass.",
+   "exampleKo": "소는 풀을 먹어요."
+  },
+  {
+   "id": 321,
+   "word": "gray",
+   "exampleEn": "The sky is gray today.",
+   "exampleKo": "오늘 하늘은 회색이에요."
+  },
+  {
+   "id": 322,
+   "word": "great",
+   "exampleEn": "That is a great idea.",
+   "exampleKo": "그거 정말 좋은 생각이야."
+  },
+  {
+   "id": 323,
+   "word": "green",
+   "exampleEn": "Frogs are green.",
+   "exampleKo": "개구리는 초록색이에요."
+  },
+  {
+   "id": 324,
+   "word": "ground",
+   "exampleEn": "The ball fell on the ground.",
+   "exampleKo": "공이 땅에 떨어졌어요."
+  },
+  {
+   "id": 325,
+   "word": "group",
+   "exampleEn": "We worked in a group.",
+   "exampleKo": "우리는 모둠으로 활동했어요."
+  },
+  {
+   "id": 326,
+   "word": "grow",
+   "exampleEn": "Flowers grow in spring.",
+   "exampleKo": "꽃은 봄에 자라요."
+  },
+  {
+   "id": 327,
+   "word": "guess",
+   "exampleEn": "Can you guess the answer?",
+   "exampleKo": "정답을 맞혀 볼래?"
+  },
+  {
+   "id": 328,
+   "word": "guitar",
+   "exampleEn": "He plays the guitar.",
+   "exampleKo": "그는 기타를 쳐요."
+  },
+  {
+   "id": 329,
+   "word": "gum",
+   "exampleEn": "Don't chew gum in class.",
+   "exampleKo": "수업 시간에 껌을 씹지 마세요."
+  },
+  {
+   "id": 330,
+   "word": "guy",
+   "exampleEn": "He is a nice guy.",
+   "exampleKo": "그는 좋은 녀석이에요."
+  },
+  {
+   "id": 331,
+   "word": "habit",
+   "exampleEn": "Reading is a good habit.",
+   "exampleKo": "독서는 좋은 습관이에요."
+  },
+  {
+   "id": 332,
+   "word": "hair",
+   "exampleEn": "She has long hair.",
+   "exampleKo": "그녀는 머리가 길어요."
+  },
+  {
+   "id": 333,
+   "word": "hamburger",
+   "exampleEn": "I want a hamburger.",
+   "exampleKo": "나는 햄버거가 먹고 싶어요."
+  },
+  {
+   "id": 334,
+   "word": "hand",
+   "exampleEn": "Raise your hand.",
+   "exampleKo": "손을 드세요."
+  },
+  {
+   "id": 335,
+   "word": "hang",
+   "exampleEn": "Hang your coat on the hook.",
+   "exampleKo": "외투를 걸이에 거세요."
+  },
+  {
+   "id": 336,
+   "word": "happy",
+   "exampleEn": "I am happy today.",
+   "exampleKo": "나는 오늘 행복해요."
+  },
+  {
+   "id": 337,
+   "word": "hard",
+   "exampleEn": "The rock is hard.",
+   "exampleKo": "그 바위는 단단해요."
+  },
+  {
+   "id": 338,
+   "word": "hat",
+   "exampleEn": "He wears a funny hat.",
+   "exampleKo": "그는 우스운 모자를 쓰고 있어요."
+  },
+  {
+   "id": 339,
+   "word": "hate",
+   "exampleEn": "I hate carrots.",
+   "exampleKo": "나는 당근이 싫어요."
+  },
+  {
+   "id": 340,
+   "word": "have",
+   "exampleEn": "I have two brothers.",
+   "exampleKo": "나는 형제가 두 명 있어요."
+  },
+  {
+   "id": 341,
+   "word": "he",
+   "exampleEn": "He is my teacher.",
+   "exampleKo": "그는 우리 선생님이에요."
+  },
+  {
+   "id": 342,
+   "word": "head",
+   "exampleEn": "My head hurts.",
+   "exampleKo": "머리가 아파요."
+  },
+  {
+   "id": 343,
+   "word": "heart",
+   "exampleEn": "I put my hand on my heart.",
+   "exampleKo": "나는 손을 가슴에 얹었어요."
+  },
+  {
+   "id": 344,
+   "word": "heat",
+   "exampleEn": "The heat from the sun is strong.",
+   "exampleKo": "햇볕의 열이 강해요."
+  },
+  {
+   "id": 345,
+   "word": "heavy",
+   "exampleEn": "This box is heavy.",
+   "exampleKo": "이 상자는 무거워요."
+  },
+  {
+   "id": 346,
+   "word": "hello",
+   "exampleEn": "Hello, my name is Jina.",
+   "exampleKo": "안녕, 내 이름은 지나야."
+  },
+  {
+   "id": 347,
+   "word": "helmet",
+   "exampleEn": "Wear a helmet when you ride a bike.",
+   "exampleKo": "자전거를 탈 때는 헬멧을 쓰세요."
+  },
+  {
+   "id": 348,
+   "word": "help",
+   "exampleEn": "Can you help me?",
+   "exampleKo": "나 좀 도와줄래?"
+  },
+  {
+   "id": 349,
+   "word": "here",
+   "exampleEn": "Come here.",
+   "exampleKo": "이리 와."
+  },
+  {
+   "id": 350,
+   "word": "hero",
+   "exampleEn": "He is my hero.",
+   "exampleKo": "그는 나의 영웅이에요."
+  },
+  {
+   "id": 351,
+   "word": "high",
+   "exampleEn": "The mountain is high.",
+   "exampleKo": "그 산은 높아요."
+  },
+  {
+   "id": 352,
+   "word": "hike",
+   "exampleEn": "We like to hike on Sundays.",
+   "exampleKo": "우리는 일요일마다 도보 여행하는 것을 좋아해요."
+  },
+  {
+   "id": 353,
+   "word": "hill",
+   "exampleEn": "The house is on the hill.",
+   "exampleKo": "그 집은 언덕 위에 있어요."
+  },
+  {
+   "id": 354,
+   "word": "history",
+   "exampleEn": "I like history class.",
+   "exampleKo": "나는 역사 시간을 좋아해요."
+  },
+  {
+   "id": 355,
+   "word": "hit",
+   "exampleEn": "He hit the ball far.",
+   "exampleKo": "그는 공을 멀리 쳤어요."
+  },
+  {
+   "id": 356,
+   "word": "hobby",
+   "exampleEn": "My hobby is drawing.",
+   "exampleKo": "내 취미는 그림 그리기예요."
+  },
+  {
+   "id": 357,
+   "word": "hold",
+   "exampleEn": "Hold my hand.",
+   "exampleKo": "내 손을 잡아."
+  },
+  {
+   "id": 358,
+   "word": "holiday",
+   "exampleEn": "We go to the sea on holiday.",
+   "exampleKo": "우리는 휴일에 바다에 가요."
+  },
+  {
+   "id": 359,
+   "word": "home",
+   "exampleEn": "I go home at four.",
+   "exampleKo": "나는 네 시에 집에 가요."
+  },
+  {
+   "id": 360,
+   "word": "homework",
+   "exampleEn": "I finished my homework.",
+   "exampleKo": "나는 숙제를 끝냈어요."
+  },
+  {
+   "id": 361,
+   "word": "honest",
+   "exampleEn": "He is an honest boy.",
+   "exampleKo": "그는 정직한 소년이에요."
+  },
+  {
+   "id": 362,
+   "word": "hope",
+   "exampleEn": "I hope it is sunny tomorrow.",
+   "exampleKo": "내일 날씨가 맑으면 좋겠어요."
+  },
+  {
+   "id": 363,
+   "word": "horse",
+   "exampleEn": "The horse runs fast.",
+   "exampleKo": "말은 빨리 달려요."
+  },
+  {
+   "id": 364,
+   "word": "hospital",
+   "exampleEn": "My mom works at a hospital.",
+   "exampleKo": "우리 엄마는 병원에서 일해요."
+  },
+  {
+   "id": 365,
+   "word": "hot",
+   "exampleEn": "The soup is hot.",
+   "exampleKo": "수프가 뜨거워요."
+  },
+  {
+   "id": 366,
+   "word": "hour",
+   "exampleEn": "One hour is sixty minutes.",
+   "exampleKo": "한 시간은 육십 분이에요."
+  },
+  {
+   "id": 367,
+   "word": "house",
+   "exampleEn": "Their house is big.",
+   "exampleKo": "그들의 집은 커요."
+  },
+  {
+   "id": 368,
+   "word": "how",
+   "exampleEn": "How are you?",
+   "exampleKo": "어떻게 지내?"
+  },
+  {
+   "id": 369,
+   "word": "however",
+   "exampleEn": "It was cold. However, we went outside.",
+   "exampleKo": "추웠어요. 그래도 우리는 밖으로 나갔어요."
+  },
+  {
+   "id": 370,
+   "word": "human",
+   "exampleEn": "A human has two legs.",
+   "exampleKo": "사람은 다리가 두 개예요."
+  },
+  {
+   "id": 371,
+   "word": "hundred",
+   "exampleEn": "I have one hundred stickers.",
+   "exampleKo": "나는 스티커가 백 장 있어요."
+  },
+  {
+   "id": 372,
+   "word": "hunt",
+   "exampleEn": "Lions hunt at night.",
+   "exampleKo": "사자는 밤에 사냥해요."
+  },
+  {
+   "id": 373,
+   "word": "hurry",
+   "exampleEn": "Hurry up, or we'll be late.",
+   "exampleKo": "서둘러, 안 그러면 늦어."
+  },
+  {
+   "id": 374,
+   "word": "husband",
+   "exampleEn": "Her husband is a chef.",
+   "exampleKo": "그녀의 남편은 요리사예요."
+  },
+  {
+   "id": 375,
+   "word": "I",
+   "exampleEn": "I am nine years old.",
+   "exampleKo": "나는 아홉 살이에요."
+  },
+  {
+   "id": 376,
+   "word": "ice",
+   "exampleEn": "Ice is cold.",
+   "exampleKo": "얼음은 차가워요."
+  },
+  {
+   "id": 377,
+   "word": "idea",
+   "exampleEn": "I have a good idea.",
+   "exampleKo": "나한테 좋은 생각이 있어."
+  },
+  {
+   "id": 378,
+   "word": "if",
+   "exampleEn": "If it rains, we will stay home.",
+   "exampleKo": "비가 오면 우리는 집에 있을 거예요."
+  },
+  {
+   "id": 379,
+   "word": "image",
+   "exampleEn": "I can see the image on the screen.",
+   "exampleKo": "화면에서 이미지가 보여요."
+  },
+  {
+   "id": 380,
+   "word": "in",
+   "exampleEn": "The book is in the bag.",
+   "exampleKo": "책은 가방 안에 있어요."
+  },
+  {
+   "id": 381,
+   "word": "inside",
+   "exampleEn": "It is warm inside.",
+   "exampleKo": "안은 따뜻해요."
+  },
+  {
+   "id": 382,
+   "word": "internet",
+   "exampleEn": "I use the internet for homework.",
+   "exampleKo": "나는 숙제를 하려고 인터넷을 써요."
+  },
+  {
+   "id": 383,
+   "word": "into",
+   "exampleEn": "The cat jumped into the box.",
+   "exampleKo": "고양이가 상자 안으로 뛰어들었어요."
+  },
+  {
+   "id": 384,
+   "word": "introduce",
+   "exampleEn": "Let me introduce my friend.",
+   "exampleKo": "내 친구를 소개할게."
+  },
+  {
+   "id": 385,
+   "word": "invite",
+   "exampleEn": "I will invite you to my party.",
+   "exampleKo": "너를 내 파티에 초대할게."
+  },
+  {
+   "id": 386,
+   "word": "issue",
+   "exampleEn": "That is a big issue.",
+   "exampleKo": "그건 큰 문제예요."
+  },
+  {
+   "id": 387,
+   "word": "it",
+   "exampleEn": "It is a nice day.",
+   "exampleKo": "좋은 날이에요."
+  },
+  {
+   "id": 388,
+   "word": "jacket",
+   "exampleEn": "Put on your jacket.",
+   "exampleKo": "재킷을 입어라."
+  },
+  {
+   "id": 389,
+   "word": "jam",
+   "exampleEn": "I like strawberry jam.",
+   "exampleKo": "나는 딸기잼을 좋아해요."
+  },
+  {
+   "id": 390,
+   "word": "job",
+   "exampleEn": "My dad has a good job.",
+   "exampleKo": "우리 아빠는 좋은 직업을 갖고 계세요."
+  },
+  {
+   "id": 391,
+   "word": "join",
+   "exampleEn": "Please join our team.",
+   "exampleKo": "우리 팀에 들어와 주세요."
+  },
+  {
+   "id": 392,
+   "word": "juice",
+   "exampleEn": "I drink orange juice.",
+   "exampleKo": "나는 오렌지 주스를 마셔요."
+  },
+  {
+   "id": 393,
+   "word": "jump",
+   "exampleEn": "The rabbit can jump high.",
+   "exampleKo": "토끼는 높이 뛸 수 있어요."
+  },
+  {
+   "id": 394,
+   "word": "just",
+   "exampleEn": "I just got home.",
+   "exampleKo": "나는 막 집에 왔어요."
+  },
+  {
+   "id": 395,
+   "word": "keep",
+   "exampleEn": "Keep the door closed.",
+   "exampleKo": "문을 닫아 두세요."
+  },
+  {
+   "id": 396,
+   "word": "key",
+   "exampleEn": "I lost my key.",
+   "exampleKo": "열쇠를 잃어버렸어요."
+  },
+  {
+   "id": 397,
+   "word": "kick",
+   "exampleEn": "Kick the ball to me.",
+   "exampleKo": "나한테 공을 차 줘."
+  },
+  {
+   "id": 398,
+   "word": "kid",
+   "exampleEn": "The kid is playing in the sand.",
+   "exampleKo": "아이가 모래에서 놀고 있어요."
+  },
+  {
+   "id": 399,
+   "word": "kill",
+   "exampleEn": "Don't kill the bugs.",
+   "exampleKo": "벌레를 죽이지 마."
+  },
+  {
+   "id": 400,
+   "word": "kind",
+   "exampleEn": "She is kind to everyone.",
+   "exampleKo": "그녀는 모두에게 친절해요."
+  },
+  {
+   "id": 401,
+   "word": "king",
+   "exampleEn": "The king lives in a big castle.",
+   "exampleKo": "왕은 큰 성에 살아요."
+  },
+  {
+   "id": 402,
+   "word": "kiss",
+   "exampleEn": "She kissed her baby goodnight.",
+   "exampleKo": "그녀는 아기에게 잘 자라고 입을 맞췄어요."
+  },
+  {
+   "id": 403,
+   "word": "kitchen",
+   "exampleEn": "Mom is cooking in the kitchen.",
+   "exampleKo": "엄마는 부엌에서 요리하고 계세요."
+  },
+  {
+   "id": 404,
+   "word": "knife",
+   "exampleEn": "Be careful with the knife.",
+   "exampleKo": "칼을 조심해서 쓰세요."
+  },
+  {
+   "id": 405,
+   "word": "know",
+   "exampleEn": "I know the answer.",
+   "exampleKo": "나는 정답을 알아요."
+  },
+  {
+   "id": 406,
+   "word": "lady",
+   "exampleEn": "The lady is walking her dog.",
+   "exampleKo": "그 숙녀는 개를 산책시키고 있어요."
+  },
+  {
+   "id": 407,
+   "word": "lake",
+   "exampleEn": "We swam in the lake.",
+   "exampleKo": "우리는 호수에서 수영했어요."
+  },
+  {
+   "id": 408,
+   "word": "land",
+   "exampleEn": "The plane will land soon.",
+   "exampleKo": "비행기가 곧 땅에 내릴 거예요."
+  },
+  {
+   "id": 409,
+   "word": "large",
+   "exampleEn": "He has a large dog.",
+   "exampleKo": "그는 큰 개를 키워요."
+  },
+  {
+   "id": 410,
+   "word": "laser",
+   "exampleEn": "The laser light is bright.",
+   "exampleKo": "레이저 불빛은 밝아요."
+  },
+  {
+   "id": 411,
+   "word": "last",
+   "exampleEn": "This is the last page.",
+   "exampleKo": "이것이 마지막 쪽이에요."
+  },
+  {
+   "id": 412,
+   "word": "late",
+   "exampleEn": "I am late for school.",
+   "exampleKo": "나는 학교에 늦었어요."
+  },
+  {
+   "id": 413,
+   "word": "lazy",
+   "exampleEn": "The cat is lazy today.",
+   "exampleKo": "그 고양이는 오늘 게을러요."
+  },
+  {
+   "id": 414,
+   "word": "learn",
+   "exampleEn": "I learn English at school.",
+   "exampleKo": "나는 학교에서 영어를 배워요."
+  },
+  {
+   "id": 415,
+   "word": "left",
+   "exampleEn": "Turn left at the corner.",
+   "exampleKo": "모퉁이에서 왼쪽으로 도세요."
+  },
+  {
+   "id": 416,
+   "word": "leg",
+   "exampleEn": "My leg hurts.",
+   "exampleKo": "다리가 아파요."
+  },
+  {
+   "id": 417,
+   "word": "lesson",
+   "exampleEn": "The piano lesson starts at four.",
+   "exampleKo": "피아노 수업은 네 시에 시작해요."
+  },
+  {
+   "id": 418,
+   "word": "letter",
+   "exampleEn": "I wrote a letter to my friend.",
+   "exampleKo": "나는 친구에게 편지를 썼어요."
+  },
+  {
+   "id": 419,
+   "word": "library",
+   "exampleEn": "I borrow books from the library.",
+   "exampleKo": "나는 도서관에서 책을 빌려요."
+  },
+  {
+   "id": 420,
+   "word": "lie",
+   "exampleEn": "Don't lie to me.",
+   "exampleKo": "나한테 거짓말하지 마."
+  },
+  {
+   "id": 421,
+   "word": "life",
+   "exampleEn": "Life is beautiful.",
+   "exampleKo": "삶은 아름다워요."
+  },
+  {
+   "id": 422,
+   "word": "light",
+   "exampleEn": "Turn on the light.",
+   "exampleKo": "불을 켜 주세요."
+  },
+  {
+   "id": 423,
+   "word": "like",
+   "exampleEn": "I like ice cream.",
+   "exampleKo": "나는 아이스크림을 좋아해요."
+  },
+  {
+   "id": 424,
+   "word": "line",
+   "exampleEn": "Stand in line.",
+   "exampleKo": "줄을 서세요."
+  },
+  {
+   "id": 425,
+   "word": "lion",
+   "exampleEn": "The lion is the king of animals.",
+   "exampleKo": "사자는 동물의 왕이에요."
+  },
+  {
+   "id": 426,
+   "word": "lip",
+   "exampleEn": "She has red lips.",
+   "exampleKo": "그녀는 입술이 빨개요."
+  },
+  {
+   "id": 427,
+   "word": "listen",
+   "exampleEn": "Listen to the music.",
+   "exampleKo": "음악을 들어 보세요."
+  },
+  {
+   "id": 428,
+   "word": "little",
+   "exampleEn": "I have a little dog.",
+   "exampleKo": "나는 작은 강아지가 있어요."
+  },
+  {
+   "id": 429,
+   "word": "live",
+   "exampleEn": "I live in Seoul.",
+   "exampleKo": "나는 서울에 살아요."
+  },
+  {
+   "id": 430,
+   "word": "long",
+   "exampleEn": "The snake is long.",
+   "exampleKo": "뱀은 길어요."
+  },
+  {
+   "id": 431,
+   "word": "look",
+   "exampleEn": "Look at the sky.",
+   "exampleKo": "하늘을 봐."
+  },
+  {
+   "id": 432,
+   "word": "love",
+   "exampleEn": "I love my mom.",
+   "exampleKo": "나는 엄마를 사랑해요."
+  },
+  {
+   "id": 433,
+   "word": "low",
+   "exampleEn": "The table is low.",
+   "exampleKo": "그 탁자는 낮아요."
+  },
+  {
+   "id": 434,
+   "word": "luck",
+   "exampleEn": "Good luck on your test!",
+   "exampleKo": "시험 잘 보길 빌어!"
+  },
+  {
+   "id": 435,
+   "word": "lunch",
+   "exampleEn": "We eat lunch at noon.",
+   "exampleKo": "우리는 정오에 점심을 먹어요."
+  },
+  {
+   "id": 436,
+   "word": "mad",
+   "exampleEn": "Dad was mad about the mess.",
+   "exampleKo": "아빠는 어질러진 것에 화가 나셨어요."
+  },
+  {
+   "id": 437,
+   "word": "mail",
+   "exampleEn": "I got mail today.",
+   "exampleKo": "오늘 우편물을 받았어요."
+  },
+  {
+   "id": 438,
+   "word": "make",
+   "exampleEn": "Let's make a snowman.",
+   "exampleKo": "눈사람을 만들자."
+  },
+  {
+   "id": 439,
+   "word": "man",
+   "exampleEn": "The man is reading a paper.",
+   "exampleKo": "그 남자는 신문을 읽고 있어요."
+  },
+  {
+   "id": 440,
+   "word": "many",
+   "exampleEn": "There are many stars tonight.",
+   "exampleKo": "오늘 밤은 별이 많아요."
+  },
+  {
+   "id": 441,
+   "word": "map",
+   "exampleEn": "Look at the map.",
+   "exampleKo": "지도를 보세요."
+  },
+  {
+   "id": 442,
+   "word": "marathon",
+   "exampleEn": "My uncle ran a marathon.",
+   "exampleKo": "우리 삼촌은 마라톤을 뛰었어요."
+  },
+  {
+   "id": 443,
+   "word": "market",
+   "exampleEn": "We buy fruit at the market.",
+   "exampleKo": "우리는 시장에서 과일을 사요."
+  },
+  {
+   "id": 444,
+   "word": "marry",
+   "exampleEn": "They will marry in May.",
+   "exampleKo": "그들은 5월에 결혼할 거예요."
+  },
+  {
+   "id": 445,
+   "word": "mathematics",
+   "exampleEn": "Mathematics is my favorite subject.",
+   "exampleKo": "수학은 내가 가장 좋아하는 과목이에요."
+  },
+  {
+   "id": 446,
+   "word": "may",
+   "exampleEn": "May I go to the toilet?",
+   "exampleKo": "화장실에 가도 되나요?"
+  },
+  {
+   "id": 447,
+   "word": "meat",
+   "exampleEn": "I don't eat meat.",
+   "exampleKo": "나는 고기를 먹지 않아요."
+  },
+  {
+   "id": 448,
+   "word": "medal",
+   "exampleEn": "He won a gold medal.",
+   "exampleKo": "그는 금메달을 땄어요."
+  },
+  {
+   "id": 449,
+   "word": "meet",
+   "exampleEn": "Nice to meet you.",
+   "exampleKo": "만나서 반가워요."
+  },
+  {
+   "id": 450,
+   "word": "member",
+   "exampleEn": "I am a member of the club.",
+   "exampleKo": "나는 그 동아리의 회원이에요."
+  },
+  {
+   "id": 451,
+   "word": "memory",
+   "exampleEn": "I have a good memory.",
+   "exampleKo": "나는 기억력이 좋아요."
+  },
+  {
+   "id": 452,
+   "word": "middle",
+   "exampleEn": "The cat sat in the middle of the room.",
+   "exampleKo": "고양이는 방 한가운데 앉았어요."
+  },
+  {
+   "id": 453,
+   "word": "might",
+   "exampleEn": "It might rain tomorrow.",
+   "exampleKo": "내일 비가 올지도 몰라요."
+  },
+  {
+   "id": 454,
+   "word": "milk",
+   "exampleEn": "I drink milk every morning.",
+   "exampleKo": "나는 매일 아침 우유를 마셔요."
+  },
+  {
+   "id": 455,
+   "word": "mind",
+   "exampleEn": "I changed my mind.",
+   "exampleKo": "나는 마음을 바꿨어요."
+  },
+  {
+   "id": 456,
+   "word": "miss",
+   "exampleEn": "I miss my grandma.",
+   "exampleKo": "나는 할머니가 보고 싶어요."
+  },
+  {
+   "id": 457,
+   "word": "model",
+   "exampleEn": "He made a model airplane.",
+   "exampleKo": "그는 모형 비행기를 만들었어요."
+  },
+  {
+   "id": 458,
+   "word": "money",
+   "exampleEn": "I save my money.",
+   "exampleKo": "나는 돈을 모아요."
+  },
+  {
+   "id": 459,
+   "word": "monkey",
+   "exampleEn": "The monkey ate a banana.",
+   "exampleKo": "원숭이가 바나나를 먹었어요."
+  },
+  {
+   "id": 460,
+   "word": "month",
+   "exampleEn": "January is the first month.",
+   "exampleKo": "1월은 첫 번째 달이에요."
+  },
+  {
+   "id": 461,
+   "word": "moon",
+   "exampleEn": "The moon is round tonight.",
+   "exampleKo": "오늘 밤 달이 둥글어요."
+  },
+  {
+   "id": 462,
+   "word": "morning",
+   "exampleEn": "I wake up early in the morning.",
+   "exampleKo": "나는 아침에 일찍 일어나요."
+  },
+  {
+   "id": 463,
+   "word": "mother",
+   "exampleEn": "My mother is kind.",
+   "exampleKo": "우리 어머니는 다정하세요."
+  },
+  {
+   "id": 464,
+   "word": "mountain",
+   "exampleEn": "We climbed a high mountain.",
+   "exampleKo": "우리는 높은 산에 올랐어요."
+  },
+  {
+   "id": 465,
+   "word": "mouse",
+   "exampleEn": "A mouse ran under the bed.",
+   "exampleKo": "쥐가 침대 밑으로 달려갔어요."
+  },
+  {
+   "id": 466,
+   "word": "mouth",
+   "exampleEn": "Open your mouth.",
+   "exampleKo": "입을 벌리세요."
+  },
+  {
+   "id": 467,
+   "word": "move",
+   "exampleEn": "Don't move.",
+   "exampleKo": "움직이지 마."
+  },
+  {
+   "id": 468,
+   "word": "movie",
+   "exampleEn": "We watched a movie.",
+   "exampleKo": "우리는 영화를 봤어요."
+  },
+  {
+   "id": 469,
+   "word": "much",
+   "exampleEn": "I don't have much time.",
+   "exampleKo": "나는 시간이 많지 않아요."
+  },
+  {
+   "id": 470,
+   "word": "music",
+   "exampleEn": "I listen to music.",
+   "exampleKo": "나는 음악을 들어요."
+  },
+  {
+   "id": 471,
+   "word": "must",
+   "exampleEn": "You must wear a helmet.",
+   "exampleKo": "너는 헬멧을 써야 해."
+  },
+  {
+   "id": 472,
+   "word": "name",
+   "exampleEn": "My name is Minho.",
+   "exampleKo": "내 이름은 민호예요."
+  },
+  {
+   "id": 473,
+   "word": "nation",
+   "exampleEn": "Korea is a small nation.",
+   "exampleKo": "한국은 작은 나라예요."
+  },
+  {
+   "id": 474,
+   "word": "nature",
+   "exampleEn": "I love nature.",
+   "exampleKo": "나는 자연을 사랑해요."
+  },
+  {
+   "id": 475,
+   "word": "near",
+   "exampleEn": "My house is near the park.",
+   "exampleKo": "우리 집은 공원 가까이에 있어요."
+  },
+  {
+   "id": 476,
+   "word": "neck",
+   "exampleEn": "A giraffe has a long neck.",
+   "exampleKo": "기린은 목이 길어요."
+  },
+  {
+   "id": 477,
+   "word": "need",
+   "exampleEn": "I need a pencil.",
+   "exampleKo": "나는 연필이 필요해요."
+  },
+  {
+   "id": 478,
+   "word": "never",
+   "exampleEn": "I never eat spicy food.",
+   "exampleKo": "나는 매운 음식을 절대 안 먹어요."
+  },
+  {
+   "id": 479,
+   "word": "new",
+   "exampleEn": "I got a new bag.",
+   "exampleKo": "나는 새 가방을 받았어요."
+  },
+  {
+   "id": 480,
+   "word": "news",
+   "exampleEn": "Did you hear the news?",
+   "exampleKo": "그 소식 들었니?"
+  },
+  {
+   "id": 481,
+   "word": "newspaper",
+   "exampleEn": "Grandpa reads the newspaper.",
+   "exampleKo": "할아버지는 신문을 읽으세요."
+  },
+  {
+   "id": 482,
+   "word": "next",
+   "exampleEn": "See you next week.",
+   "exampleKo": "다음 주에 만나요."
+  },
+  {
+   "id": 483,
+   "word": "nice",
+   "exampleEn": "You have a nice room.",
+   "exampleKo": "너는 방이 멋져."
+  },
+  {
+   "id": 484,
+   "word": "night",
+   "exampleEn": "The stars come out at night.",
+   "exampleKo": "별은 밤에 나와요."
+  },
+  {
+   "id": 485,
+   "word": "nine",
+   "exampleEn": "School starts at nine.",
+   "exampleKo": "학교는 아홉 시에 시작해요."
+  },
+  {
+   "id": 486,
+   "word": "no",
+   "exampleEn": "No, thank you.",
+   "exampleKo": "아니요, 괜찮아요."
+  },
+  {
+   "id": 487,
+   "word": "north",
+   "exampleEn": "Birds fly north in summer.",
+   "exampleKo": "새들은 여름에 북쪽으로 날아가요."
+  },
+  {
+   "id": 488,
+   "word": "nose",
+   "exampleEn": "The elephant has a long nose.",
+   "exampleKo": "코끼리는 코가 길어요."
+  },
+  {
+   "id": 489,
+   "word": "not",
+   "exampleEn": "I am not hungry.",
+   "exampleKo": "나는 배고프지 않아요."
+  },
+  {
+   "id": 490,
+   "word": "note",
+   "exampleEn": "I wrote a note for my mom.",
+   "exampleKo": "나는 엄마에게 메모를 남겼어요."
+  },
+  {
+   "id": 491,
+   "word": "notebook",
+   "exampleEn": "I write in my notebook.",
+   "exampleKo": "나는 공책에 글을 써요."
+  },
+  {
+   "id": 492,
+   "word": "nothing",
+   "exampleEn": "There is nothing in the box.",
+   "exampleKo": "상자 안에는 아무것도 없어요."
+  },
+  {
+   "id": 493,
+   "word": "now",
+   "exampleEn": "I am eating now.",
+   "exampleKo": "나는 지금 먹고 있어요."
+  },
+  {
+   "id": 494,
+   "word": "number",
+   "exampleEn": "My lucky number is seven.",
+   "exampleKo": "내 행운의 숫자는 7이에요."
+  },
+  {
+   "id": 495,
+   "word": "nurse",
+   "exampleEn": "The nurse is kind.",
+   "exampleKo": "간호사 선생님은 친절해요."
+  },
+  {
+   "id": 496,
+   "word": "of",
+   "exampleEn": "This is a picture of my family.",
+   "exampleKo": "이것은 우리 가족 사진이에요."
+  },
+  {
+   "id": 497,
+   "word": "off",
+   "exampleEn": "Turn off the light.",
+   "exampleKo": "불을 끄세요."
+  },
+  {
+   "id": 498,
+   "word": "office",
+   "exampleEn": "My dad is at the office.",
+   "exampleKo": "아빠는 사무실에 계세요."
+  },
+  {
+   "id": 499,
+   "word": "often",
+   "exampleEn": "I often play soccer.",
+   "exampleKo": "나는 축구를 자주 해요."
+  },
+  {
+   "id": 500,
+   "word": "oil",
+   "exampleEn": "Cars need oil.",
+   "exampleKo": "자동차에는 기름이 필요해요."
+  },
+  {
+   "id": 501,
+   "word": "okay",
+   "exampleEn": "Is it okay if I sit here?",
+   "exampleKo": "여기 앉아도 괜찮을까요?"
+  },
+  {
+   "id": 502,
+   "word": "old",
+   "exampleEn": "My grandfather is old.",
+   "exampleKo": "우리 할아버지는 연세가 많으세요."
+  },
+  {
+   "id": 503,
+   "word": "on",
+   "exampleEn": "The book is on the desk.",
+   "exampleKo": "책이 책상 위에 있어요."
+  },
+  {
+   "id": 504,
+   "word": "one",
+   "exampleEn": "I have one sister.",
+   "exampleKo": "나는 언니가 한 명 있어요."
+  },
+  {
+   "id": 505,
+   "word": "only",
+   "exampleEn": "I have only one pencil.",
+   "exampleKo": "나는 연필이 하나밖에 없어요."
+  },
+  {
+   "id": 506,
+   "word": "open",
+   "exampleEn": "Open your book.",
+   "exampleKo": "책을 펴세요."
+  },
+  {
+   "id": 507,
+   "word": "or",
+   "exampleEn": "Do you want tea or milk?",
+   "exampleKo": "차를 마실래, 우유를 마실래?"
+  },
+  {
+   "id": 508,
+   "word": "orange",
+   "exampleEn": "I like orange juice.",
+   "exampleKo": "나는 오렌지 주스를 좋아해요."
+  },
+  {
+   "id": 509,
+   "word": "out",
+   "exampleEn": "The cat went out.",
+   "exampleKo": "고양이가 밖으로 나갔어요."
+  },
+  {
+   "id": 510,
+   "word": "over",
+   "exampleEn": "The plane flew over the city.",
+   "exampleKo": "비행기가 도시 위를 날아갔어요."
+  },
+  {
+   "id": 511,
+   "word": "page",
+   "exampleEn": "Open to page ten.",
+   "exampleKo": "10쪽을 펴세요."
+  },
+  {
+   "id": 512,
+   "word": "paint",
+   "exampleEn": "Let's paint the wall blue.",
+   "exampleKo": "벽을 파랗게 칠하자."
+  },
+  {
+   "id": 513,
+   "word": "pants",
+   "exampleEn": "I need new pants.",
+   "exampleKo": "나는 새 바지가 필요해요."
+  },
+  {
+   "id": 514,
+   "word": "paper",
+   "exampleEn": "Give me a sheet of paper.",
+   "exampleKo": "종이 한 장만 주세요."
+  },
+  {
+   "id": 515,
+   "word": "parent",
+   "exampleEn": "My parents are kind.",
+   "exampleKo": "우리 부모님은 다정하세요."
+  },
+  {
+   "id": 516,
+   "word": "park",
+   "exampleEn": "We play in the park.",
+   "exampleKo": "우리는 공원에서 놀아요."
+  },
+  {
+   "id": 517,
+   "word": "part",
+   "exampleEn": "This is the best part of the movie.",
+   "exampleKo": "이건 영화에서 가장 좋은 부분이에요."
+  },
+  {
+   "id": 518,
+   "word": "partner",
+   "exampleEn": "Work with a partner.",
+   "exampleKo": "짝과 함께 하세요."
+  },
+  {
+   "id": 519,
+   "word": "party",
+   "exampleEn": "I am going to a birthday party.",
+   "exampleKo": "나는 생일 파티에 가요."
+  },
+  {
+   "id": 520,
+   "word": "pass",
+   "exampleEn": "Please pass me the salt.",
+   "exampleKo": "소금 좀 건네주세요."
+  },
+  {
+   "id": 521,
+   "word": "pay",
+   "exampleEn": "I will pay for lunch.",
+   "exampleKo": "점심값은 내가 낼게."
+  },
+  {
+   "id": 522,
+   "word": "pen",
+   "exampleEn": "I write with a blue pen.",
+   "exampleKo": "나는 파란 펜으로 써요."
+  },
+  {
+   "id": 523,
+   "word": "pencil",
+   "exampleEn": "Sharpen your pencil.",
+   "exampleKo": "연필을 깎으세요."
+  },
+  {
+   "id": 524,
+   "word": "people",
+   "exampleEn": "Many people are in the park.",
+   "exampleKo": "공원에 사람들이 많아요."
+  },
+  {
+   "id": 525,
+   "word": "piano",
+   "exampleEn": "She plays the piano well.",
+   "exampleKo": "그녀는 피아노를 잘 쳐요."
+  },
+  {
+   "id": 526,
+   "word": "pick",
+   "exampleEn": "Pick a card.",
+   "exampleKo": "카드를 한 장 골라 봐."
+  },
+  {
+   "id": 527,
+   "word": "picture",
+   "exampleEn": "He drew a nice picture.",
+   "exampleKo": "그는 멋진 그림을 그렸어요."
+  },
+  {
+   "id": 528,
+   "word": "pig",
+   "exampleEn": "The pig is in the mud.",
+   "exampleKo": "돼지가 진흙 속에 있어요."
+  },
+  {
+   "id": 529,
+   "word": "pilot",
+   "exampleEn": "The pilot flies the plane.",
+   "exampleKo": "조종사가 비행기를 몰아요."
+  },
+  {
+   "id": 530,
+   "word": "pink",
+   "exampleEn": "She has a pink bag.",
+   "exampleKo": "그녀는 분홍색 가방이 있어요."
+  },
+  {
+   "id": 531,
+   "word": "pizza",
+   "exampleEn": "We ordered a big pizza.",
+   "exampleKo": "우리는 큰 피자를 주문했어요."
+  },
+  {
+   "id": 532,
+   "word": "place",
+   "exampleEn": "This is my favorite place.",
+   "exampleKo": "여기는 내가 가장 좋아하는 장소예요."
+  },
+  {
+   "id": 533,
+   "word": "plan",
+   "exampleEn": "I have a plan for tomorrow.",
+   "exampleKo": "나는 내일 계획이 있어요."
+  },
+  {
+   "id": 534,
+   "word": "plastic",
+   "exampleEn": "Don't throw plastic away here.",
+   "exampleKo": "여기에 플라스틱을 버리지 마세요."
+  },
+  {
+   "id": 535,
+   "word": "play",
+   "exampleEn": "Let's play outside.",
+   "exampleKo": "밖에서 놀자."
+  },
+  {
+   "id": 536,
+   "word": "please",
+   "exampleEn": "Please sit down.",
+   "exampleKo": "앉아 주세요."
+  },
+  {
+   "id": 537,
+   "word": "point",
+   "exampleEn": "Please point to the door.",
+   "exampleKo": "문을 가리켜 보세요."
+  },
+  {
+   "id": 538,
+   "word": "police",
+   "exampleEn": "The police helped the lost boy.",
+   "exampleKo": "경찰이 길 잃은 소년을 도왔어요."
+  },
+  {
+   "id": 539,
+   "word": "poor",
+   "exampleEn": "The poor boy had no shoes.",
+   "exampleKo": "그 가난한 소년은 신발이 없었어요."
+  },
+  {
+   "id": 540,
+   "word": "potato",
+   "exampleEn": "I like fried potatoes.",
+   "exampleKo": "나는 감자튀김을 좋아해요."
+  },
+  {
+   "id": 541,
+   "word": "power",
+   "exampleEn": "The sun gives us power.",
+   "exampleKo": "태양은 우리에게 힘을 줘요."
+  },
+  {
+   "id": 542,
+   "word": "present",
+   "exampleEn": "I got a nice present.",
+   "exampleKo": "나는 멋진 선물을 받았어요."
+  },
+  {
+   "id": 543,
+   "word": "pretty",
+   "exampleEn": "The flower is pretty.",
+   "exampleKo": "그 꽃은 예뻐요."
+  },
+  {
+   "id": 544,
+   "word": "prince",
+   "exampleEn": "The prince lives in a castle.",
+   "exampleKo": "왕자는 성에 살아요."
+  },
+  {
+   "id": 545,
+   "word": "print",
+   "exampleEn": "Please print this page.",
+   "exampleKo": "이 쪽을 인쇄해 주세요."
+  },
+  {
+   "id": 546,
+   "word": "problem",
+   "exampleEn": "I have a problem.",
+   "exampleKo": "나한테 문제가 있어요."
+  },
+  {
+   "id": 547,
+   "word": "program",
+   "exampleEn": "I like this TV program.",
+   "exampleKo": "나는 이 텔레비전 프로그램이 좋아요."
+  },
+  {
+   "id": 548,
+   "word": "project",
+   "exampleEn": "We did a class project.",
+   "exampleKo": "우리는 학급 과제를 했어요."
+  },
+  {
+   "id": 549,
+   "word": "puppy",
+   "exampleEn": "The puppy is so cute.",
+   "exampleKo": "그 강아지는 너무 귀여워요."
+  },
+  {
+   "id": 550,
+   "word": "push",
+   "exampleEn": "Push the door.",
+   "exampleKo": "문을 미세요."
+  },
+  {
+   "id": 551,
+   "word": "put",
+   "exampleEn": "Put the book on the table.",
+   "exampleKo": "책을 탁자 위에 놓으세요."
+  },
+  {
+   "id": 552,
+   "word": "queen",
+   "exampleEn": "The queen wears a crown.",
+   "exampleKo": "여왕은 왕관을 써요."
+  },
+  {
+   "id": 553,
+   "word": "question",
+   "exampleEn": "I have a question.",
+   "exampleKo": "질문이 있어요."
+  },
+  {
+   "id": 554,
+   "word": "quick",
+   "exampleEn": "Be quick!",
+   "exampleKo": "서둘러!"
+  },
+  {
+   "id": 555,
+   "word": "quiet",
+   "exampleEn": "Please be quiet.",
+   "exampleKo": "조용히 해 주세요."
+  },
+  {
+   "id": 556,
+   "word": "quiz",
+   "exampleEn": "We had a quiz today.",
+   "exampleKo": "오늘 퀴즈를 봤어요."
+  },
+  {
+   "id": 557,
+   "word": "rabbit",
+   "exampleEn": "The rabbit eats carrots.",
+   "exampleKo": "토끼는 당근을 먹어요."
+  },
+  {
+   "id": 558,
+   "word": "race",
+   "exampleEn": "He won the race.",
+   "exampleKo": "그는 경주에서 이겼어요."
+  },
+  {
+   "id": 559,
+   "word": "radio",
+   "exampleEn": "Grandpa listens to the radio.",
+   "exampleKo": "할아버지는 라디오를 들으세요."
+  },
+  {
+   "id": 560,
+   "word": "rain",
+   "exampleEn": "I like the sound of rain.",
+   "exampleKo": "나는 빗소리가 좋아요."
+  },
+  {
+   "id": 561,
+   "word": "read",
+   "exampleEn": "I read a book every night.",
+   "exampleKo": "나는 매일 밤 책을 읽어요."
+  },
+  {
+   "id": 562,
+   "word": "ready",
+   "exampleEn": "Are you ready?",
+   "exampleKo": "준비됐니?"
+  },
+  {
+   "id": 563,
+   "word": "recreation",
+   "exampleEn": "We have recreation time after lunch.",
+   "exampleKo": "점심 후에는 오락 시간이 있어요."
+  },
+  {
+   "id": 564,
+   "word": "red",
+   "exampleEn": "The apple is red.",
+   "exampleKo": "사과는 빨간색이에요."
+  },
+  {
+   "id": 565,
+   "word": "remember",
+   "exampleEn": "I remember your name.",
+   "exampleKo": "나는 네 이름을 기억해."
+  },
+  {
+   "id": 566,
+   "word": "restaurant",
+   "exampleEn": "We ate at a Korean restaurant.",
+   "exampleKo": "우리는 한국 식당에서 먹었어요."
+  },
+  {
+   "id": 567,
+   "word": "restroom",
+   "exampleEn": "Where is the restroom?",
+   "exampleKo": "화장실이 어디예요?"
+  },
+  {
+   "id": 568,
+   "word": "return",
+   "exampleEn": "Please return the book tomorrow.",
+   "exampleKo": "그 책을 내일 돌려주세요."
+  },
+  {
+   "id": 569,
+   "word": "ribbon",
+   "exampleEn": "She tied a ribbon in her hair.",
+   "exampleKo": "그녀는 머리에 리본을 묶었어요."
+  },
+  {
+   "id": 570,
+   "word": "rich",
+   "exampleEn": "The rich man has a big house.",
+   "exampleKo": "그 부유한 남자는 큰 집이 있어요."
+  },
+  {
+   "id": 571,
+   "word": "right",
+   "exampleEn": "Turn right at the shop.",
+   "exampleKo": "가게에서 오른쪽으로 도세요."
+  },
+  {
+   "id": 572,
+   "word": "ring",
+   "exampleEn": "She wears a gold ring.",
+   "exampleKo": "그녀는 금반지를 끼고 있어요."
+  },
+  {
+   "id": 573,
+   "word": "river",
+   "exampleEn": "The river is long.",
+   "exampleKo": "그 강은 길어요."
+  },
+  {
+   "id": 574,
+   "word": "road",
+   "exampleEn": "The road is wide.",
+   "exampleKo": "그 도로는 넓어요."
+  },
+  {
+   "id": 575,
+   "word": "robot",
+   "exampleEn": "The robot can dance.",
+   "exampleKo": "그 로봇은 춤을 출 수 있어요."
+  },
+  {
+   "id": 576,
+   "word": "rock",
+   "exampleEn": "The rock is heavy.",
+   "exampleKo": "그 바위는 무거워요."
+  },
+  {
+   "id": 577,
+   "word": "room",
+   "exampleEn": "My room is small.",
+   "exampleKo": "내 방은 작아요."
+  },
+  {
+   "id": 578,
+   "word": "rose",
+   "exampleEn": "She gave me a red rose.",
+   "exampleKo": "그녀는 나에게 빨간 장미를 주었어요."
+  },
+  {
+   "id": 579,
+   "word": "run",
+   "exampleEn": "I run in the morning.",
+   "exampleKo": "나는 아침에 달려요."
+  },
+  {
+   "id": 580,
+   "word": "sad",
+   "exampleEn": "I feel sad today.",
+   "exampleKo": "나는 오늘 슬퍼요."
+  },
+  {
+   "id": 581,
+   "word": "safe",
+   "exampleEn": "The park is safe.",
+   "exampleKo": "그 공원은 안전해요."
+  },
+  {
+   "id": 582,
+   "word": "salad",
+   "exampleEn": "I eat salad for lunch.",
+   "exampleKo": "나는 점심으로 샐러드를 먹어요."
+  },
+  {
+   "id": 583,
+   "word": "sale",
+   "exampleEn": "The shoes are on sale.",
+   "exampleKo": "그 신발은 할인 중이에요."
+  },
+  {
+   "id": 584,
+   "word": "salt",
+   "exampleEn": "Add a little salt.",
+   "exampleKo": "소금을 조금 넣으세요."
+  },
+  {
+   "id": 585,
+   "word": "same",
+   "exampleEn": "We have the same bag.",
+   "exampleKo": "우리는 같은 가방을 가지고 있어요."
+  },
+  {
+   "id": 586,
+   "word": "sand",
+   "exampleEn": "The kids play in the sand.",
+   "exampleKo": "아이들이 모래에서 놀아요."
+  },
+  {
+   "id": 587,
+   "word": "sandwich",
+   "exampleEn": "I made a sandwich.",
+   "exampleKo": "나는 샌드위치를 만들었어요."
+  },
+  {
+   "id": 588,
+   "word": "save",
+   "exampleEn": "Firefighters save people.",
+   "exampleKo": "소방관은 사람들을 구해요."
+  },
+  {
+   "id": 589,
+   "word": "say",
+   "exampleEn": "Say hello to your teacher.",
+   "exampleKo": "선생님께 인사드려라."
+  },
+  {
+   "id": 590,
+   "word": "school",
+   "exampleEn": "I go to school by bus.",
+   "exampleKo": "나는 버스로 학교에 가요."
+  },
+  {
+   "id": 591,
+   "word": "science",
+   "exampleEn": "Science is fun.",
+   "exampleKo": "과학은 재미있어요."
+  },
+  {
+   "id": 592,
+   "word": "scissors",
+   "exampleEn": "Use scissors to cut the paper.",
+   "exampleKo": "종이를 자를 때는 가위를 쓰세요."
+  },
+  {
+   "id": 593,
+   "word": "score",
+   "exampleEn": "What is the score?",
+   "exampleKo": "점수가 몇 대 몇이에요?"
+  },
+  {
+   "id": 594,
+   "word": "sea",
+   "exampleEn": "The sea is blue.",
+   "exampleKo": "바다는 파래요."
+  },
+  {
+   "id": 595,
+   "word": "season",
+   "exampleEn": "Summer is my favorite season.",
+   "exampleKo": "여름은 내가 가장 좋아하는 계절이에요."
+  },
+  {
+   "id": 596,
+   "word": "second",
+   "exampleEn": "I am the second in line.",
+   "exampleKo": "나는 줄에서 두 번째예요."
+  },
+  {
+   "id": 597,
+   "word": "see",
+   "exampleEn": "I see a bird.",
+   "exampleKo": "새가 보여요."
+  },
+  {
+   "id": 598,
+   "word": "sell",
+   "exampleEn": "They sell fresh fruit.",
+   "exampleKo": "그들은 신선한 과일을 팔아요."
+  },
+  {
+   "id": 599,
+   "word": "send",
+   "exampleEn": "I will send you a letter.",
+   "exampleKo": "너에게 편지를 보낼게."
+  },
+  {
+   "id": 600,
+   "word": "service",
+   "exampleEn": "The service was great.",
+   "exampleKo": "서비스가 아주 좋았어요."
+  },
+  {
+   "id": 601,
+   "word": "set",
+   "exampleEn": "Set the table, please.",
+   "exampleKo": "상을 차려 주세요."
+  },
+  {
+   "id": 602,
+   "word": "seven",
+   "exampleEn": "There are seven days in a week.",
+   "exampleKo": "일주일은 칠 일이에요."
+  },
+  {
+   "id": 603,
+   "word": "she",
+   "exampleEn": "She is my sister.",
+   "exampleKo": "그녀는 내 언니예요."
+  },
+  {
+   "id": 604,
+   "word": "ship",
+   "exampleEn": "The ship sails to Jeju.",
+   "exampleKo": "그 배는 제주로 가요."
+  },
+  {
+   "id": 605,
+   "word": "shirt",
+   "exampleEn": "He wears a white shirt.",
+   "exampleKo": "그는 하얀 셔츠를 입고 있어요."
+  },
+  {
+   "id": 606,
+   "word": "shoe",
+   "exampleEn": "I need new shoes.",
+   "exampleKo": "나는 새 신발이 필요해요."
+  },
+  {
+   "id": 607,
+   "word": "shop",
+   "exampleEn": "The shop opens at ten.",
+   "exampleKo": "그 가게는 열 시에 열어요."
+  },
+  {
+   "id": 608,
+   "word": "short",
+   "exampleEn": "My hair is short.",
+   "exampleKo": "내 머리는 짧아요."
+  },
+  {
+   "id": 609,
+   "word": "should",
+   "exampleEn": "You should brush your teeth.",
+   "exampleKo": "너는 이를 닦아야 해."
+  },
+  {
+   "id": 610,
+   "word": "show",
+   "exampleEn": "Show me your picture.",
+   "exampleKo": "네 그림을 보여 줘."
+  },
+  {
+   "id": 611,
+   "word": "shy",
+   "exampleEn": "The shy girl didn't speak.",
+   "exampleKo": "수줍은 소녀는 말을 하지 않았어요."
+  },
+  {
+   "id": 612,
+   "word": "sick",
+   "exampleEn": "I am sick today.",
+   "exampleKo": "나는 오늘 아파요."
+  },
+  {
+   "id": 613,
+   "word": "side",
+   "exampleEn": "Sit by my side.",
+   "exampleKo": "내 옆에 앉아."
+  },
+  {
+   "id": 614,
+   "word": "sing",
+   "exampleEn": "Let's sing a song.",
+   "exampleKo": "노래를 부르자."
+  },
+  {
+   "id": 615,
+   "word": "sister",
+   "exampleEn": "My sister is ten years old.",
+   "exampleKo": "우리 언니는 열 살이에요."
+  },
+  {
+   "id": 616,
+   "word": "sit",
+   "exampleEn": "Please sit here.",
+   "exampleKo": "여기에 앉으세요."
+  },
+  {
+   "id": 617,
+   "word": "six",
+   "exampleEn": "I get up at six.",
+   "exampleKo": "나는 여섯 시에 일어나요."
+  },
+  {
+   "id": 618,
+   "word": "size",
+   "exampleEn": "What size do you wear?",
+   "exampleKo": "몇 사이즈를 입으세요?"
+  },
+  {
+   "id": 619,
+   "word": "skate",
+   "exampleEn": "I like to skate in winter.",
+   "exampleKo": "나는 겨울에 스케이트 타는 걸 좋아해요."
+  },
+  {
+   "id": 620,
+   "word": "ski",
+   "exampleEn": "We ski on the snow.",
+   "exampleKo": "우리는 눈 위에서 스키를 타요."
+  },
+  {
+   "id": 621,
+   "word": "skin",
+   "exampleEn": "Her skin is soft.",
+   "exampleKo": "그녀의 피부는 부드러워요."
+  },
+  {
+   "id": 622,
+   "word": "skirt",
+   "exampleEn": "She wears a long skirt.",
+   "exampleKo": "그녀는 긴 치마를 입고 있어요."
+  },
+  {
+   "id": 623,
+   "word": "sky",
+   "exampleEn": "The sky is full of stars.",
+   "exampleKo": "하늘에 별이 가득해요."
+  },
+  {
+   "id": 624,
+   "word": "sleep",
+   "exampleEn": "I sleep eight hours.",
+   "exampleKo": "나는 여덟 시간을 자요."
+  },
+  {
+   "id": 625,
+   "word": "slow",
+   "exampleEn": "The turtle is slow.",
+   "exampleKo": "거북이는 느려요."
+  },
+  {
+   "id": 626,
+   "word": "small",
+   "exampleEn": "The mouse is small.",
+   "exampleKo": "쥐는 작아요."
+  },
+  {
+   "id": 627,
+   "word": "smell",
+   "exampleEn": "I can smell cookies.",
+   "exampleKo": "쿠키 냄새가 나요."
+  },
+  {
+   "id": 628,
+   "word": "smile",
+   "exampleEn": "Please smile for the picture.",
+   "exampleKo": "사진을 찍으니 웃어 주세요."
+  },
+  {
+   "id": 629,
+   "word": "snow",
+   "exampleEn": "It will snow tomorrow.",
+   "exampleKo": "내일 눈이 올 거예요."
+  },
+  {
+   "id": 630,
+   "word": "so",
+   "exampleEn": "I was tired, so I went to bed.",
+   "exampleKo": "나는 피곤해서 잠자리에 들었어요."
+  },
+  {
+   "id": 631,
+   "word": "soccer",
+   "exampleEn": "We play soccer after school.",
+   "exampleKo": "우리는 방과 후에 축구를 해요."
+  },
+  {
+   "id": 632,
+   "word": "sock",
+   "exampleEn": "I lost one sock.",
+   "exampleKo": "나는 양말 한 짝을 잃어버렸어요."
+  },
+  {
+   "id": 633,
+   "word": "soft",
+   "exampleEn": "The pillow is soft.",
+   "exampleKo": "베개가 부드러워요."
+  },
+  {
+   "id": 634,
+   "word": "software",
+   "exampleEn": "This software is free.",
+   "exampleKo": "이 소프트웨어는 무료예요."
+  },
+  {
+   "id": 635,
+   "word": "some",
+   "exampleEn": "I want some water.",
+   "exampleKo": "나는 물을 조금 마시고 싶어요."
+  },
+  {
+   "id": 636,
+   "word": "son",
+   "exampleEn": "They have one son.",
+   "exampleKo": "그들에게는 아들이 하나 있어요."
+  },
+  {
+   "id": 637,
+   "word": "song",
+   "exampleEn": "She sang a happy song.",
+   "exampleKo": "그녀는 즐거운 노래를 불렀어요."
+  },
+  {
+   "id": 638,
+   "word": "sorry",
+   "exampleEn": "I am sorry.",
+   "exampleKo": "미안해요."
+  },
+  {
+   "id": 639,
+   "word": "sound",
+   "exampleEn": "I hear a strange sound.",
+   "exampleKo": "이상한 소리가 들려요."
+  },
+  {
+   "id": 640,
+   "word": "soup",
+   "exampleEn": "The soup is hot.",
+   "exampleKo": "수프가 뜨거워요."
+  },
+  {
+   "id": 641,
+   "word": "south",
+   "exampleEn": "Birds fly south in winter.",
+   "exampleKo": "새들은 겨울에 남쪽으로 날아가요."
+  },
+  {
+   "id": 642,
+   "word": "space",
+   "exampleEn": "The astronaut is in space.",
+   "exampleKo": "우주비행사는 우주에 있어요."
+  },
+  {
+   "id": 643,
+   "word": "spaghetti",
+   "exampleEn": "I like spaghetti.",
+   "exampleKo": "나는 스파게티를 좋아해요."
+  },
+  {
+   "id": 644,
+   "word": "speak",
+   "exampleEn": "Can you speak English?",
+   "exampleKo": "영어를 말할 수 있니?"
+  },
+  {
+   "id": 645,
+   "word": "speed",
+   "exampleEn": "The car has a high speed.",
+   "exampleKo": "그 차는 속도가 빨라요."
+  },
+  {
+   "id": 646,
+   "word": "spoon",
+   "exampleEn": "Use a spoon for the soup.",
+   "exampleKo": "수프는 숟가락으로 드세요."
+  },
+  {
+   "id": 647,
+   "word": "sport",
+   "exampleEn": "My favorite sport is tennis.",
+   "exampleKo": "내가 가장 좋아하는 스포츠는 테니스예요."
+  },
+  {
+   "id": 648,
+   "word": "spring",
+   "exampleEn": "Flowers bloom in spring.",
+   "exampleKo": "꽃은 봄에 피어요."
+  },
+  {
+   "id": 649,
+   "word": "staff",
+   "exampleEn": "The staff is friendly.",
+   "exampleKo": "직원들이 친절해요."
+  },
+  {
+   "id": 650,
+   "word": "stand",
+   "exampleEn": "Please stand up.",
+   "exampleKo": "일어서 주세요."
+  },
+  {
+   "id": 651,
+   "word": "star",
+   "exampleEn": "I see a bright star.",
+   "exampleKo": "밝은 별이 보여요."
+  },
+  {
+   "id": 652,
+   "word": "start",
+   "exampleEn": "Let's start the game.",
+   "exampleKo": "게임을 시작하자."
+  },
+  {
+   "id": 653,
+   "word": "stay",
+   "exampleEn": "Please stay here.",
+   "exampleKo": "여기에 머물러 주세요."
+  },
+  {
+   "id": 654,
+   "word": "steak",
+   "exampleEn": "I had a steak for dinner.",
+   "exampleKo": "나는 저녁으로 스테이크를 먹었어요."
+  },
+  {
+   "id": 655,
+   "word": "stone",
+   "exampleEn": "He threw a stone into the lake.",
+   "exampleKo": "그는 호수에 돌을 던졌어요."
+  },
+  {
+   "id": 656,
+   "word": "stop",
+   "exampleEn": "Stop at the red light.",
+   "exampleKo": "빨간불에서 멈추세요."
+  },
+  {
+   "id": 657,
+   "word": "store",
+   "exampleEn": "I went to the store.",
+   "exampleKo": "나는 가게에 갔어요."
+  },
+  {
+   "id": 658,
+   "word": "story",
+   "exampleEn": "Tell me a story.",
+   "exampleKo": "이야기 하나 해 줘."
+  },
+  {
+   "id": 659,
+   "word": "street",
+   "exampleEn": "The street is busy.",
+   "exampleKo": "그 거리는 붐벼요."
+  },
+  {
+   "id": 660,
+   "word": "strong",
+   "exampleEn": "He is strong.",
+   "exampleKo": "그는 힘이 세요."
+  },
+  {
+   "id": 661,
+   "word": "study",
+   "exampleEn": "I study English every day.",
+   "exampleKo": "나는 매일 영어를 공부해요."
+  },
+  {
+   "id": 662,
+   "word": "style",
+   "exampleEn": "I like your style.",
+   "exampleKo": "나는 네 스타일이 마음에 들어."
+  },
+  {
+   "id": 663,
+   "word": "subway",
+   "exampleEn": "I take the subway to school.",
+   "exampleKo": "나는 지하철을 타고 학교에 가요."
+  },
+  {
+   "id": 664,
+   "word": "sugar",
+   "exampleEn": "Don't eat too much sugar.",
+   "exampleKo": "설탕을 너무 많이 먹지 마세요."
+  },
+  {
+   "id": 665,
+   "word": "summer",
+   "exampleEn": "It is hot in summer.",
+   "exampleKo": "여름에는 더워요."
+  },
+  {
+   "id": 666,
+   "word": "sun",
+   "exampleEn": "The sun is bright.",
+   "exampleKo": "태양이 밝아요."
+  },
+  {
+   "id": 667,
+   "word": "sure",
+   "exampleEn": "I am sure he will win.",
+   "exampleKo": "나는 그가 이길 거라고 확신해요."
+  },
+  {
+   "id": 668,
+   "word": "swim",
+   "exampleEn": "Fish swim in the sea.",
+   "exampleKo": "물고기는 바다에서 헤엄쳐요."
+  },
+  {
+   "id": 669,
+   "word": "table",
+   "exampleEn": "Put the plates on the table.",
+   "exampleKo": "접시를 탁자 위에 놓으세요."
+  },
+  {
+   "id": 670,
+   "word": "tail",
+   "exampleEn": "The dog wagged its tail.",
+   "exampleKo": "개가 꼬리를 흔들었어요."
+  },
+  {
+   "id": 671,
+   "word": "take",
+   "exampleEn": "Take an umbrella with you.",
+   "exampleKo": "우산을 가져가렴."
+  },
+  {
+   "id": 672,
+   "word": "talk",
+   "exampleEn": "Let's talk about the trip.",
+   "exampleKo": "여행에 대해 이야기하자."
+  },
+  {
+   "id": 673,
+   "word": "tall",
+   "exampleEn": "My father is tall.",
+   "exampleKo": "우리 아빠는 키가 커요."
+  },
+  {
+   "id": 674,
+   "word": "tape",
+   "exampleEn": "I need tape to fix the paper.",
+   "exampleKo": "종이를 붙이려면 테이프가 필요해요."
+  },
+  {
+   "id": 675,
+   "word": "taste",
+   "exampleEn": "Taste the soup.",
+   "exampleKo": "수프를 맛보세요."
+  },
+  {
+   "id": 676,
+   "word": "taxi",
+   "exampleEn": "We took a taxi.",
+   "exampleKo": "우리는 택시를 탔어요."
+  },
+  {
+   "id": 677,
+   "word": "teach",
+   "exampleEn": "My mom teaches English.",
+   "exampleKo": "우리 엄마는 영어를 가르치세요."
+  },
+  {
+   "id": 678,
+   "word": "team",
+   "exampleEn": "Our team won the game.",
+   "exampleKo": "우리 팀이 경기에서 이겼어요."
+  },
+  {
+   "id": 679,
+   "word": "telephone",
+   "exampleEn": "The telephone is ringing.",
+   "exampleKo": "전화가 울리고 있어요."
+  },
+  {
+   "id": 680,
+   "word": "television",
+   "exampleEn": "We watch television at night.",
+   "exampleKo": "우리는 밤에 텔레비전을 봐요."
+  },
+  {
+   "id": 681,
+   "word": "tell",
+   "exampleEn": "Tell me your name.",
+   "exampleKo": "네 이름을 말해 줘."
+  },
+  {
+   "id": 682,
+   "word": "ten",
+   "exampleEn": "I have ten fingers.",
+   "exampleKo": "나는 손가락이 열 개 있어요."
+  },
+  {
+   "id": 683,
+   "word": "tennis",
+   "exampleEn": "They play tennis on Sunday.",
+   "exampleKo": "그들은 일요일에 테니스를 쳐요."
+  },
+  {
+   "id": 684,
+   "word": "tent",
+   "exampleEn": "We slept in a tent.",
+   "exampleKo": "우리는 텐트에서 잤어요."
+  },
+  {
+   "id": 685,
+   "word": "test",
+   "exampleEn": "I have a math test today.",
+   "exampleKo": "나는 오늘 수학 시험이 있어요."
+  },
+  {
+   "id": 686,
+   "word": "textbook",
+   "exampleEn": "Open your textbook.",
+   "exampleKo": "교과서를 펴세요."
+  },
+  {
+   "id": 687,
+   "word": "than",
+   "exampleEn": "He is taller than me.",
+   "exampleKo": "그는 나보다 키가 커요."
+  },
+  {
+   "id": 688,
+   "word": "thank",
+   "exampleEn": "Thank you for the gift.",
+   "exampleKo": "선물 고마워요."
+  },
+  {
+   "id": 689,
+   "word": "that",
+   "exampleEn": "What is that?",
+   "exampleKo": "저건 뭐예요?"
+  },
+  {
+   "id": 690,
+   "word": "the",
+   "exampleEn": "The sun is hot.",
+   "exampleKo": "태양은 뜨거워요."
+  },
+  {
+   "id": 691,
+   "word": "there",
+   "exampleEn": "The book is over there.",
+   "exampleKo": "책은 저기에 있어요."
+  },
+  {
+   "id": 692,
+   "word": "they",
+   "exampleEn": "They are my friends.",
+   "exampleKo": "그들은 내 친구예요."
+  },
+  {
+   "id": 693,
+   "word": "thing",
+   "exampleEn": "What is this thing?",
+   "exampleKo": "이게 무슨 물건이야?"
+  },
+  {
+   "id": 694,
+   "word": "think",
+   "exampleEn": "I think it is a good idea.",
+   "exampleKo": "나는 그게 좋은 생각이라고 생각해요."
+  },
+  {
+   "id": 695,
+   "word": "third",
+   "exampleEn": "He came in third.",
+   "exampleKo": "그는 3등으로 들어왔어요."
+  },
+  {
+   "id": 696,
+   "word": "thirst",
+   "exampleEn": "He drank water for his thirst.",
+   "exampleKo": "그는 목마름을 풀려고 물을 마셨어요."
+  },
+  {
+   "id": 697,
+   "word": "thirteen",
+   "exampleEn": "My sister is thirteen.",
+   "exampleKo": "우리 언니는 열세 살이에요."
+  },
+  {
+   "id": 698,
+   "word": "thirty",
+   "exampleEn": "There are thirty students in my class.",
+   "exampleKo": "우리 반에는 학생이 서른 명 있어요."
+  },
+  {
+   "id": 699,
+   "word": "this",
+   "exampleEn": "This is my bag.",
+   "exampleKo": "이것은 내 가방이에요."
+  },
+  {
+   "id": 700,
+   "word": "three",
+   "exampleEn": "I have three pens.",
+   "exampleKo": "나는 펜이 세 자루 있어요."
+  },
+  {
+   "id": 701,
+   "word": "ticket",
+   "exampleEn": "I bought a movie ticket.",
+   "exampleKo": "나는 영화표를 샀어요."
+  },
+  {
+   "id": 702,
+   "word": "tiger",
+   "exampleEn": "The tiger is strong.",
+   "exampleKo": "호랑이는 힘이 세요."
+  },
+  {
+   "id": 703,
+   "word": "time",
+   "exampleEn": "What time is it?",
+   "exampleKo": "지금 몇 시예요?"
+  },
+  {
+   "id": 704,
+   "word": "tire",
+   "exampleEn": "The bike has a flat tire.",
+   "exampleKo": "자전거 타이어에 바람이 빠졌어요."
+  },
+  {
+   "id": 705,
+   "word": "to",
+   "exampleEn": "I walk to school.",
+   "exampleKo": "나는 학교까지 걸어가요."
+  },
+  {
+   "id": 706,
+   "word": "today",
+   "exampleEn": "Today is Monday.",
+   "exampleKo": "오늘은 월요일이에요."
+  },
+  {
+   "id": 707,
+   "word": "together",
+   "exampleEn": "Let's go together.",
+   "exampleKo": "같이 가자."
+  },
+  {
+   "id": 708,
+   "word": "tomato",
+   "exampleEn": "I like tomato soup.",
+   "exampleKo": "나는 토마토 수프를 좋아해요."
+  },
+  {
+   "id": 709,
+   "word": "tomorrow",
+   "exampleEn": "See you tomorrow.",
+   "exampleKo": "내일 봐요."
+  },
+  {
+   "id": 710,
+   "word": "tonight",
+   "exampleEn": "I will read a book tonight.",
+   "exampleKo": "나는 오늘 밤 책을 읽을 거예요."
+  },
+  {
+   "id": 711,
+   "word": "too",
+   "exampleEn": "I like it too.",
+   "exampleKo": "나도 그게 좋아요."
+  },
+  {
+   "id": 712,
+   "word": "tooth",
+   "exampleEn": "I lost a tooth.",
+   "exampleKo": "나는 이가 하나 빠졌어요."
+  },
+  {
+   "id": 713,
+   "word": "top",
+   "exampleEn": "The cat is on top of the box.",
+   "exampleKo": "고양이가 상자 꼭대기에 있어요."
+  },
+  {
+   "id": 714,
+   "word": "touch",
+   "exampleEn": "Don't touch the stove.",
+   "exampleKo": "난로를 만지지 마세요."
+  },
+  {
+   "id": 715,
+   "word": "town",
+   "exampleEn": "My town is small.",
+   "exampleKo": "우리 마을은 작아요."
+  },
+  {
+   "id": 716,
+   "word": "toy",
+   "exampleEn": "He plays with a toy car.",
+   "exampleKo": "그는 장난감 자동차를 가지고 놀아요."
+  },
+  {
+   "id": 717,
+   "word": "track",
+   "exampleEn": "They run on the track.",
+   "exampleKo": "그들은 트랙에서 달려요."
+  },
+  {
+   "id": 718,
+   "word": "train",
+   "exampleEn": "The train is fast.",
+   "exampleKo": "기차는 빨라요."
+  },
+  {
+   "id": 719,
+   "word": "travel",
+   "exampleEn": "I want to travel to Japan.",
+   "exampleKo": "나는 일본으로 여행 가고 싶어요."
+  },
+  {
+   "id": 720,
+   "word": "tree",
+   "exampleEn": "The tree is tall.",
+   "exampleKo": "그 나무는 키가 커요."
+  },
+  {
+   "id": 721,
+   "word": "trip",
+   "exampleEn": "We went on a trip to the sea.",
+   "exampleKo": "우리는 바다로 여행을 갔어요."
+  },
+  {
+   "id": 722,
+   "word": "truck",
+   "exampleEn": "A big truck passed by.",
+   "exampleKo": "큰 트럭이 지나갔어요."
+  },
+  {
+   "id": 723,
+   "word": "true",
+   "exampleEn": "The story is true.",
+   "exampleKo": "그 이야기는 사실이에요."
+  },
+  {
+   "id": 724,
+   "word": "try",
+   "exampleEn": "Try again.",
+   "exampleKo": "다시 해 봐."
+  },
+  {
+   "id": 725,
+   "word": "turn",
+   "exampleEn": "Turn left here.",
+   "exampleKo": "여기서 왼쪽으로 도세요."
+  },
+  {
+   "id": 726,
+   "word": "twelve",
+   "exampleEn": "It is twelve o'clock.",
+   "exampleKo": "열두 시예요."
+  },
+  {
+   "id": 727,
+   "word": "twenty",
+   "exampleEn": "I have twenty stickers.",
+   "exampleKo": "나는 스티커가 스무 장 있어요."
+  },
+  {
+   "id": 728,
+   "word": "twenty-first",
+   "exampleEn": "Today is the twenty-first of May.",
+   "exampleKo": "오늘은 5월 21일이에요."
+  },
+  {
+   "id": 729,
+   "word": "twenty-second",
+   "exampleEn": "My birthday is on the twenty-second.",
+   "exampleKo": "내 생일은 22일이에요."
+  },
+  {
+   "id": 730,
+   "word": "twenty-third",
+   "exampleEn": "She was born on the twenty-third.",
+   "exampleKo": "그녀는 23일에 태어났어요."
+  },
+  {
+   "id": 731,
+   "word": "twice",
+   "exampleEn": "I brush my teeth twice a day.",
+   "exampleKo": "나는 하루에 두 번 이를 닦아요."
+  },
+  {
+   "id": 732,
+   "word": "two",
+   "exampleEn": "I have two cats.",
+   "exampleKo": "나는 고양이가 두 마리 있어요."
+  },
+  {
+   "id": 733,
+   "word": "type",
+   "exampleEn": "What type of music do you like?",
+   "exampleKo": "어떤 유형의 음악을 좋아하세요?"
+  },
+  {
+   "id": 734,
+   "word": "ugly",
+   "exampleEn": "The monster is ugly.",
+   "exampleKo": "그 괴물은 못생겼어요."
+  },
+  {
+   "id": 735,
+   "word": "umbrella",
+   "exampleEn": "Take your umbrella.",
+   "exampleKo": "우산을 가져가렴."
+  },
+  {
+   "id": 736,
+   "word": "uncle",
+   "exampleEn": "My uncle is a pilot.",
+   "exampleKo": "우리 삼촌은 조종사예요."
+  },
+  {
+   "id": 737,
+   "word": "under",
+   "exampleEn": "The cat is under the table.",
+   "exampleKo": "고양이가 탁자 아래에 있어요."
+  },
+  {
+   "id": 738,
+   "word": "understand",
+   "exampleEn": "I understand the story.",
+   "exampleKo": "나는 그 이야기를 이해해요."
+  },
+  {
+   "id": 739,
+   "word": "up",
+   "exampleEn": "Stand up.",
+   "exampleKo": "일어서세요."
+  },
+  {
+   "id": 740,
+   "word": "use",
+   "exampleEn": "Can I use your pen?",
+   "exampleKo": "네 펜을 써도 될까?"
+  },
+  {
+   "id": 741,
+   "word": "vegetable",
+   "exampleEn": "Eat your vegetables.",
+   "exampleKo": "채소를 먹어라."
+  },
+  {
+   "id": 742,
+   "word": "very",
+   "exampleEn": "The cake is very sweet.",
+   "exampleKo": "그 케이크는 아주 달아요."
+  },
+  {
+   "id": 743,
+   "word": "video",
+   "exampleEn": "We watched a funny video.",
+   "exampleKo": "우리는 웃긴 영상을 봤어요."
+  },
+  {
+   "id": 744,
+   "word": "violin",
+   "exampleEn": "She plays the violin.",
+   "exampleKo": "그녀는 바이올린을 켜요."
+  },
+  {
+   "id": 745,
+   "word": "visit",
+   "exampleEn": "I will visit my grandma.",
+   "exampleKo": "나는 할머니를 찾아뵐 거예요."
+  },
+  {
+   "id": 746,
+   "word": "voice",
+   "exampleEn": "She has a sweet voice.",
+   "exampleKo": "그녀는 목소리가 고와요."
+  },
+  {
+   "id": 747,
+   "word": "wait",
+   "exampleEn": "Wait here, please.",
+   "exampleKo": "여기서 기다려 주세요."
+  },
+  {
+   "id": 748,
+   "word": "wake",
+   "exampleEn": "Wake up. It's late.",
+   "exampleKo": "일어나. 늦었어."
+  },
+  {
+   "id": 749,
+   "word": "walk",
+   "exampleEn": "I walk to school.",
+   "exampleKo": "나는 걸어서 학교에 가요."
+  },
+  {
+   "id": 750,
+   "word": "wall",
+   "exampleEn": "There is a picture on the wall.",
+   "exampleKo": "벽에 그림이 걸려 있어요."
+  },
+  {
+   "id": 751,
+   "word": "want",
+   "exampleEn": "I want some water.",
+   "exampleKo": "나는 물을 마시고 싶어요."
+  },
+  {
+   "id": 752,
+   "word": "war",
+   "exampleEn": "War is sad.",
+   "exampleKo": "전쟁은 슬퍼요."
+  },
+  {
+   "id": 753,
+   "word": "warm",
+   "exampleEn": "The room is warm.",
+   "exampleKo": "방이 따뜻해요."
+  },
+  {
+   "id": 754,
+   "word": "wash",
+   "exampleEn": "Wash your hands.",
+   "exampleKo": "손을 씻으세요."
+  },
+  {
+   "id": 755,
+   "word": "watch",
+   "exampleEn": "Watch the bird.",
+   "exampleKo": "새를 지켜보세요."
+  },
+  {
+   "id": 756,
+   "word": "water",
+   "exampleEn": "Drink some water.",
+   "exampleKo": "물을 마시세요."
+  },
+  {
+   "id": 757,
+   "word": "watermelon",
+   "exampleEn": "I love watermelon in summer.",
+   "exampleKo": "나는 여름에 수박을 아주 좋아해요."
+  },
+  {
+   "id": 758,
+   "word": "way",
+   "exampleEn": "Which way is the library?",
+   "exampleKo": "도서관은 어느 쪽이에요?"
+  },
+  {
+   "id": 759,
+   "word": "we",
+   "exampleEn": "We are friends.",
+   "exampleKo": "우리는 친구예요."
+  },
+  {
+   "id": 760,
+   "word": "wear",
+   "exampleEn": "I wear a hat.",
+   "exampleKo": "나는 모자를 써요."
+  },
+  {
+   "id": 761,
+   "word": "weather",
+   "exampleEn": "The weather is nice.",
+   "exampleKo": "날씨가 좋아요."
+  },
+  {
+   "id": 762,
+   "word": "website",
+   "exampleEn": "I visited the school website.",
+   "exampleKo": "나는 학교 웹사이트에 들어갔어요."
+  },
+  {
+   "id": 763,
+   "word": "wedding",
+   "exampleEn": "We went to a wedding.",
+   "exampleKo": "우리는 결혼식에 갔어요."
+  },
+  {
+   "id": 764,
+   "word": "week",
+   "exampleEn": "There are seven days in a week.",
+   "exampleKo": "일주일은 칠 일이에요."
+  },
+  {
+   "id": 765,
+   "word": "weekend",
+   "exampleEn": "I play with friends on the weekend.",
+   "exampleKo": "나는 주말에 친구들과 놀아요."
+  },
+  {
+   "id": 766,
+   "word": "weight",
+   "exampleEn": "What is your weight?",
+   "exampleKo": "네 몸무게는 얼마니?"
+  },
+  {
+   "id": 767,
+   "word": "welcome",
+   "exampleEn": "Welcome to my house.",
+   "exampleKo": "우리 집에 온 걸 환영해요."
+  },
+  {
+   "id": 768,
+   "word": "well",
+   "exampleEn": "She sings well.",
+   "exampleKo": "그녀는 노래를 잘해요."
+  },
+  {
+   "id": 769,
+   "word": "west",
+   "exampleEn": "The sun sets in the west.",
+   "exampleKo": "해는 서쪽에서 져요."
+  },
+  {
+   "id": 770,
+   "word": "wet",
+   "exampleEn": "My shoes are wet.",
+   "exampleKo": "내 신발이 젖었어요."
+  },
+  {
+   "id": 771,
+   "word": "what",
+   "exampleEn": "What is this?",
+   "exampleKo": "이게 뭐예요?"
+  },
+  {
+   "id": 772,
+   "word": "when",
+   "exampleEn": "When is your birthday?",
+   "exampleKo": "네 생일은 언제니?"
+  },
+  {
+   "id": 773,
+   "word": "where",
+   "exampleEn": "Where do you live?",
+   "exampleKo": "너는 어디에 사니?"
+  },
+  {
+   "id": 774,
+   "word": "white",
+   "exampleEn": "Snow is white.",
+   "exampleKo": "눈은 하얘요."
+  },
+  {
+   "id": 775,
+   "word": "who",
+   "exampleEn": "Who is that boy?",
+   "exampleKo": "저 소년은 누구예요?"
+  },
+  {
+   "id": 776,
+   "word": "why",
+   "exampleEn": "Why are you sad?",
+   "exampleKo": "왜 슬퍼하니?"
+  },
+  {
+   "id": 777,
+   "word": "wife",
+   "exampleEn": "His wife is a nurse.",
+   "exampleKo": "그의 아내는 간호사예요."
+  },
+  {
+   "id": 778,
+   "word": "will",
+   "exampleEn": "I will help you.",
+   "exampleKo": "내가 너를 도와줄게."
+  },
+  {
+   "id": 779,
+   "word": "win",
+   "exampleEn": "I want to win the game.",
+   "exampleKo": "나는 게임에서 이기고 싶어요."
+  },
+  {
+   "id": 780,
+   "word": "wind",
+   "exampleEn": "The wind is strong.",
+   "exampleKo": "바람이 세요."
+  },
+  {
+   "id": 781,
+   "word": "window",
+   "exampleEn": "Open the window.",
+   "exampleKo": "창문을 여세요."
+  },
+  {
+   "id": 782,
+   "word": "wine",
+   "exampleEn": "Grapes are used to make wine.",
+   "exampleKo": "포도로 포도주를 만들어요."
+  },
+  {
+   "id": 783,
+   "word": "winter",
+   "exampleEn": "It is cold in winter.",
+   "exampleKo": "겨울에는 추워요."
+  },
+  {
+   "id": 784,
+   "word": "wish",
+   "exampleEn": "I wish you good luck.",
+   "exampleKo": "행운을 빌어요."
+  },
+  {
+   "id": 785,
+   "word": "with",
+   "exampleEn": "I go to school with my friend.",
+   "exampleKo": "나는 친구와 함께 학교에 가요."
+  },
+  {
+   "id": 786,
+   "word": "woman",
+   "exampleEn": "The woman is a doctor.",
+   "exampleKo": "그 여자는 의사예요."
+  },
+  {
+   "id": 787,
+   "word": "wood",
+   "exampleEn": "The table is made of wood.",
+   "exampleKo": "그 탁자는 나무로 만들어졌어요."
+  },
+  {
+   "id": 788,
+   "word": "word",
+   "exampleEn": "I know this word.",
+   "exampleKo": "나는 이 단어를 알아요."
+  },
+  {
+   "id": 789,
+   "word": "work",
+   "exampleEn": "My mom works at a bank.",
+   "exampleKo": "우리 엄마는 은행에서 일해요."
+  },
+  {
+   "id": 790,
+   "word": "world",
+   "exampleEn": "The world is big.",
+   "exampleKo": "세상은 넓어요."
+  },
+  {
+   "id": 791,
+   "word": "worry",
+   "exampleEn": "Don't worry.",
+   "exampleKo": "걱정하지 마."
+  },
+  {
+   "id": 792,
+   "word": "write",
+   "exampleEn": "Write your name here.",
+   "exampleKo": "여기에 이름을 쓰세요."
+  },
+  {
+   "id": 793,
+   "word": "wrong",
+   "exampleEn": "That answer is wrong.",
+   "exampleKo": "그 답은 틀렸어요."
+  },
+  {
+   "id": 794,
+   "word": "year",
+   "exampleEn": "There are twelve months in a year.",
+   "exampleKo": "일 년은 열두 달이에요."
+  },
+  {
+   "id": 795,
+   "word": "yellow",
+   "exampleEn": "The banana is yellow.",
+   "exampleKo": "바나나는 노란색이에요."
+  },
+  {
+   "id": 796,
+   "word": "yes",
+   "exampleEn": "Yes, I can.",
+   "exampleKo": "네, 할 수 있어요."
+  },
+  {
+   "id": 797,
+   "word": "yesterday",
+   "exampleEn": "I went to the park yesterday.",
+   "exampleKo": "나는 어제 공원에 갔어요."
+  },
+  {
+   "id": 798,
+   "word": "you",
+   "exampleEn": "You are my friend.",
+   "exampleKo": "너는 내 친구야."
+  },
+  {
+   "id": 799,
+   "word": "young",
+   "exampleEn": "The young boy is playing.",
+   "exampleKo": "어린 소년이 놀고 있어요."
+  },
+  {
+   "id": 800,
+   "word": "zoo",
+   "exampleEn": "We saw a lion at the zoo.",
+   "exampleKo": "우리는 동물원에서 사자를 봤어요."
+  }
+ ]
+}

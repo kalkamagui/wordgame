@@ -7,6 +7,7 @@ import { musicInit, musicPlay, musicToggle, musicEnabled } from './music';
 import { CHARACTERS } from './characters';
 import { listProfiles, currentProfile, selectProfile, addProfile, updateProfile, removeProfile, legacyOwner, clearLegacyOwner, MAX_PROFILES, NAME_MAX } from './profiles';
 import { makeWall, makePad, makeGem, makeHeart, makePower, makeShieldBubble, makeWings, makeBackpack, POWER_INFO, type Power } from './devices';
+import { exampleFor } from './examples';
 import { STAGES, ALL_WORDS, pickDistractors, shuffle, loadProgress, saveProgress, useProfileProgress, setLevel, LEVELS, currentLevel, type Level, deleteProgress, isUnlocked, bossQueue, activeWords, makeReviewStage, type Stage, type WordItem } from './stage';
 
 // ---------- constants ----------
@@ -1214,9 +1215,14 @@ function renderWordBook() {
   ($('wbPrev') as HTMLButtonElement).disabled = wbPage === 0;
   ($('wbNext') as HTMLButtonElement).disabled = wbPage >= pages.length - 1;
   $('wbList').scrollTop = 0;
-  $('wbList').innerHTML = wbRows.map((w) => `<label class="wb-row ${known.has(w.word) ? 'known' : ''}">
+  const withEx = currentLevel() === 'el'; // example sentences exist for the elementary list only
+  $('wbList').innerHTML = wbRows.map((w) => {
+    const ex = withEx ? exampleFor(w.word) : undefined;
+    return `<label class="wb-row ${known.has(w.word) ? 'known' : ''}">
     <input type="checkbox" data-w="${w.word}" ${known.has(w.word) ? 'checked' : ''}>
-    <b>${w.word}</b><span>${w.meaning}</span>${wrong.has(w.word) ? '<i>틀림</i>' : ''}</label>`).join('')
+    <b>${w.word}</b><span>${w.meaning}</span>${wrong.has(w.word) ? '<i>틀림</i>' : ''}${ex ? `<button type="button" class="wb-ex" data-ex="${w.word}" aria-expanded="false">예문</button>` : ''}</label>`
+      + (ex ? `<div class="wb-exbox" data-for="${w.word}" hidden><p class="en" data-say="${w.word}">${ex.en}</p><p class="ko">${ex.ko}</p></div>` : '');
+  }).join('')
     + (wbRows.length ? '' : '<p class="wb-more">해당하는 단어가 없어요.</p>');
   document.querySelectorAll<HTMLElement>('#wbTabs button').forEach((b) => b.classList.toggle('on', b.dataset.f === wbFilter));
 }
@@ -1229,6 +1235,21 @@ $('wbAll').addEventListener('click', () => {
   const keep = wbPage;
   renderWordBook(); // a filtered tab may now be empty on this page: stay on a valid page
   wbPage = Math.min(keep, wbPage);
+});
+$('wbList').addEventListener('click', (e) => {
+  const t = e.target as HTMLElement;
+  const btn = t.closest<HTMLElement>('.wb-ex');
+  if (btn) { // toggle the example sentence under this word
+    e.preventDefault();
+    const box = $('wbList').querySelector<HTMLElement>(`.wb-exbox[data-for="${btn.dataset.ex}"]`);
+    if (!box) return;
+    box.hidden = !box.hidden;
+    btn.setAttribute('aria-expanded', String(!box.hidden));
+    btn.classList.toggle('on', !box.hidden);
+    return;
+  }
+  const en = t.closest<HTMLElement>('.wb-exbox .en'); // tap the English sentence to hear it
+  if (en) { unlockSpeech(); speak(en.textContent ?? '', 'en'); }
 });
 $('wbList').addEventListener('change', (e) => {
   const input = e.target as HTMLInputElement;

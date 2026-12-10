@@ -228,6 +228,13 @@ button { font-family: inherit; cursor: pointer; color: var(--ink); }
 .wb-row b { min-width: 6em; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 9em; }
 .wb-row span { flex: 1; color: #2f5a48; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .wb-row i { font-style: normal; font-size: 11px; color: #fff; background: var(--coral); border-radius: 7px; padding: 0 5px; }
+.wb-row .wb-ex { flex: none; font: inherit; font-size: 12px; line-height: 1.4; padding: 0 8px; border: 2px solid var(--ink); border-radius: 8px; background: #fff7d6; color: var(--ink); }
+.wb-row .wb-ex.on { background: var(--yellow); }
+.wb-exbox { grid-column: 1 / -1; background: #fffbea; border: 2px dashed var(--ink); border-radius: 9px; padding: 4px 10px; text-align: left; }
+.wb-exbox[hidden] { display: none; }
+.wb-exbox p { margin: 0; }
+.wb-exbox .en { font-size: 15px; cursor: pointer; }
+.wb-exbox .ko { font-size: 13px; color: #2f5a48; }
 .wb-more { grid-column: 1 / -1; text-align: center; opacity: .7; margin: 6px 0; }
 .wb-pager { display: flex; align-items: center; gap: 8px; width: 100%; }
 .wb-pager span { flex: 1; font-size: 14px; line-height: 1.3; }
