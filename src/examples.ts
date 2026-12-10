@@ -806,6 +806,10 @@ zoo|We saw a lion at the zoo.|우리는 동물원에서 사자를 봤어요.
 answer|Please answer the question.|질문에 대답해 주세요.
 `;
 
+// 보카헌터 examples live in the private, git-ignored src/words-vh.ts (absent in public builds)
+const vhModule = import.meta.glob<{ RAW_VH_EX?: string }>('./words-vh.ts', { eager: true });
+const RAW_VH_EX = Object.values(vhModule)[0]?.RAW_VH_EX ?? '';
+
 type Ex = { en: string; ko: string };
 const maps: Partial<Record<Level, Map<string, Ex>>> = {};
 const parse = (raw: string) => {
@@ -818,8 +822,8 @@ const parse = (raw: string) => {
 };
 /** example sentence for a word of the given level (elementary and Harry Potter only; others have none) */
 export function exampleFor(word: string, level: Level): Ex | undefined {
-  const raw = level === 'el' ? RAW_EX : level === 'hp' ? RAW_HP_EX : '';
+  const raw = level === 'el' ? RAW_EX : level === 'hp' ? RAW_HP_EX : level === 'vh' ? RAW_VH_EX : '';
   if (!raw) return undefined;
   return (maps[level] ??= parse(raw)).get(word);
 }
-export const hasExamples = (level: Level) => level === 'el' || level === 'hp';
+export const hasExamples = (level: Level) => level === 'el' || level === 'hp' || (level === 'vh' && !!RAW_VH_EX);

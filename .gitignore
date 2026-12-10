@@ -6,3 +6,4 @@ dist
 data/work/
 img_voca/
 src/words-vh.ts
+public/audio/vh/

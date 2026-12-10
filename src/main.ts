@@ -590,7 +590,8 @@ let speechUnlocked = false;
 // in in-app browsers; the browser's own voice is only a fallback if a clip can't load.
 const clip = new Audio();
 clip.preload = 'auto';
-const clipUrl = (lang: 'en' | 'ko', word: string) => `./audio/${lang}/${encodeURIComponent(word)}.mp3`;
+// 보카헌터 has its own clips (the Korean meanings differ from the other levels), in public/audio/vh/{en,ko}
+const clipUrl = (lang: 'en' | 'ko', word: string) => `./audio/${currentLevel() === 'vh' ? 'vh/' : ''}${lang}/${encodeURIComponent(word)}.mp3`;
 let clipUnlocked = false;
 function say(item: WordItem, lang: 'en' | 'ko'): Promise<void> {
   const text = lang === 'en' ? item.word : spoken(item.meaning);
@@ -1222,6 +1223,7 @@ function renderWordBook() {
   ($('wbNext') as HTMLButtonElement).disabled = wbPage >= pages.length - 1;
   $('wbList').scrollTop = 0;
   const lv = currentLevel();
+  $('wbList').classList.toggle('one-col', lv === 'vh'); // word + pronunciation + meaning need the full width
   const withEx = hasExamples(lv); // example sentences exist for the elementary and Harry Potter lists only
   const exBtn = $('wbEx') as HTMLButtonElement;
   exBtn.hidden = !withEx;
@@ -1230,9 +1232,9 @@ function renderWordBook() {
   document.querySelectorAll<HTMLElement>('#wbLevels button').forEach((b) => b.classList.toggle('on', b.dataset.level === lv));
   $('wbList').innerHTML = wbRows.map((w) => {
     const ex = withEx ? exampleFor(w.word, lv) : undefined;
-    return `<label class="wb-row ${known.has(w.word) ? 'known' : ''}">
+    return `<label class="wb-row ${known.has(w.word) ? 'known' : ''} ${w.ipa ? 'has-ipa' : ''}">
     <input type="checkbox" data-w="${w.word}" ${known.has(w.word) ? 'checked' : ''}>
-    <b>${w.word}</b>${w.ipa ? `<small class="ipa">${w.ipa}</small>` : ''}<span>${w.meaning}</span>${wrong.has(w.word) ? '<i>틀림</i>' : ''}${ex ? `<button type="button" class="wb-ex ${wbShowEx ? 'on' : ''}" data-ex="${w.word}" aria-expanded="${wbShowEx}">예문</button>` : ''}</label>`
+    <b>${w.word}</b>${lv === 'vh' ? `<button type="button" class="wb-play" data-play="${w.word}" aria-label="${w.word} 발음 듣기">▶</button>` : ''}${w.ipa ? `<small class="ipa">${w.ipa}</small>` : ''}<span>${w.meaning}</span>${wrong.has(w.word) ? '<i>틀림</i>' : ''}${ex ? `<button type="button" class="wb-ex ${wbShowEx ? 'on' : ''}" data-ex="${w.word}" aria-expanded="${wbShowEx}">예문</button>` : ''}</label>`
       + (ex ? `<div class="wb-exbox" data-for="${w.word}" ${wbShowEx ? '' : 'hidden'}><p class="en" data-say="${w.word}">${ex.en}</p><p class="ko">${ex.ko}</p></div>` : '');
   }).join('')
     + (wbRows.length ? '' : '<p class="wb-more">해당하는 단어가 없어요.</p>');
@@ -1250,6 +1252,13 @@ $('wbAll').addEventListener('click', () => {
 });
 $('wbList').addEventListener('click', (e) => {
   const t = e.target as HTMLElement;
+  const play = t.closest<HTMLElement>('.wb-play');
+  if (play) { // hear the word (recorded clip; the device voice if the clip is missing)
+    e.preventDefault();
+    const item = wbRows.find((x) => x.word === play.dataset.play);
+    if (item) { unlockSpeech(); void say(item, 'en'); }
+    return;
+  }
   const btn = t.closest<HTMLElement>('.wb-ex');
   if (btn) { // toggle the example sentence under this word
     e.preventDefault();

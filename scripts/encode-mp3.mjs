@@ -1,12 +1,13 @@
 // Step 3: trim silence and encode the WAVs to small mono MP3s in public/audio/{en,ko}/<word>.mp3.
-// usage: node scripts/encode-mp3.mjs <wavdir>
+// usage: node scripts/encode-mp3.mjs <wavdir> [subdir]   (subdir e.g. "vh" writes public/audio/vh/{en,ko}/ instead)
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 
 const wavDir = process.argv[2];
 if (!wavDir) throw new Error('usage: node scripts/encode-mp3.mjs <wavdir>');
-const outDir = new URL('../public/audio/', import.meta.url);
+const sub = process.argv[3];
+const outDir = new URL(sub ? `../public/audio/${sub}/` : '../public/audio/', import.meta.url);
 
 // lamejs' CommonJS entry is broken on Node; its prebuilt browser bundle works in a sandbox
 const ctx = {};
@@ -59,5 +60,5 @@ for (const lang of ['en', 'ko']) {
   }
 }
 // 0.2 s of silence, used to unlock audio playback on phones inside a tap
-fs.writeFileSync(new URL('silence.mp3', outDir), encode(new Int16Array(4410), 22050));
+if (!sub) fs.writeFileSync(new URL('silence.mp3', outDir), encode(new Int16Array(4410), 22050));
 console.log(`${count} clips, ${(bytes / 1024 / 1024).toFixed(1)} MB`);
