@@ -173,16 +173,22 @@ export function saveProgress(p: Progress) {
 export function deleteProgress(id: string) {
   try { localStorage.removeItem(keyFor(id)); } catch { /* storage unavailable */ }
 }
-export const isUnlocked = (p: Progress, i: number) => {
-  if (i === 0 || (p.stars[i - 1] ?? 0) > 0) return true;
-  const prev = STAGES[i - 1]; // a fully memorized stage counts as cleared
-  return !!prev && prev.words.length > 0 && prev.words.every((w) => p.known.includes(w.word));
-};
+/** a word is still to practise when it is not memorized, or when it was missed (even if it is marked memorized) */
+const isTodo = (w: WordItem, p: Progress) => !p.known.includes(w.word) || p.wrong.includes(w.word);
+/** numbers shown on the stage map: memorized / total words, missed words, and words left to practise */
+export function stageStats(words: WordItem[], p: Progress) {
+  return {
+    total: words.length,
+    known: words.filter((w) => p.known.includes(w.word)).length,
+    wrong: words.filter((w) => p.wrong.includes(w.word)).length,
+    todo: words.filter((w) => isTodo(w, p)).length,
+  };
+}
 
 // boss question order: missed words first, then never-answered words, then the rest
-/** words still to practise in a stage: memorized ones are skipped (if all are memorized, the whole stage is replayed) */
+/** words to play in a stage: the not-yet-memorized ones plus the missed ones (if there are none, the whole stage is replayed) */
 export function activeWords(words: WordItem[], p: Progress): WordItem[] {
-  const todo = words.filter((w) => !p.known.includes(w.word));
+  const todo = words.filter((w) => isTodo(w, p));
   return todo.length ? todo : words;
 }
 export function bossQueue(stage: Stage, p: Progress): WordItem[] {
@@ -195,7 +201,7 @@ export function bossQueue(stage: Stage, p: Progress): WordItem[] {
 // the always-open review stage: up to 20 of the words the player has missed
 export const REVIEW_MAX = 20;
 export function makeReviewStage(p: Progress): Stage | null {
-  const words = shuffle(ALL_WORDS.filter((w) => p.wrong.includes(w.word) && !p.known.includes(w.word))).slice(0, REVIEW_MAX);
+  const words = shuffle(ALL_WORDS.filter((w) => p.wrong.includes(w.word))).slice(0, REVIEW_MAX);
   if (!words.length) return null;
   return { index: 18, topic: words[0].topic, chapter: '틀린 단어 복습', part: 1, parts: 1, words, review: true };
 }

@@ -107,12 +107,13 @@ button { font-family: inherit; cursor: pointer; color: var(--ink); }
 .stage-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; background: #fff; border: 4px solid var(--ink); border-radius: 20px; box-shadow: 0 6px 0 var(--ink); padding: 10px 8px 12px; min-height: 120px; }
 .stage-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--ink); }
 .stage-btn.current { background: var(--yellow); box-shadow: 0 6px 0 var(--ink), 0 0 0 6px rgba(255, 255, 255, .8); }
-.stage-btn.locked { background: #e3ece7; border-color: #6b8a7a; box-shadow: 0 6px 0 #6b8a7a; cursor: default; }
 .stage-no { font-size: 32px; line-height: 1; min-height: 32px; display: flex; align-items: center; }
 .stage-stars { display: flex; gap: 2px; min-height: 22px; }
 .stage-stars svg { width: 22px; height: 22px; }
 .stage-words { font-family: 'Fredoka', sans-serif; font-size: 14px; color: #2f5a48; text-align: center; line-height: 1.25; }
-.stage-btn.locked .stage-words { color: #5d7a6c; }
+.stage-count { display: inline-block; margin-top: 2px; font-size: 13px; color: #2f5a48; }
+.stage-count b { font-weight: 500; }
+.stage-count b.bad { color: #d4492f; }
 
 /* boss */
 .progress.boss #progressFill { background: #8a6fd1; }

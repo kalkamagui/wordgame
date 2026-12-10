@@ -8,7 +8,7 @@ import { CHARACTERS } from './characters';
 import { listProfiles, currentProfile, selectProfile, addProfile, updateProfile, removeProfile, legacyOwner, clearLegacyOwner, MAX_PROFILES, NAME_MAX } from './profiles';
 import { makeWall, makePad, makeGem, makeHeart, makePower, makeShieldBubble, makeWings, makeBackpack, POWER_INFO, type Power } from './devices';
 import { exampleFor, hasExamples } from './examples';
-import { STAGES, ALL_WORDS, pickDistractors, shuffle, loadProgress, saveProgress, useProfileProgress, setLevel, LEVELS, currentLevel, type Level, deleteProgress, isUnlocked, bossQueue, activeWords, makeReviewStage, type Stage, type WordItem } from './stage';
+import { STAGES, ALL_WORDS, pickDistractors, shuffle, loadProgress, saveProgress, useProfileProgress, setLevel, LEVELS, currentLevel, type Level, deleteProgress, stageStats, bossQueue, activeWords, makeReviewStage, type Stage, type WordItem } from './stage';
 
 // ---------- constants ----------
 const LANES = [-2.2, 0, 2.2];
@@ -860,7 +860,7 @@ function endGame(cleared: boolean) {
   const stars = !cleared ? 0 : acc >= 95 ? 3 : acc >= 75 ? 2 : 1;
   if (!stage.review) progress.stars[stage.index] = Math.max(progress.stars[stage.index] ?? 0, stars);
   saveProgress(progress);
-  const hasNext = !stage.review && stage.index + 1 < STAGES.length && isUnlocked(progress, stage.index + 1);
+  const hasNext = !stage.review && stage.index + 1 < STAGES.length;
   $('nextBtn').classList.toggle('hidden', !hasNext);
   $('resultTitle').textContent = cleared ? (stage.boss ? '보스 격파!' : '스테이지 클리어!') : '다시 도전!';
   $('rAcc').textContent = `${acc}%`;
@@ -1149,7 +1149,6 @@ $('resumeBtn').addEventListener('click', () => {
 // ---------- stage map ----------
 const STAR = (on: boolean) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z" fill="${on ? '#ffd23f' : '#d7e4dc'}" stroke="#1d3b2f" stroke-width="2" stroke-linejoin="round"/></svg>`;
 const CROWN = `<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 18h18l-1.5-10-4.5 4-3-7-3 7-4.5-4z" fill="#ffd23f" stroke="#1d3b2f" stroke-width="2" stroke-linejoin="round"/></svg>`;
-const LOCK = `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#6b8a7a" stroke-width="3" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`;
 function renderMap() {
   const totalStars = Object.values(progress.stars).reduce((a, b) => a + b, 0);
   $('mapLearned').textContent = `${progress.learned.length} / ${ALL_WORDS.length}`;
@@ -1164,20 +1163,19 @@ function renderMap() {
     <section class="chapter">
       <h3><span class="ch-no">${ci + 1}장</span>${ch[0].chapter}</h3>
       <div class="stage-row">${ch.map((s) => {
-        const open = isUnlocked(progress, s.index);
+        // every stage is open: the map shows memorized/total and missed words, and play uses the words that are not memorized plus the missed ones
         const st = progress.stars[s.index] ?? 0;
-        const allKnown = open && s.words.length > 0 && s.words.every((w) => progress.known.includes(w.word));
-        const isCurrent = open && !allKnown && st === 0 && current < 0;
+        const { total, known, wrong, todo } = stageStats(s.words, progress);
+        const done = todo === 0; // all memorized and none missed: nothing left to practise
+        const isCurrent = !done && st === 0 && current < 0;
         if (isCurrent) current = s.index;
-        const missed = s.boss ? s.words.filter((w) => progress.wrong.includes(w.word)).length : 0;
-        const memo = s.boss && !allKnown ? 0 : s.words.filter((w) => progress.known.includes(w.word)).length;
-        const preview = s.boss ? `${BOSSES[s.bossKey ?? s.topic]?.name ?? ''}<br>${missed ? `틀린 단어 ${missed}개 복습` : `${s.words.length}단어 복습`}` : s.words.slice(0, 3).map((w) => w.word).join(' · ');
+        const head = done ? '모두 외웠어요 ✓' : s.boss ? (BOSSES[s.bossKey ?? s.topic]?.name ?? '') : s.words.slice(0, 3).map((w) => w.word).join(' · ') + ' …';
         const label = s.boss ? '보스' : String(STAGES.slice(0, s.index + 1).filter((x) => !x.boss).length);
-        return `<button class="stage-btn ${s.boss ? 'boss' : ''} ${open ? '' : 'locked'} ${allKnown ? 'mastered' : ''} ${isCurrent ? 'current' : ''}" data-stage="${s.index}" ${open && !allKnown ? '' : 'disabled'}
-          aria-label="${s.boss ? '보스전' : `${label}번 스테이지`} ${s.chapter}${open ? '' : ' (잠김)'}">
-          <span class="stage-no num">${open ? (s.boss ? CROWN + label : label) : LOCK}</span>
-          <span class="stage-stars">${open ? [0, 1, 2].map((i) => STAR(i < st)).join('') : ''}</span>
-          <span class="stage-words">${allKnown ? `모두 외웠어요 ✓<br>${s.words.length}/${s.words.length}` : open ? preview + ' …' : `${s.words.length}단어`}${open && !allKnown && memo ? `<br>외움 ${memo}/${s.words.length}` : ''}</span>
+        return `<button class="stage-btn ${s.boss ? 'boss' : ''} ${done ? 'mastered' : ''} ${isCurrent ? 'current' : ''}" data-stage="${s.index}" ${done ? 'disabled' : ''}
+          aria-label="${s.boss ? '보스전' : `${label}번 스테이지`} ${s.chapter}, 암기 ${known}/${total}, 틀린 단어 ${wrong}개">
+          <span class="stage-no num">${s.boss ? CROWN + label : label}</span>
+          <span class="stage-stars">${[0, 1, 2].map((i) => STAR(i < st)).join('')}</span>
+          <span class="stage-words">${head}<br><span class="stage-count">암기 ${known}/${total} · <b class="${wrong ? 'bad' : ''}">틀림 ${wrong}</b></span></span>
         </button>`;
       }).join('')}</div>
     </section>`).join('');
