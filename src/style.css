@@ -226,7 +226,9 @@ button { font-family: inherit; cursor: pointer; color: var(--ink); }
 .wb-row.known { background: #dff5e4; opacity: .75; }
 .wb-row input { width: 20px; height: 20px; flex: none; accent-color: #4fb38f; }
 .wb-row b { min-width: 6em; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 9em; }
+.wb-row .ipa { flex: none; max-width: 40%; font-size: 12px; color: #5b7f70; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .wb-row span { flex: 1; color: #2f5a48; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 639px) { .wb-row span { white-space: normal; line-height: 1.15; padding: 2px 0; } .wb-row .ipa { font-size: 11px; max-width: 34%; } } /* phones: a long meaning wraps instead of being cut off */
 .wb-row i { font-style: normal; font-size: 11px; color: #fff; background: var(--coral); border-radius: 7px; padding: 0 5px; }
 .wb-row .wb-ex { flex: none; font: inherit; font-size: 12px; line-height: 1.4; padding: 0 8px; border: 2px solid var(--ink); border-radius: 8px; background: #fff7d6; color: var(--ink); }
 .wb-row .wb-ex.on { background: var(--yellow); }

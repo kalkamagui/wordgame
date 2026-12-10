@@ -1232,7 +1232,7 @@ function renderWordBook() {
     const ex = withEx ? exampleFor(w.word, lv) : undefined;
     return `<label class="wb-row ${known.has(w.word) ? 'known' : ''}">
     <input type="checkbox" data-w="${w.word}" ${known.has(w.word) ? 'checked' : ''}>
-    <b>${w.word}</b><span>${w.meaning}</span>${wrong.has(w.word) ? '<i>틀림</i>' : ''}${ex ? `<button type="button" class="wb-ex ${wbShowEx ? 'on' : ''}" data-ex="${w.word}" aria-expanded="${wbShowEx}">예문</button>` : ''}</label>`
+    <b>${w.word}</b>${w.ipa ? `<small class="ipa">${w.ipa}</small>` : ''}<span>${w.meaning}</span>${wrong.has(w.word) ? '<i>틀림</i>' : ''}${ex ? `<button type="button" class="wb-ex ${wbShowEx ? 'on' : ''}" data-ex="${w.word}" aria-expanded="${wbShowEx}">예문</button>` : ''}</label>`
       + (ex ? `<div class="wb-exbox" data-for="${w.word}" ${wbShowEx ? '' : 'hidden'}><p class="en" data-say="${w.word}">${ex.en}</p><p class="ko">${ex.ko}</p></div>` : '');
   }).join('')
     + (wbRows.length ? '' : '<p class="wb-more">해당하는 단어가 없어요.</p>');

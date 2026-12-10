@@ -17,6 +17,7 @@ export interface WordItem {
   word: string;
   meaning: string;
   topic: string;
+  ipa?: string; // pronunciation in brackets, e.g. "[sʌn]" (only some levels have it)
 }
 
 export interface Stage {
@@ -33,8 +34,8 @@ export interface Stage {
 }
 
 const parseWords = (raw: string): WordItem[] => raw.trim().split('\n').map((line) => {
-  const [word, meaning, topic] = line.split('|');
-  return { word, meaning, topic };
+  const [word, meaning, topic, ipa] = line.split('|');
+  return ipa ? { word, meaning, topic, ipa } : { word, meaning, topic };
 });
 export let ALL_WORDS: WordItem[] = parseWords(RAW);
 
