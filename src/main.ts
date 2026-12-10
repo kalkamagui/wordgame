@@ -713,7 +713,7 @@ function startGame(s: Stage = stage) {
   try { renderer.compile(scene, camera); } catch { /* not fatal */ }
   state.warm = 0.4; state.ramp = 0.35;
   const chapterNo = s.review ? 0 : [...new Set(STAGES.slice(0, s.index + 1).map((x) => x.topic))].length;
-  flash(s.review ? `틀린 단어 복습 · ${s.words.length}개` : s.boss ? `보스 등장! ${bossName}` : `${chapterNo}장 · ${s.chapter}${s.parts > 1 ? ` ${s.part}` : ''}`, s.boss ? 'bad' : 'good');
+  flash(s.review ? `틀린 단어 복습 · ${s.words.length}개` : s.boss ? `보스 등장! ${bossName}` : `${chapterNo}장 · ${s.label ?? s.chapter}${!s.label && s.parts > 1 ? ` ${s.part}` : ''}`, s.boss ? 'bad' : 'good');
   if (s.boss) bossLaugh();
 }
 
@@ -1212,7 +1212,7 @@ function renderWordBook() {
   const cur = pages[wbPage];
   wbRows = cur?.rows ?? [];
   $('wbCount').textContent = `외운 단어 ${progress.known.length} / ${ALL_WORDS.length}`;
-  $('wbStageTitle').textContent = cur ? `${cur.no}번 스테이지 · ${cur.st.chapter}` : '';
+  $('wbStageTitle').textContent = cur ? (cur.st.label ? `${cur.st.label} · ${cur.st.words.length}단어` : `${cur.no}번 스테이지 · ${cur.st.chapter}`) : '';
   $('wbPageNo').textContent = cur ? `${wbPage + 1} / ${pages.length}` : '0 / 0';
   const allKnown = wbRows.length > 0 && wbRows.every((w) => known.has(w.word));
   const allBtn = $('wbAll') as HTMLButtonElement;

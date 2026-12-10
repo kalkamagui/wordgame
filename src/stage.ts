@@ -1,9 +1,15 @@
 import { RAW, RAW_MID, RAW_HIGH, RAW_TOEIC, TOPICS } from './words';
 import { RAW_HP, HP_CHAPTERS } from './words-hp';
 
-export type Level = 'el' | 'mid' | 'high' | 'toeic' | 'hp';
-export const LEVELS: { id: Level; name: string }[] = [{ id: 'el', name: '초등' }, { id: 'mid', name: '중등' }, { id: 'high', name: '고등' }, { id: 'toeic', name: '토익' }, { id: 'hp', name: '해리포터1' }];
-const RAW_OF: Record<Level, string> = { el: RAW, mid: RAW_MID, high: RAW_HIGH, toeic: RAW_TOEIC, hp: RAW_HP };
+export type Level = 'el' | 'mid' | 'high' | 'toeic' | 'hp' | 'vh';
+// 보카헌터 list (80 days x 20 words) is private and git-ignored: src/words-vh.ts may not exist, then the level is simply hidden
+const vhModule = import.meta.glob<{ RAW_VH: string }>('./words-vh.ts', { eager: true });
+const RAW_VH = Object.values(vhModule)[0]?.RAW_VH ?? '';
+export const LEVELS: { id: Level; name: string }[] = [
+  { id: 'el', name: '초등' }, { id: 'mid', name: '중등' }, { id: 'high', name: '고등' }, { id: 'toeic', name: '토익' }, { id: 'hp', name: '해리포터1' },
+  ...(RAW_VH ? [{ id: 'vh' as Level, name: '보카헌터' }] : []),
+];
+const RAW_OF: Record<Level, string> = { el: RAW, mid: RAW_MID, high: RAW_HIGH, toeic: RAW_TOEIC, hp: RAW_HP, vh: RAW_VH };
 let level: Level = 'el';
 export const currentLevel = () => level;
 
@@ -17,6 +23,7 @@ export interface Stage {
   index: number; // 0-based, global order
   topic: string;
   chapter: string; // e.g. "동물 친구 숲"
+  label?: string; // optional short name shown instead of the part number, e.g. "Day 3"
   part: number; // 1-based within topic
   parts: number;
   words: WordItem[];
@@ -37,6 +44,36 @@ const STAGE_SIZE = 20;
 
 const STAGES_PER_BOSS = 5;
 
+interface Draft { topic: string; chapter: string; label?: string; part: number; parts: number; words: WordItem[]; }
+/** the plain stages of the current level (bosses are added by buildStages) */
+function planStages(): Draft[] {
+  const drafts: Draft[] = [];
+  if (level === 'vh') {
+    // 보카헌터: one stage per day (20 words); five days make a chapter that ends with a boss.
+    // The topic only picks the scenery and the boss, so it cycles through the game's topics.
+    const days = [...new Set(ALL_WORDS.map((w) => w.topic))];
+    days.forEach((d, i) => {
+      const g = Math.floor(i / STAGES_PER_BOSS);
+      drafts.push({
+        topic: TOPIC_ORDER[g % TOPIC_ORDER.length], chapter: `Day ${g * STAGES_PER_BOSS + 1}~${Math.min((g + 1) * STAGES_PER_BOSS, days.length)}`,
+        label: `Day ${i + 1}`, part: (i % STAGES_PER_BOSS) + 1, parts: STAGES_PER_BOSS, words: ALL_WORDS.filter((w) => w.topic === d),
+      });
+    });
+    return drafts;
+  }
+  for (const topic of TOPIC_ORDER) {
+    const words = ALL_WORDS.filter((w) => w.topic === topic);
+    if (!words.length) continue;
+    const parts = Math.max(1, Math.round(words.length / STAGE_SIZE));
+    for (let p = 0; p < parts; p++) {
+      const from = Math.round((p * words.length) / parts);
+      const to = Math.round(((p + 1) * words.length) / parts);
+      drafts.push({ topic, chapter: (level === 'hp' ? HP_CHAPTERS[topic] : undefined) ?? TOPICS[topic], part: p + 1, parts, words: words.slice(from, to) });
+    }
+  }
+  return drafts;
+}
+
 function buildStages(): Stage[] {
   const out: Stage[] = [];
   let sinceBoss: Stage[] = [];
@@ -46,26 +83,21 @@ function buildStages(): Stage[] {
     const last = sinceBoss[sinceBoss.length - 1];
     // prefer the chapter just played; never repeat a boss; the last fight is always the ghost king
     const own = [...sinceBoss].reverse().map((st) => st.topic).filter((t) => t !== 'fn');
-    const bossKey = final ? 'fn' : [...own, ...FALLBACK].find((t) => !usedBosses.has(t))!;
+    const bossKey = final ? 'fn' : [...own, ...FALLBACK].find((t) => !usedBosses.has(t)) ?? 'fn'; // 'fn' again once every boss was used (long levels)
     usedBosses.add(bossKey);
     // the boss reviews every word of the stages since the previous boss, in the last stage's chapter
     out.push({ index: out.length, topic: last.topic, chapter: last.chapter, part: last.part + 1, parts: last.parts,
       words: sinceBoss.flatMap((st) => st.words), boss: true, bossKey });
     sinceBoss = [];
   };
-  for (const topic of TOPIC_ORDER) {
-    const words = ALL_WORDS.filter((w) => w.topic === topic);
-    if (!words.length) continue;
-    const parts = Math.max(1, Math.round(words.length / STAGE_SIZE));
-    for (let p = 0; p < parts; p++) {
-      const from = Math.round((p * words.length) / parts);
-      const to = Math.round(((p + 1) * words.length) / parts);
-      const st: Stage = { index: out.length, topic, chapter: (level === 'hp' ? HP_CHAPTERS[topic] : undefined) ?? TOPICS[topic], part: p + 1, parts, words: words.slice(from, to) };
-      out.push(st);
-      sinceBoss.push(st);
-      if (sinceBoss.length === STAGES_PER_BOSS) pushBoss();
-    }
-  }
+  const drafts = planStages();
+  drafts.forEach((d, i) => {
+    const st: Stage = { index: out.length, ...d };
+    out.push(st);
+    sinceBoss.push(st);
+    // 보카헌터 is a whole number of chapters: its last boss is the ghost king too
+    if (sinceBoss.length === STAGES_PER_BOSS) pushBoss(level === 'vh' && i === drafts.length - 1);
+  });
   if (sinceBoss.length) pushBoss(true); // final boss
   return out;
 }

@@ -250,5 +250,6 @@ button { font-family: inherit; cursor: pointer; color: var(--ink); }
 .wb-all:disabled { opacity: .4; }
 .wb-all[hidden] { display: none; }
 .wb-stage-btns { display: flex; gap: 6px; }
-.wb-levels button { font-size: 14px; padding: 3px 2px; white-space: nowrap; }
+.wb-levels { flex-wrap: wrap; }
+.wb-levels button { flex: 1 0 28%; font-size: 14px; padding: 3px 2px; white-space: nowrap; }
 .stage-btn.mastered { background: #e3ece7; border-color: #6b8a7a; box-shadow: 0 6px 0 #6b8a7a; cursor: default; opacity: .65; filter: grayscale(.5); }
