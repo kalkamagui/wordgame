@@ -7,7 +7,7 @@ import { musicInit, musicPlay, musicToggle, musicEnabled } from './music';
 import { CHARACTERS } from './characters';
 import { listProfiles, currentProfile, selectProfile, addProfile, updateProfile, removeProfile, legacyOwner, clearLegacyOwner, MAX_PROFILES, NAME_MAX } from './profiles';
 import { makeWall, makePad, makeGem, makeHeart, makePower, makeShieldBubble, makeWings, makeBackpack, POWER_INFO, type Power } from './devices';
-import { exampleFor } from './examples';
+import { exampleFor, hasExamples } from './examples';
 import { STAGES, ALL_WORDS, pickDistractors, shuffle, loadProgress, saveProgress, useProfileProgress, setLevel, LEVELS, currentLevel, type Level, deleteProgress, isUnlocked, bossQueue, activeWords, makeReviewStage, type Stage, type WordItem } from './stage';
 
 // ---------- constants ----------
@@ -1095,14 +1095,18 @@ function paintLevel() {
   $('levelRow').querySelectorAll<HTMLElement>('button').forEach((b) => b.classList.toggle('on', b.dataset.level === currentLevel()));
 }
 $('levelRow').innerHTML = LEVELS.map((l) => `<button class="level-btn" data-level="${l.id}">${l.name}</button>`).join('');
-$('levelRow').addEventListener('click', (e) => {
-  const b = (e.target as HTMLElement).closest<HTMLElement>('.level-btn');
-  if (!b) return;
-  setLevel(b.dataset.level as Level);
+/** switch the active word set (shared by the title screen and the word book) */
+function switchLevel(l: Level) {
+  setLevel(l);
   localStorage.setItem(LEVEL_KEY, currentLevel());
   progress = loadProgress();
   stage = STAGES[0];
   paintLevel();
+}
+$('levelRow').addEventListener('click', (e) => {
+  const b = (e.target as HTMLElement).closest<HTMLElement>('.level-btn');
+  if (!b) return;
+  switchLevel(b.dataset.level as Level);
 });
 paintLevel();
 
@@ -1190,6 +1194,8 @@ let wbFilter: 'all' | 'todo' | 'known' | 'wrong' = 'all';
 let wbQuery = '';
 let wbPage = 0;
 let wbRows: WordItem[] = []; // words shown on the current page
+let wbShowEx = false; // "예문 보기": show every example sentence on the page
+let wbFrom: 'map' | 'title' = 'map'; // where the word book was opened from (the close button goes back there)
 function renderWordBook() {
   const known = new Set(progress.known), wrong = new Set(progress.wrong);
   const q = wbQuery.trim().toLowerCase();
@@ -1215,13 +1221,19 @@ function renderWordBook() {
   ($('wbPrev') as HTMLButtonElement).disabled = wbPage === 0;
   ($('wbNext') as HTMLButtonElement).disabled = wbPage >= pages.length - 1;
   $('wbList').scrollTop = 0;
-  const withEx = currentLevel() === 'el'; // example sentences exist for the elementary list only
+  const lv = currentLevel();
+  const withEx = hasExamples(lv); // example sentences exist for the elementary and Harry Potter lists only
+  const exBtn = $('wbEx') as HTMLButtonElement;
+  exBtn.hidden = !withEx;
+  exBtn.textContent = wbShowEx ? '예문 닫기' : '예문 보기';
+  exBtn.setAttribute('aria-pressed', String(wbShowEx));
+  document.querySelectorAll<HTMLElement>('#wbLevels button').forEach((b) => b.classList.toggle('on', b.dataset.level === lv));
   $('wbList').innerHTML = wbRows.map((w) => {
-    const ex = withEx ? exampleFor(w.word) : undefined;
+    const ex = withEx ? exampleFor(w.word, lv) : undefined;
     return `<label class="wb-row ${known.has(w.word) ? 'known' : ''}">
     <input type="checkbox" data-w="${w.word}" ${known.has(w.word) ? 'checked' : ''}>
-    <b>${w.word}</b><span>${w.meaning}</span>${wrong.has(w.word) ? '<i>틀림</i>' : ''}${ex ? `<button type="button" class="wb-ex" data-ex="${w.word}" aria-expanded="false">예문</button>` : ''}</label>`
-      + (ex ? `<div class="wb-exbox" data-for="${w.word}" hidden><p class="en" data-say="${w.word}">${ex.en}</p><p class="ko">${ex.ko}</p></div>` : '');
+    <b>${w.word}</b><span>${w.meaning}</span>${wrong.has(w.word) ? '<i>틀림</i>' : ''}${ex ? `<button type="button" class="wb-ex ${wbShowEx ? 'on' : ''}" data-ex="${w.word}" aria-expanded="${wbShowEx}">예문</button>` : ''}</label>`
+      + (ex ? `<div class="wb-exbox" data-for="${w.word}" ${wbShowEx ? '' : 'hidden'}><p class="en" data-say="${w.word}">${ex.en}</p><p class="ko">${ex.ko}</p></div>` : '');
   }).join('')
     + (wbRows.length ? '' : '<p class="wb-more">해당하는 단어가 없어요.</p>');
   document.querySelectorAll<HTMLElement>('#wbTabs button').forEach((b) => b.classList.toggle('on', b.dataset.f === wbFilter));
@@ -1270,8 +1282,24 @@ $('wbTabs').addEventListener('click', (e) => {
 $('wbSearch').addEventListener('input', (e) => { wbQuery = (e.target as HTMLInputElement).value; wbPage = 0; renderWordBook(); });
 $('wbPrev').addEventListener('click', () => { wbPage--; renderWordBook(); });
 $('wbNext').addEventListener('click', () => { wbPage++; renderWordBook(); });
-$('wordBookBtn').addEventListener('click', () => { wbPage = 0; hide('mapScreen'); renderWordBook(); show('wordBook'); });
-$('wbClose').addEventListener('click', () => { hide('wordBook'); openMap(); });
+$('wbEx').addEventListener('click', () => { // open / close all example sentences at once
+  wbShowEx = !wbShowEx;
+  $('wbList').querySelectorAll<HTMLElement>('.wb-exbox').forEach((b) => { b.hidden = !wbShowEx; });
+  $('wbList').querySelectorAll<HTMLElement>('.wb-ex').forEach((b) => { b.classList.toggle('on', wbShowEx); b.setAttribute('aria-expanded', String(wbShowEx)); });
+  $('wbEx').textContent = wbShowEx ? '예문 닫기' : '예문 보기';
+  $('wbEx').setAttribute('aria-pressed', String(wbShowEx));
+});
+$('wbLevels').innerHTML = LEVELS.map((l) => `<button data-level="${l.id}">${l.name}</button>`).join('');
+$('wbLevels').addEventListener('click', (e) => {
+  const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+  if (!b || b.dataset.level === currentLevel()) return;
+  switchLevel(b.dataset.level as Level);
+  wbPage = 0;
+  renderWordBook();
+});
+$('wordBookBtn').addEventListener('click', () => { wbFrom = 'map'; wbPage = 0; hide('mapScreen'); renderWordBook(); show('wordBook'); });
+$('wbTitleBtn').addEventListener('click', () => { wbFrom = 'title'; wbPage = 0; hide('titleScreen'); renderWordBook(); show('wordBook'); });
+$('wbClose').addEventListener('click', () => { hide('wordBook'); if (wbFrom === 'title') show('titleScreen'); else openMap(); });
 $('reviewBtn').addEventListener('click', () => { unlockSpeech(); startGame({ review: true } as Stage); });
 $('mapList').addEventListener('click', (e) => {
   const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.stage-btn');

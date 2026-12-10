@@ -69,7 +69,7 @@
     <p class="sub">숲길을 달리며 맞는 단어 문을 통과하세요!</p>
     <div id="levelRow" class="level-row"></div>
     <div id="levelChip" class="stage-chip"></div>
-    <div class="row"><button id="startBtn" class="big-btn">모험 시작</button><button id="storyBtn" class="big-btn white">이야기 보기</button></div>
+    <div class="row"><button id="startBtn" class="big-btn">모험 시작</button><button id="wbTitleBtn" class="big-btn white">단어장</button><button id="storyBtn" class="big-btn white">이야기 보기</button></div>
     <button id="modeBtn2" class="char-btn"></button>
     <div class="row">
       <button id="profileBtn" class="char-btn">플레이어: <b id="profileBtnName">플레이어 1</b> · 바꾸기</button>
@@ -151,13 +151,14 @@
   <div id="wordBook" class="overlay dim hidden">
     <div class="card wb-card">
       <h2>단어장</h2>
+      <div id="wbLevels" class="wb-tabs wb-levels"></div>
       <div id="wbCount" class="wb-count num"></div>
       <p class="help">외운 단어에 체크하면 스테이지에서 나오지 않아요</p>
       <input id="wbSearch" class="wb-search" type="search" placeholder="단어나 뜻 검색" autocomplete="off">
       <div id="wbTabs" class="wb-tabs">
         <button data-f="all">전체</button><button data-f="todo">안 외운</button><button data-f="known">외운</button><button data-f="wrong">틀린</button>
       </div>
-      <div class="wb-stage"><b id="wbStageTitle"></b><button id="wbAll" class="wb-all">모두 외움</button></div>
+      <div class="wb-stage"><b id="wbStageTitle"></b><span class="wb-stage-btns"><button id="wbEx" class="wb-all" aria-pressed="false">예문 보기</button><button id="wbAll" class="wb-all">모두 외움</button></span></div>
       <div id="wbList" class="wb-list"></div>
       <div class="wb-pager">
         <button id="wbPrev" class="big-btn white">이전</button>

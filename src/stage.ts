@@ -1,8 +1,9 @@
 import { RAW, RAW_MID, RAW_HIGH, RAW_TOEIC, TOPICS } from './words';
+import { RAW_HP, HP_CHAPTERS } from './words-hp';
 
-export type Level = 'el' | 'mid' | 'high' | 'toeic';
-export const LEVELS: { id: Level; name: string }[] = [{ id: 'el', name: '초등' }, { id: 'mid', name: '중등' }, { id: 'high', name: '고등' }, { id: 'toeic', name: '토익' }];
-const RAW_OF: Record<Level, string> = { el: RAW, mid: RAW_MID, high: RAW_HIGH, toeic: RAW_TOEIC };
+export type Level = 'el' | 'mid' | 'high' | 'toeic' | 'hp';
+export const LEVELS: { id: Level; name: string }[] = [{ id: 'el', name: '초등' }, { id: 'mid', name: '중등' }, { id: 'high', name: '고등' }, { id: 'toeic', name: '토익' }, { id: 'hp', name: '해리포터1' }];
+const RAW_OF: Record<Level, string> = { el: RAW, mid: RAW_MID, high: RAW_HIGH, toeic: RAW_TOEIC, hp: RAW_HP };
 let level: Level = 'el';
 export const currentLevel = () => level;
 
@@ -59,7 +60,7 @@ function buildStages(): Stage[] {
     for (let p = 0; p < parts; p++) {
       const from = Math.round((p * words.length) / parts);
       const to = Math.round(((p + 1) * words.length) / parts);
-      const st: Stage = { index: out.length, topic, chapter: TOPICS[topic], part: p + 1, parts, words: words.slice(from, to) };
+      const st: Stage = { index: out.length, topic, chapter: (level === 'hp' ? HP_CHAPTERS[topic] : undefined) ?? TOPICS[topic], part: p + 1, parts, words: words.slice(from, to) };
       out.push(st);
       sinceBoss.push(st);
       if (sinceBoss.length === STAGES_PER_BOSS) pushBoss();

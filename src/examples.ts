@@ -1,3 +1,6 @@
+import type { Level } from './stage';
+import { RAW_HP_EX } from './words-hp';
+
 // One example sentence per elementary word (written by hand, not quoted from any book).
 // Format: word|English sentence|한글 번역
 const RAW_EX = `
@@ -803,14 +806,20 @@ zoo|We saw a lion at the zoo.|우리는 동물원에서 사자를 봤어요.
 answer|Please answer the question.|질문에 대답해 주세요.
 `;
 
-let map: Map<string, { en: string; ko: string }> | null = null;
-export function exampleFor(word: string): { en: string; ko: string } | undefined {
-  if (!map) {
-    map = new Map();
-    for (const l of RAW_EX.split(/\r?\n/)) {
-      const [w, en, ko] = l.split("|");
-      if (w && en && ko) map.set(w, { en, ko });
-    }
+type Ex = { en: string; ko: string };
+const maps: Partial<Record<Level, Map<string, Ex>>> = {};
+const parse = (raw: string) => {
+  const m = new Map<string, Ex>();
+  for (const l of raw.split(/\r?\n/)) {
+    const [w, en, ko] = l.split("|");
+    if (w && en && ko) m.set(w, { en, ko });
   }
-  return map.get(word);
+  return m;
+};
+/** example sentence for a word of the given level (elementary and Harry Potter only; others have none) */
+export function exampleFor(word: string, level: Level): Ex | undefined {
+  const raw = level === 'el' ? RAW_EX : level === 'hp' ? RAW_HP_EX : '';
+  if (!raw) return undefined;
+  return (maps[level] ??= parse(raw)).get(word);
 }
+export const hasExamples = (level: Level) => level === 'el' || level === 'hp';
