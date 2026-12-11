@@ -1,6 +1,7 @@
 import type { Level } from './stage';
 import { RAW_HP_EX } from './words-hp';
 import { RAW_HP2_EX } from './words-hp2';
+import { RAW_WK1_EX } from './words-wk1';
 
 // One example sentence per elementary word (written by hand, not quoted from any book).
 // Format: word|English sentence|한글 번역
@@ -823,8 +824,8 @@ const parse = (raw: string) => {
 };
 /** example sentence for a word of the given level (elementary and Harry Potter only; others have none) */
 export function exampleFor(word: string, level: Level): Ex | undefined {
-  const raw = level === 'el' ? RAW_EX : level === 'hp' ? RAW_HP_EX : level === 'hp2' ? RAW_HP2_EX : level === 'vh' ? RAW_VH_EX : '';
+  const raw = level === 'el' ? RAW_EX : level === 'hp' ? RAW_HP_EX : level === 'hp2' ? RAW_HP2_EX : level === 'wk1' ? RAW_WK1_EX : level === 'vh' ? RAW_VH_EX : '';
   if (!raw) return undefined;
   return (maps[level] ??= parse(raw)).get(word);
 }
-export const hasExamples = (level: Level) => level === 'el' || level === 'hp' || level === 'hp2' || (level === 'vh' && !!RAW_VH_EX);
+export const hasExamples = (level: Level) => level === 'el' || level === 'hp' || level === 'hp2' || level === 'wk1' || (level === 'vh' && !!RAW_VH_EX);

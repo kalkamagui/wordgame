@@ -1,16 +1,18 @@
 import { RAW, RAW_MID, RAW_HIGH, RAW_TOEIC, TOPICS } from './words';
 import { RAW_HP, HP_CHAPTERS } from './words-hp';
 import { RAW_HP2 } from './words-hp2';
+import { EL_TESTS } from './el-tests';
+import { RAW_WK1 } from './words-wk1';
 
-export type Level = 'el' | 'mid' | 'high' | 'toeic' | 'hp' | 'hp2' | 'vh';
+export type Level = 'el' | 'mid' | 'high' | 'toeic' | 'hp' | 'hp2' | 'wk1' | 'vh';
 // 보카헌터 list (80 days x 20 words) is private and git-ignored: src/words-vh.ts may not exist, then the level is simply hidden
 const vhModule = import.meta.glob<{ RAW_VH: string }>('./words-vh.ts', { eager: true });
 const RAW_VH = Object.values(vhModule)[0]?.RAW_VH ?? '';
 export const LEVELS: { id: Level; name: string }[] = [
-  { id: 'el', name: '초등' }, { id: 'mid', name: '중등' }, { id: 'high', name: '고등' }, { id: 'toeic', name: '토익' }, { id: 'hp', name: '해리포터1' }, { id: 'hp2', name: '해리포터2' },
+  { id: 'el', name: '초등' }, { id: 'mid', name: '중등' }, { id: 'high', name: '고등' }, { id: 'toeic', name: '토익' }, { id: 'hp', name: '해리포터1' }, { id: 'hp2', name: '해리포터2' }, { id: 'wk1', name: '윔피키드1' },
   ...(RAW_VH ? [{ id: 'vh' as Level, name: '보카헌터' }] : []),
 ];
-const RAW_OF: Record<Level, string> = { el: RAW, mid: RAW_MID, high: RAW_HIGH, toeic: RAW_TOEIC, hp: RAW_HP, hp2: RAW_HP2, vh: RAW_VH };
+const RAW_OF: Record<Level, string> = { el: RAW, mid: RAW_MID, high: RAW_HIGH, toeic: RAW_TOEIC, hp: RAW_HP, hp2: RAW_HP2, wk1: RAW_WK1, vh: RAW_VH };
 let level: Level = 'el';
 export const currentLevel = () => level;
 
@@ -50,6 +52,19 @@ interface Draft { topic: string; chapter: string; label?: string; part: number; 
 /** the plain stages of the current level (bosses are added by buildStages) */
 function planStages(): Draft[] {
   const drafts: Draft[] = [];
+  if (level === 'el') {
+    // 초등 800: one stage per test sheet (제1~20회, 40 words each, in the sheet's order); five tests make a chapter
+    const byWord = new Map(ALL_WORDS.map((w) => [w.word, w]));
+    const tests = EL_TESTS.trim().split(/\r?\n/).map((l) => l.split(',').map((w) => byWord.get(w)!));
+    tests.forEach((words, i) => {
+      const g = Math.floor(i / STAGES_PER_BOSS);
+      drafts.push({
+        topic: TOPIC_ORDER[g % TOPIC_ORDER.length], chapter: `제${g * STAGES_PER_BOSS + 1}~${Math.min((g + 1) * STAGES_PER_BOSS, tests.length)}회`,
+        label: `제${i + 1}회`, part: (i % STAGES_PER_BOSS) + 1, parts: STAGES_PER_BOSS, words,
+      });
+    });
+    return drafts;
+  }
   if (level === 'vh') {
     // 보카헌터: one stage per day (20 words); five days make a chapter that ends with a boss.
     // The topic only picks the scenery and the boss, so it cycles through the game's topics.
@@ -98,7 +113,7 @@ function buildStages(): Stage[] {
     out.push(st);
     sinceBoss.push(st);
     // 보카헌터 is a whole number of chapters: its last boss is the ghost king too
-    if (sinceBoss.length === STAGES_PER_BOSS) pushBoss(level === 'vh' && i === drafts.length - 1);
+    if (sinceBoss.length === STAGES_PER_BOSS) pushBoss((level === 'vh' || level === 'el') && i === drafts.length - 1);
   });
   if (sinceBoss.length) pushBoss(true); // final boss
   return out;
