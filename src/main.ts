@@ -8,7 +8,7 @@ import { CHARACTERS } from './characters';
 import { listProfiles, currentProfile, selectProfile, addProfile, updateProfile, removeProfile, legacyOwner, clearLegacyOwner, MAX_PROFILES, NAME_MAX } from './profiles';
 import { makeWall, makePad, makeGem, makeHeart, makePower, makeShieldBubble, makeWings, makeBackpack, POWER_INFO, type Power } from './devices';
 import { exampleFor, hasExamples } from './examples';
-import { STAGES, ALL_WORDS, pickDistractors, shuffle, loadProgress, saveProgress, useProfileProgress, setLevel, LEVELS, currentLevel, type Level, deleteProgress, stageStats, bossQueue, activeWords, makeReviewStage, type Stage, type WordItem } from './stage';
+import { STAGES, ALL_WORDS, pickDistractors, shuffle, loadProgress, saveProgress, useProfileProgress, setLevel, LEVELS, currentLevel, type Level, deleteProgress, resetAllCoins, stageStats, bossQueue, activeWords, makeReviewStage, type Stage, type WordItem } from './stage';
 
 // ---------- constants ----------
 const LANES = [-2.2, 0, 2.2];
@@ -221,6 +221,7 @@ const player = new THREE.Group();
 const foxBody = new THREE.Group(); // holds the current character's parts
 player.add(foxBody);
 // active player profile decides which progress and character are used
+resetAllCoins(); // 누적 코인은 프로그램을 시작할 때마다 0에서 다시 쌓는다
 useProfileProgress(currentProfile().id, legacyOwner() === currentProfile().id);
 const LEVEL_KEY = 'wordforest.level.v1';
 setLevel((LEVELS.find((l) => l.id === localStorage.getItem(LEVEL_KEY))?.id ?? 'el') as Level);

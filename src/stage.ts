@@ -172,6 +172,17 @@ export function loadProgress(id?: string): Progress {
 export function saveProgress(p: Progress) {
   try { localStorage.setItem(keyFor(), JSON.stringify(p)); } catch { /* storage unavailable */ }
 }
+/** coins only add up while the program runs: call once at startup to zero them in every saved record */
+export function resetAllCoins() {
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || !k.startsWith(KEY)) continue;
+      const p = JSON.parse(localStorage.getItem(k) ?? '');
+      if (p && typeof p === 'object' && p.coins) { p.coins = 0; localStorage.setItem(k, JSON.stringify(p)); }
+    }
+  } catch { /* storage unavailable */ }
+}
 export function deleteProgress(id: string) {
   try { localStorage.removeItem(keyFor(id)); } catch { /* storage unavailable */ }
 }
