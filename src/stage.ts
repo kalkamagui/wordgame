@@ -1,15 +1,16 @@
 import { RAW, RAW_MID, RAW_HIGH, RAW_TOEIC, TOPICS } from './words';
 import { RAW_HP, HP_CHAPTERS } from './words-hp';
+import { RAW_HP2 } from './words-hp2';
 
-export type Level = 'el' | 'mid' | 'high' | 'toeic' | 'hp' | 'vh';
+export type Level = 'el' | 'mid' | 'high' | 'toeic' | 'hp' | 'hp2' | 'vh';
 // 보카헌터 list (80 days x 20 words) is private and git-ignored: src/words-vh.ts may not exist, then the level is simply hidden
 const vhModule = import.meta.glob<{ RAW_VH: string }>('./words-vh.ts', { eager: true });
 const RAW_VH = Object.values(vhModule)[0]?.RAW_VH ?? '';
 export const LEVELS: { id: Level; name: string }[] = [
-  { id: 'el', name: '초등' }, { id: 'mid', name: '중등' }, { id: 'high', name: '고등' }, { id: 'toeic', name: '토익' }, { id: 'hp', name: '해리포터1' },
+  { id: 'el', name: '초등' }, { id: 'mid', name: '중등' }, { id: 'high', name: '고등' }, { id: 'toeic', name: '토익' }, { id: 'hp', name: '해리포터1' }, { id: 'hp2', name: '해리포터2' },
   ...(RAW_VH ? [{ id: 'vh' as Level, name: '보카헌터' }] : []),
 ];
-const RAW_OF: Record<Level, string> = { el: RAW, mid: RAW_MID, high: RAW_HIGH, toeic: RAW_TOEIC, hp: RAW_HP, vh: RAW_VH };
+const RAW_OF: Record<Level, string> = { el: RAW, mid: RAW_MID, high: RAW_HIGH, toeic: RAW_TOEIC, hp: RAW_HP, hp2: RAW_HP2, vh: RAW_VH };
 let level: Level = 'el';
 export const currentLevel = () => level;
 
@@ -69,7 +70,7 @@ function planStages(): Draft[] {
     for (let p = 0; p < parts; p++) {
       const from = Math.round((p * words.length) / parts);
       const to = Math.round(((p + 1) * words.length) / parts);
-      drafts.push({ topic, chapter: (level === 'hp' ? HP_CHAPTERS[topic] : undefined) ?? TOPICS[topic], part: p + 1, parts, words: words.slice(from, to) });
+      drafts.push({ topic, chapter: (level === 'hp' || level === 'hp2' ? HP_CHAPTERS[topic] : undefined) ?? TOPICS[topic], part: p + 1, parts, words: words.slice(from, to) });
     }
   }
   return drafts;
