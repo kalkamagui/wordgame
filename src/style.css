@@ -71,7 +71,7 @@ button { font-family: inherit; cursor: pointer; color: var(--ink); }
 .stars svg.on { animation: pop .5s backwards; }
 .stars svg:nth-child(2).on { animation-delay: .2s; }
 .stars svg:nth-child(3).on { animation-delay: .4s; }
-.stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; }
+.stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; }
 .stat { background: #fff; border: 4px solid var(--ink); border-radius: 18px; padding: 10px; display: flex; flex-direction: column; }
 .stat span { font-size: 18px; color: #2f5a48; }
 .stat b { font-size: 34px; }

@@ -865,6 +865,7 @@ function endGame(cleared: boolean) {
   const acc = state.asked ? Math.round((state.correct / state.asked) * 100) : 0;
   const stars = !cleared ? 0 : acc >= 95 ? 3 : acc >= 75 ? 2 : 1;
   if (!stage.review) progress.stars[stage.index] = Math.max(progress.stars[stage.index] ?? 0, stars);
+  progress.coins += state.coins; // coins add up per word book
   saveProgress(progress);
   const hasNext = !stage.review && stage.index + 1 < STAGES.length;
   $('nextBtn').classList.toggle('hidden', !hasNext);
@@ -872,6 +873,7 @@ function endGame(cleared: boolean) {
   $('rAcc').textContent = `${acc}%`;
   $('rCombo').textContent = String(state.bestCombo);
   $('rCoins').textContent = String(state.coins);
+  $('rTotal').textContent = String(progress.coins);
   const review = [...new Set(state.wrongWords)];
   $('rReview').textContent = review.length ? review.join(' · ') : '없어요! 완벽해요';
   const starSvg = (on: boolean) => `<svg viewBox="0 0 24 24" class="${on ? 'on' : ''}"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z" fill="${on ? '#ffd23f' : '#d7e4dc'}" stroke="#1d3b2f" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
@@ -1099,6 +1101,7 @@ function paintLevel() {
   const name = LEVELS.find((l) => l.id === currentLevel())!.name;
   const normal = STAGES.filter((x) => !x.boss).length, bosses = STAGES.length - normal;
   $('levelChip').textContent = `${name} 필수 영단어 ${ALL_WORDS.length}개 · ${normal}개 스테이지 + 보스 ${bosses}`;
+  $('levelCoins').textContent = `${name} 누적 코인 ${progress.coins}`;
   $('levelRow').querySelectorAll<HTMLElement>('button').forEach((b) => b.classList.toggle('on', b.dataset.level === currentLevel()));
 }
 $('levelRow').innerHTML = LEVELS.map((l) => `<button class="level-btn" data-level="${l.id}">${l.name}</button>`).join('');
@@ -1337,7 +1340,13 @@ $('mapList').addEventListener('click', (e) => {
   const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.stage-btn');
   if (b && !b.disabled) { unlockSpeech(); startGame(STAGES[Number(b.dataset.stage)]); }
 });
+// leaving a run early (quit, or closing the page) still banks the coins collected so far
+function bankUnfinishedCoins() {
+  if ((state.phase === 'play' || state.phase === 'pause') && state.coins > 0) { progress.coins += state.coins; state.coins = 0; saveProgress(progress); }
+}
+window.addEventListener('pagehide', bankUnfinishedCoins);
 function openMap() {
+  bankUnfinishedCoins();
   clearWorld(); setBoost(false); resetBoss(false);
   state.phase = 'title';
   ['pauseScreen', 'resultScreen', 'hud', 'titleScreen'].forEach(hide);
@@ -1464,7 +1473,7 @@ $('profileForm').addEventListener('submit', async (e) => {
 $('profileCancelBtn').addEventListener('click', () => hide('profileForm'));
 $('charDoneBtn').addEventListener('click', () => { hide('charScreen'); show('titleScreen'); });
 
-$('mapBackBtn').addEventListener('click', () => { hide('mapScreen'); show('titleScreen'); });
+$('mapBackBtn').addEventListener('click', () => { hide('mapScreen'); paintLevel(); show('titleScreen'); });
 $('retryBtn').addEventListener('click', () => { unlockSpeech(); startGame(stage); });
 $('nextBtn').addEventListener('click', () => { unlockSpeech(); startGame(STAGES[stage.index + 1]); });
 $('startBtn').addEventListener('click', async () => {
@@ -1682,7 +1691,7 @@ function step(dt: number) {
     shieldBubble.visible = state.shield;
     shieldBubble.position.set(state.x, state.y + 1.2, 0);
     renderPowers();
-    $('stats').textContent = `${Math.floor(state.distance)} m · 코인 ${state.coins}`;
+    $('stats').textContent = `${Math.floor(state.distance)} m · 코인 ${state.coins} (누적 ${progress.coins + state.coins})`;
   }
 
   // player motion

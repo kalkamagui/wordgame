@@ -147,6 +147,7 @@ export interface Progress {
   learned: string[]; // words answered correctly at least once
   known: string[]; // words the player marked as memorized: skipped in stages
   wrong: string[]; // words missed and not yet answered correctly since — bosses ask these first
+  coins: number; // coins collected over all runs in this word book
 }
 const KEY = 'wordforest.progress.v3'; // v3: one boss per 5 stages (indices changed)
 // progress is stored per player profile: KEY.<profileId>; plain KEY is the pre-profile record
@@ -164,9 +165,9 @@ const keyFor = (id = profileId) => (id ? `${KEY}.${id}` : KEY) + (level === 'el'
 export function loadProgress(id?: string): Progress {
   try {
     const p = JSON.parse(localStorage.getItem(keyFor(id)) ?? '');
-    if (p && typeof p === 'object') return { stars: p.stars ?? {}, learned: p.learned ?? [], known: p.known ?? [], wrong: p.wrong ?? [] };
+    if (p && typeof p === 'object') return { stars: p.stars ?? {}, learned: p.learned ?? [], known: p.known ?? [], wrong: p.wrong ?? [], coins: Number(p.coins) || 0 };
   } catch { /* empty or blocked storage */ }
-  return { stars: {}, learned: [], known: [], wrong: [] };
+  return { stars: {}, learned: [], known: [], wrong: [], coins: 0 };
 }
 export function saveProgress(p: Progress) {
   try { localStorage.setItem(keyFor(), JSON.stringify(p)); } catch { /* storage unavailable */ }
